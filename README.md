@@ -12,15 +12,15 @@ The paper studies how background construction and null-rate estimation affect th
 
 ```text
 paper/
-  CoSec_5p.pdf          two-column manuscript (submission version)
-  CoSec_5p.tex          LaTeX source
+  paper.pdf          two-column manuscript (submission version)
+  paper.tex          LaTeX source
   references.bib        41-entry BibTeX database
   elsarticle.cls        Elsevier class file
   figs/                 fig1-fig5 (PDF and PNG), fig2_source.pptx
 
 supplementary/
-  Supplementary_Analyses.pdf
-  Supplementary_Analyses.tex
+  Supplementary_material.pdf
+  Supplementary_material.tex
 
 code/                   experiment and figure scripts
 results/                derived JSON results and the CTU-13 gap pool
@@ -88,13 +88,13 @@ code/make_detection_curves.py     -> fig4 and fig5
 From `paper/`:
 
 ```bash
-xelatex CoSec_5p
-bibtex CoSec_5p
-xelatex CoSec_5p
-xelatex CoSec_5p
+xelatex paper
+bibtex paper
+xelatex paper
+xelatex paper
 ```
 
-`CoSec_5p.tex` uses `elsarticle.cls` and `references.bib`, both included.
+`paper.tex` uses `elsarticle.cls` and `references.bib`, both included.
 
 ## Results
 

@@ -40,13 +40,13 @@
 
 \title{Background Mismatch in Sequential C2 Detection: An Information-Theoretic and Empirical Study}
 
-\author[a]{Xi Yao}
-\author[a]{Yan Feng\corref{cor1}}
+\author{Xi Yao}
+\author{Yan Feng\corref{cor1}}
 \cortext[cor1]{Corresponding author.}
 \ead{fyfy4528@163.com}
-\author[a]{Fuxing Wang}
+\author{Fuxing Wang}
 
-\address[a]{School of Information Science and Technology, Xizang University, Lhasa 850000, China}
+\address{School of Information Science and Technology, Xizang University, Lhasa 850000, China}
 
 \begin{abstract}
 Command-and-control (C2) detectors are often evaluated on semi-synthetic traffic that combines recorded C2 communications with benign background traffic. If background traffic is added differently to positive and negative sequences, part of the measured performance may come from the experimental design rather than from the C2 signal. We study this problem for sequential detection, using an idealized Poisson model and controlled experiments on TQH-C2 traces with backgrounds derived from CTU-13. Increasing background intensity reduces the information available under a matched background but increases it under mismatched conditions. In a cross-fitted experiment with 180 positive pairs and 2,198 negative pairs, detection probabilities at a background-to-C2 ratio of 20 ranged from 0.6\% to 5.6\% under matched conditions and from 42.2\% to 98.3\% under mismatched conditions when a common six-hour pre-window was used for null estimation and detection was evaluated over the remaining 18 h. Using an oracle benign-only pre-window yielded 0.6--7.8\% matched and 45.0--98.3\% mismatched detection. With retrospective reference parameters and a 24 h scoring horizon, detection probabilities under matched conditions rose to 26.7--100\%. These results demonstrate the sensitivity of sequential C2 evaluation to background construction and null-rate estimation. Detection probability, false alarms and delay should be stated under explicitly defined observation conditions. The main findings are limited to profile A of TQH-C2 and the semi-synthetic conditions considered here.
@@ -451,7 +451,7 @@ The authors declare that they have no known competing financial interests or per
 This work was supported by the Science and Technology Projects of Ngari Prefecture, Xizang Autonomous Region, China (Grant No. QYXTZX-AL2026-01).
 
 \section*{Data availability}
-CTU-13 is available from the Stratosphere IPS project (\url{https://stratosphereips.org/category/dataset.html}); CIC-IoT2023 is available from the Canadian Institute for Cybersecurity (\url{https://www.unb.ca/cic/datasets/iotdataset-2023.html}); TQH-C2 is available from Zenodo at \url{https://doi.org/10.5281/zenodo.23902887} under its original license. The supplementary artifact provided with the submission contains the audit scripts, the protocol-ablation code, the cross-fitting splits for the empirical background, the fairness-check code, the multi-seed CNN/GRU training code, the CTU-13 stress-test script, the detection-curve generator, and all derived result files. A public repository will be linked upon acceptance.
+CTU-13 is available from the Stratosphere IPS project (\url{https://stratosphereips.org/category/dataset.html}); CIC-IoT2023 is available from the Canadian Institute for Cybersecurity (\url{https://www.unb.ca/cic/datasets/iotdataset-2023.html}); TQH-C2 is available from Zenodo at \url{https://doi.org/10.5281/zenodo.23902887} under its original license. The supplementary artifact provided with the submission contains the audit scripts, the protocol-ablation code, the cross-fitting splits for the empirical background, the fairness-check code, the multi-seed CNN/GRU training code, the CTU-13 stress-test script, the detection-curve generator, and all derived result files. The code and derived results are available at \url{https://github.com/YUN625-art/C2-Background-Mismatch1.}
 
 \section*{Declaration of generative AI and AI-assisted technologies in the writing process}
 During the preparation of this work the authors used ChatGPT (OpenAI) to improve the language and readability of the manuscript. After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the publication.
