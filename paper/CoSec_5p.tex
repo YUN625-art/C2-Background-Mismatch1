@@ -1,0 +1,464 @@
+\documentclass[final,5p,times,twocolumn,number,sort&compress]{elsarticle}
+\usepackage{graphicx}
+\usepackage{xurl}
+\setlength{\parskip}{0pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\setlength{\bibsep}{0pt}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{amssymb}
+\usepackage{microtype}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+\setcounter{dbltopnumber}{1}
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.80}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.85}
+\renewcommand{\dbltopfraction}{0.90}
+\renewcommand{\dblfloatpagefraction}{0.85}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{8pt plus 2pt minus 2pt}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\journal{Computers \& Security}
+\setlength{\emergencystretch}{2em}
+
+\begin{document}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+
+\begin{frontmatter}
+
+\title{Background Mismatch in Sequential C2 Detection: An Information-Theoretic and Empirical Study}
+
+\author[a]{Xi Yao}
+\author[a]{Yan Feng\corref{cor1}}
+\cortext[cor1]{Corresponding author.}
+\ead{fyfy4528@163.com}
+\author[a]{Fuxing Wang}
+
+\address[a]{School of Information Science and Technology, Xizang University, Lhasa 850000, China}
+
+\begin{abstract}
+Command-and-control (C2) detectors are often evaluated on semi-synthetic traffic that combines recorded C2 communications with benign background traffic. If background traffic is added differently to positive and negative sequences, part of the measured performance may come from the experimental design rather than from the C2 signal. We study this problem for sequential detection, using an idealized Poisson model and controlled experiments on TQH-C2 traces with backgrounds derived from CTU-13. Increasing background intensity reduces the information available under a matched background but increases it under mismatched conditions. In a cross-fitted experiment with 180 positive pairs and 2,198 negative pairs, detection probabilities at a background-to-C2 ratio of 20 ranged from 0.6\% to 5.6\% under matched conditions and from 42.2\% to 98.3\% under mismatched conditions when a common six-hour pre-window was used for null estimation and detection was evaluated over the remaining 18 h. Using an oracle benign-only pre-window yielded 0.6--7.8\% matched and 45.0--98.3\% mismatched detection. With retrospective reference parameters and a 24 h scoring horizon, detection probabilities under matched conditions rose to 26.7--100\%. These results demonstrate the sensitivity of sequential C2 evaluation to background construction and null-rate estimation. Detection probability, false alarms and delay should be stated under explicitly defined observation conditions. The main findings are limited to profile A of TQH-C2 and the semi-synthetic conditions considered here.
+\end{abstract}
+
+\begin{keyword}
+Command-and-control detection \sep  Encrypted network traffic \sep  Sequential detection \sep  Evaluation bias \sep  Background mismatch \sep  Information-theoretic analysis \sep  Detection delay.
+\end{keyword}
+
+\end{frontmatter}
+
+\section{Introduction}\label{sec:1}
+When C2 traffic is encrypted, network monitors must often rely on connection timing, communication frequency and flow metadata rather than packet contents. For a low-frequency beacon, a decision may require several hours of observation. The detectability of such beacons therefore depends not only on the malicious communication itself, but also on the background events observed during that period.
+
+Semi-synthetic experiments offer a practical way to vary background conditions while preserving the original C2 event timestamps. Their interpretation, however, depends on how positive and negative sequences are constructed. Adding background events only to positive sequences changes the statistical distinction between the two classes. A detector may then respond to the added traffic rather than to the C2 communication it is intended to identify. In sequential monitoring this difference can accumulate over time and affect both detection probability and alarm timing.
+
+Background mismatch differs from label leakage and spurious correlation. Label leakage arises when information from test labels or from the evaluation split enters training or threshold selection. Spurious correlation arises when a feature correlates with the label in one experimental configuration but not in another. Background mismatch can occur even when the labels are correct and the training and test sets are properly separated. Asymmetric injection changes the observation distributions under the two hypotheses and therefore the likelihood ratio. A detector may distinguish the two classes partly on the basis of background traffic rather than C2 activity. Per-flow features may appear unremarkable while sequential evidence accumulates in event timing, so aggregate classification metrics can remain high even when the sequential test is detecting background differences.
+
+This paper examines two factors affecting sequential C2 evaluation: the construction of background traffic and the estimation of the null event rate. An idealized Poisson analysis explains why matched and mismatched backgrounds produce different discrimination problems. Controlled experiments with a common pre-window estimation rule show that substantial differences in detection performance persist even when positive and negative sequences are processed by the same procedure. Further variants with retrospective reference parameters and a benign-only oracle history show that the magnitude of these differences depends on the information available for null estimation. Comparisons across statistical detectors, fixed-window neural classifiers, background constructions and observation horizons assess the sensitivity of the results to these choices. We then derive practical requirements for reporting detection probability, false alarms and delay under explicitly defined conditions.
+
+The paper makes four contributions. The first is an information-theoretic analysis of matched and mismatched observation models, showing that increasing background intensity has opposite effects on the information available for discrimination under the two protocols. The analysis uses the Poisson Kullback--Leibler divergence to explain the direction of the effect and to provide an idealized reference for the experiments.
+
+The second contribution is a set of four evaluation protocols, S0--S3, that separates background construction from null estimation. S0 reproduces the asymmetric rule that a semi-synthetic pipeline may create inadvertently, S1 supplies retrospective reference parameters, S2 applies a common pre-window rule to both classes, and S3 estimates the positive null from benign events only.
+
+The third is an evaluation of these protocols with six statistical detectors, two fixed-window neural baselines and a count-only reference, using cross-fitted host splits, paired confidence intervals, restricted mean survival time and block resampling.
+
+The fourth contribution is a set of reporting recommendations derived from the results, together with an examination of the evaluation protocols reported in selected C2 and beaconing papers. This examination is descriptive: it records which protocol elements are reported, not whether background mismatch is widespread.
+
+The remainder of the paper describes the datasets and observation model (Section~\ref{sec:3}), develops the information-rate analysis (Section~\ref{sec:4}), defines the evaluation protocol (Section~\ref{sec:5}), presents the experiments (Section~\ref{sec:6}), and discusses implications and limitations (Section~\ref{sec:7}).
+
+\section{Related Work}\label{sec:2}
+\subsection{Encrypted C2 and beaconing detection}\label{sec:2.1}
+Deep learning has been widely applied to encrypted traffic classification, from early packet-level models \citep{DEEPPACKET} and flow-sequence networks \citep{FSNET} to pre-trained transformers and large-scale traffic models \citep{ETBERT,YATC,NETMAMBA}. These methods are typically evaluated as per-flow or per-session classifiers using accuracy or F1. These metrics quantify classification performance but do not characterize how much evidence must be accumulated, how long detection takes, or how often a monitor raises false alarms over time. Surveys of the area have noted the gap between benchmark accuracy and operational requirements \citep{DONG2025}.
+
+C2 and beaconing detection. Other studies detect C2 activity by analyzing the timing patterns of repeated connections. BAYWATCH \citep{BAYWATCH} applies an eight-step filtering approach to large-scale web proxy data to identify beaconing hosts in enterprise networks; subsequent studies extend beaconing detection to non-periodic and structured communication \citep{APRUZZESE,ARES2025,SCADA2025,SCADA2026,ADDITIVE}. These methods are usually evaluated on flow-level features and aggregated scores, and their false-alarm behavior is often reported per host-day rather than per sequential test. A small protocol audit of representative C2/beaconing papers (Section S6 of the supplementary material) shows that window-based false-alarm rates and detection-delay measures are rarely reported, and that several papers select thresholds on the data they evaluate. Our work does not propose a new beaconing detector; it examines how the evaluation of any such detector changes when the background conditions of positives and negatives differ.
+
+Earlier studies also exploited temporal and behavioral structure. BotSniffer identifies C2 channels through spatial and temporal correlation \citep{BOTSNIFFER}. AsSadhan and Moura examined periodic C2 behavior and evaluated detection in the presence of injected HTTP background traffic \citep{ASSADHAN2014}.
+
+\subsection{Evaluation bias and sequential detection}\label{sec:2.2}
+The gap between experimental and operational performance has been documented repeatedly. Sommer and Paxson \citep{SOMMER} argued that supervised learning assumptions rarely hold in intrusion detection. Pendlebury et al. \citep{PENDLEBURY} showed that temporal and spatial bias can inflate malware classifier performance. Arp et al. \citep{ARP} catalogued pitfalls including data snooping, spurious correlations and inappropriate sampling. Dataset studies have documented traffic-generation artifacts, labeling errors and benchmark-specific design choices \citep{ENGELEN2021,FLOOD2024,GOLDSCHMIDT2025}. More recent work has examined leakage-controlled measurement of encrypted C2 fusion \citep{MULTIVIEW} and protocol choices that inflate intrusion-detection accuracy \citep{BERHILI}.
+
+Unlike these studies, we examine a protocol factor specific to sequential detection: whether the background process is identical in positive and negative sequences. The design differs in three respects. First, the unit of analysis is a monitoring sequence rather than a single flow, so the bias can grow with the observation horizon even when every record is correctly labeled. Second, the target is a sequential error profile---detection probability, realized false-alarm proportion and time to alarm under a fixed horizon---rather than accuracy or F1. Third, the intervention changes the background law and the null estimator while holding the detector and the labeled events fixed, which separates the protocol factor from classifier capacity. A leakage audit of a static classifier therefore cannot establish whether a sequential benchmark is comparable across detectors.
+
+Classical sequential analysis provides a statistical framework for sequential detection. Page's CUSUM \citep{PAGE} and Lorden's lower bounds \citep{LORDEN} characterize change detection under average run length constraints, and sequential hypothesis testing has been applied to portscan detection \citep{JUNG2004}. E-values and safe anytime-valid inference \citep{EVOVK,RAMDAS,SAFE} provide tests whose error control holds uniformly over time, and e-detectors extend these methods to sequential change detection \citep{EDETECT}. These constructions answer different questions: a fixed-sample or anytime-valid test of a null against a specified alternative, versus a change-point procedure tuned for average run length. Because the two families optimize different objectives, comparing them requires a protocol that holds the observation model and the false-alarm budget fixed. Section~\ref{sec:5} makes this requirement explicit.
+
+Point-process models of benign behavior. Time-rescaling and goodness-of-fit for point processes \citep{OGATA,BROWN} underlie the null models used here. Neural point processes \citep{RMTPP,NEURALHAWKES,THP} can represent richer history dependence, but our experiments use simple statistical detectors to reduce the dependence of the results on any particular detector architecture.
+
+\section{Datasets and Problem Formulation}\label{sec:3}
+\subsection{Datasets and benchmark characteristics}\label{sec:3.1}
+TQH-C2 \citep{TQHC2} is a controlled encrypted C2 benchmark with 48 collection cells: four traffic profiles (A--D), four beacon intervals (30, 300, 1800 and 3600 s) and three jitter settings (0, 30, 70). Profiles A and C contain enough beacon events for sequential evaluation; profiles B and D contain about two beacons per host and are used only for static analysis. CTU-13 \citep{CTU13} contains thirteen scenarios of real botnet traffic captured in 2011, with 19.98 million NetFlow records and 278 labeled C2 channels. It supplies the empirical background pool and the real-traffic stress test. CIC-IoT2023 \citep{CICIOT} is a static flow-feature dataset without reliable timestamps; it is used only as a negative control for feature-based separability. Table~\ref{tab:1} summarizes the role of each source.
+
+\begin{table}[!ht]\centering\small\setlength{\tabcolsep}{3pt}
+\caption{Datasets and their roles in the evaluation.}\label{tab:1}
+\begin{tabularx}{\columnwidth}{l>{\centering\arraybackslash}X>{\centering\arraybackslash}X}
+\toprule
+Dataset & Scale & Purpose \\
+\midrule
+TQH-C2 & 48 cells; 12 profile-A cells & Encrypted C2 sequences \\
+CTU-13 & 13 scenarios; 19.98M flows; 278 C2 channels & Background and stress test \\
+CIC-IoT2023 & 46 flow features & Static negative control \\
+Evaluation sample & 180 positive pairs; 2,198 negative pairs; 30 hosts & Cross-fitted evaluation \\
+\bottomrule
+\end{tabularx}
+\end{table}
+We examine whether individual flow features provide potential classification shortcuts. For each of the 48 TQH-C2 cells we compute the single-feature separability max(AUC, 1-AUC) of each flow feature. In 36 cells (75\%) at least one feature achieves a separability score above 0.95, and the median over cells is 0.980. In the twelve profile-A cells, the upstream-byte feature alone achieves separability scores of 0.998--1.000; profile C is the least separable, with values between 0.783 and 0.943. Such separability creates a potential shortcut for flow-level classifiers, but it does not show that a trained model relies on that feature. Figure~\ref{fig:1} shows the per-cell matrix; the underlying per-cell values are provided in the accompanying artifact.
+
+\begin{figure*}[!ht]\centering
+\includegraphics[width=\textwidth]{figs/fig1.pdf}
+\caption{Single-feature separability max(AUC, 1-AUC) for the 48 TQH-C2 cells, grouped by profile. Many cells provide opportunities for flow-level shortcut learning, which motivates the sequential formulation.}\label{fig:1}
+\end{figure*}
+Two additional dataset characteristics affect sequential evaluation. First, the nominal beacon interval is not the observed event interval. In profile A the ratio of flow records to beacon events is about 1:1 (a median inter-arrival time of 3633 s, compared with the nominal interval of 3600 s), and in profile C it is about 1.2:1. All experiments therefore use the observed event process and report $i_{\mathrm{eff}}$, the average observed flow-event interval. Second, real C2 channels are temporally heterogeneous. In a fixed CTU-13 window, 71 channels have at least eight events and 44 have at least sixteen. Of these 44 channels, 27 show statistically significant results using a chi-square test before multiple-testing correction, 24 after Benjamini--Hochberg and 21 after Benjamini--Yekutieli.
+
+The two background sources differ substantially. For TQH-C2 the median hourly-count Fano factor is 0.96, the lag-1 autocorrelation is -0.10 and the gap coefficient of variation is 0.83; for CTU-13 the corresponding values are 44.9, 0.16 and 2.51. The hourly-count dispersion of TQH-C2 background is therefore close to that expected under a Poisson model, whereas CTU-13 background traffic is highly overdispersed, which is why the latter supplies the empirical background pool and the block-resampling experiment.
+
+\subsection{Observation model and evaluation metrics}\label{sec:3.2}
+The monitoring unit is an ordered host--destination pair, denoted (h, d). Each event is represented by the timestamp at which the host contacts the destination. A monitor observes the sequence in a fixed window and decides, at each event, whether to continue or to raise an alarm. We do not assume access to payloads, labels or future events.
+
+For a pair, let $\lambda_B$ be the benign event rate and $\lambda_C$ the C2 event rate, with i = 1/$\lambda_C$ the mean C2 inter-arrival time and $\rho$ = $\lambda_B$/$\lambda_C$ the background-to-C2 ratio. The observed superposition has rate $\lambda_B$ + $\lambda_C$. This is the idealized model used in Section~\ref{sec:4}; the empirical evaluation in Section~\ref{sec:6} uses observed event times directly. We distinguish three ratios: $\rho_0$ = $\lambda_B$/$\lambda_C$ for the original benign background, $\rho_{\mathrm{inj}}$ = $\mu$/$\lambda_C$ for the injected background, and $\rho_{\mathrm{total}}$ = ($\lambda_B$ + $\mu$)/$\lambda_C$ for the matched problem. The profile-A positives are C2-only pairs, so $\rho_0$ $\approx$ 0 and $\rho_{\mathrm{total}}$ $\approx$ $\rho_{\mathrm{inj}}$; the theory uses $\rho_{\mathrm{total}}$, and the injection parameter coincides with it in the experiments.
+
+For a fixed window T (24 h unless stated), we report three quantities. Detection probability $P_d$(T) is the fraction of positive pairs whose statistic first crosses its threshold within T. The empirical false-alarm proportion is the fraction of negative pairs whose statistic crosses the threshold within T; this is a pair-level proportion, not an alarm rate per host-day. When host-level aggregation is meaningful we also report the host-level rate, defined as distinct hosts that triggered alarms divided by host-days. We use the restricted mean survival time (RMST), a standard time-to-event summary \citep{ROYSTON2013}, defined as RMST(T) = E[min($\tau$, T)] and computed over all positive pairs, with non-detections contributing T; it is not averaged only over detected cases.
+
+\section{Information-Theoretic Analysis}\label{sec:4}
+\subsection{Matched and mismatched observation models}\label{sec:4.1}
+Consider two ways to construct positive and negative monitoring sequences from the same C2 process.
+
+Background-mismatched (B0). Negative sequences contain only benign background, with rate $\lambda_B$. Positive sequences contain benign background, the C2 process, and an additional injected background of rate $\mu$. The hypotheses are
+
+H0: $\lambda_B$,  H1: $\lambda_B$ + $\mu$ + $\lambda_C$.
+
+Background-matched (B1). Both positive and negative sequences include background traffic generated at the same injection rate $\mu$. The hypotheses are
+
+H0: $\lambda_B$ + $\mu$,  H1: $\lambda_B$ + $\mu$ + $\lambda_C$.
+
+Only B1 isolates the C2 process. Under B0, a detector can distinguish the two classes solely on the basis of background differences, which is not the intended task. Figure~\ref{fig:2} illustrates the two protocols.
+
+\begin{figure}[!ht]\centering
+\includegraphics[width=\columnwidth]{figs/fig2.pdf}
+\caption{Background-matched (B1) and background-mismatched (B0) evaluation protocols. Under B1, the positive and negative sequences follow the same background distribution. The figure is schematic; event counts are illustrative.}\label{fig:2}
+\end{figure}
+\subsection{Information rates and finite-horizon detection}\label{sec:4.2}
+The KL divergence rate for Poisson processes follows from general expressions for information divergences between point processes \citep{LESKELA2024}. For a homogeneous Poisson process with $\lambda_B$ > 0, $\lambda_C$ > 0 and $\mu$ $\geq$ 0, the Kullback--Leibler divergence per unit time between the alternative and the null is
+
+\begin{equation}
+I(\lambda_0,\lambda_1)=\lambda_1\ln\frac{\lambda_1}{\lambda_0}-(\lambda_1-\lambda_0).
+\label{eq:kl}
+\end{equation}
+
+Substituting the two protocols gives
+
+\begin{align}
+I_{\mathrm{unm}}(\mu) &= (\lambda_B+\mu+\lambda_C)\ln\frac{\lambda_B+\mu+\lambda_C}{\lambda_B}-(\mu+\lambda_C),\label{eq:unm}\\
+I_{\mathrm{mat}}(\mu) &= (\lambda_B+\mu+\lambda_C)\ln\frac{\lambda_B+\mu+\lambda_C}{\lambda_B+\mu}-\lambda_C.\label{eq:mat}
+\end{align}
+Equation~\eqref{eq:mat} is the matched information rate used below.
+
+With $\lambda_B$ = $\lambda_C$ = 1 event/h, the two rates are plotted in Figure~\ref{fig:3}.
+
+The derivatives have opposite signs:
+
+\begin{equation}\frac{\partial I_{\mathrm{unm}}}{\partial\mu} = \ln\frac{\lambda_B+\mu+\lambda_C}{\lambda_B} > 0,\end{equation}
+\begin{equation}\frac{\partial I_{\mathrm{mat}}}{\partial\mu} = \ln\left(1+\frac{\lambda_C}{\lambda_B+\mu}\right) - \frac{\lambda_C}{\lambda_B+\mu} < 0.\end{equation}
+\begin{figure}[!ht]\centering
+\includegraphics[width=\columnwidth]{figs/fig3.pdf}
+\caption{Information rates of the two protocols as a function of the injected background rate (log scale).}\label{fig:3}
+\end{figure}
+Thus, as the injected background increases, the mismatched information rate increases while the matched one decreases. This is the mechanism behind the empirical pattern in Section~\ref{sec:6}; the measured detection probability need not be monotone, because it also depends on the detector, finite-sample thresholds and the empirical background.
+
+The result follows directly from the Poisson KL divergence and is used here as an explanatory reference: it shows that B0 and B1 are not two estimates of the same quantity, but two different statistical problems. Empirical comparisons that mix them cannot be interpreted as detector comparisons.
+
+For the ideal homogeneous Poisson model with known rates, a fixed-window test with false-alarm probability $\alpha$ and target detection probability $1-\beta$, where $1-\beta\ge\alpha$, must satisfy
+
+\begin{equation}
+\mathrm{kl}(1-\beta,\alpha)\le T\cdot I.
+\label{eq:klbound}
+\end{equation}
+
+The bound is model-specific. At $\alpha$ = 0.02, kl(0.5, 0.02) = 1.273, kl(0.8, 0.02) = 2.633, kl(0.9, 0.02) = 3.198, kl(0.95, 0.02) = 3.519, and kl(1, 0.02) = 3.912. The last value corresponds to a test with no misses ($\beta$ = 0); it is not a universal feasibility threshold, and the inequality is necessary rather than sufficient.
+
+For a pair with mean C2 interval i, the expected number of observed events in a window T is $N_{\mathrm{obs}}$ = (T/i)($\rho$ + 1), because each C2 event is accompanied by $\rho$ background events on average. Here $D(\rho)=(1+\rho)\log(1+1/\rho)-1$ is the discrimination information per C2 event, and the information per observed event is $d_{\mathrm{obs}}(\rho)=D(\rho)/(\rho+1)$. Multiplying the two yields the total KL divergence under the matched observation model:
+
+$T\cdot I_{\mathrm{mat}}$ = $N_{\mathrm{obs}}$ $\cdot$ $d_{\mathrm{obs}}$($\rho$) = (T/i)($\rho$ + 1) $\cdot$ D($\rho$)/($\rho$ + 1) = (T/i)$\cdot$D($\rho$).
+
+Table~\ref{tab:2} evaluates this for i = 1800 s and T = 24 h, i.e., an expected 48 C2 events and ($\rho$ + 1)$\cdot$48 observed events per pair, and compares it with the matched detection measured in Section~\ref{sec:6}.
+
+\begin{table}[!ht]\centering\small\setlength{\tabcolsep}{3pt}
+\caption{Ideal Poisson references and measured matched detection (i = 1800 s, T = 24 h).}\label{tab:2}
+\begin{tabularx}{\columnwidth}{l>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X}
+\toprule
+$\rho$ & T$\cdot$I (nat) & Optimal power & KL upper bound & Empirical FixedLR \\
+\midrule
+0.2 & 55.21 & 1.000 & 1.000 & 1.000 \\
+1 & 18.54 & 0.9998 & 1.000 & 0.911 \\
+5 & 4.51 & 0.819 & 1.000 & 0.128 \\
+20 & 1.18 & 0.300 & 0.476 & 0.039 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+Optimal power in Table~\ref{tab:2} is computed for a non-randomized count test at $\alpha$ = 0.02; allowing randomization at the boundary would give 0.821 at $\rho$ = 5 and 0.304 at $\rho$ = 20. The KL-based necessary information threshold for 90\% power (3.20 nats) lies between the information values at $\rho$ = 5 and $\rho$ = 20; under the ideal model, $\rho$ = 5 still has 0.819 power. The measured matched detection is already 0.128 at $\rho$ = 5, so empirical detection performance is substantially lower than the ideal Poisson benchmark. These calculations provide a theoretical reference for interpreting the empirical results.
+
+At $\rho$ = 5 the optimal test reaches 0.819 while detection probabilities under matched conditions are 0.128, 0.117 and 0.006 (Section~\ref{sec:6}). Because the ideal model and the empirical background are different probability models, the difference cannot be attributed solely to detector efficiency; it shows that empirical detection performance is lower than the ideal Poisson benchmark. At $\rho$ = 20 the optimal test reaches 0.300 while the empirical detectors reach at most 0.04. The KL-implied bound is loose at small $\rho$ and is tighter at higher background-to-C2 ratios in Table~\ref{tab:2}. As the injected background rate increases, the matched rate decays as $I_{\mathrm{mat}}$ $\approx$ $\lambda_C$$^{2}$/(2($\lambda_B$+$\mu$)), whereas the mismatched rate grows as $I_{\mathrm{unm}} \approx \mu \ln(\mu/\lambda_B)$. These are standard asymptotic approximations of the Poisson KL divergence.
+
+\section{Evaluation Methodology}\label{sec:5}
+\subsection{Experimental protocols and background construction}\label{sec:5.1}
+We construct positive and negative monitoring sequences for the same C2 process under two protocols. Under B0, negative sequences contain only benign background, while positive sequences contain the benign background, the C2 process and an additional injected background of rate $\mu$. Under B1, background traffic is injected into both classes, and the null intensity includes it. Only B1 gives positives and negatives the same background law; B0 represents a background-mismatched protocol that a semi-synthetic pipeline may create inadvertently.
+
+Real encrypted C2 traffic with a controlled benign background at the same destination is not available in the datasets. Combining recorded traffic with injected events is an established approach to constructing intrusion detection datasets \citep{CORDERO2021,UGR2016}. We therefore use an empirical-gap-based semi-synthetic design. Gaps are resampled from the CTU-13 background pool and rescaled to the target rate $\mu$. Independent resampling preserves the marginal gap distribution but removes serial dependence; Section~\ref{sec:6.5} compares it with contiguous-block resampling. The design tests whether the protocol effect persists when the background exhibits empirical burstiness; it is not a validation on independent C2 datasets.
+
+The null construction differs between positives and negatives in the main protocol, so we define four variants.
+
+S0 is the main protocol. Positives use the experimentally set injection rate as their null; negatives estimate the null from the first half of their events and are scored over the full 24 h.
+
+S1 uses retrospective reference parameters on both sides. Positives use the injection rate, and negatives use their full-window rate plus the injection rate.
+
+S2 uses a common six-hour pre-window for both sides and scores only the remaining 18 h. The positive pre-window contains C2 events, so this estimate is contaminated by the signal.
+
+S3 keeps the same six-hour pre-window and 18-hour scoring horizon as S2, but estimates the positive null only from the known benign events. This oracle-style configuration examines whether contamination of the pre-window accounts for the observed effect. It is a controlled reference, not a deployable estimation rule.
+
+In every variant the parameters and thresholds are frozen after estimation and before scoring, and B0 and B1 use the same pair set. Pairs with fewer than eight original events are excluded before injection; 180 profile-A positive pairs and 2,198 negative pairs meet the criterion.
+
+\subsection{Detection methods}\label{sec:5.2}
+All detectors use the same observable information: the sequence of event times, a null intensity $\lambda_0$ estimated from a warm-up segment, and a validation split for threshold selection. For a gap between consecutive events we define the rescaled gap
+
+\begin{equation}g_k=\lambda_0\,(t_k-t_{k-1}),\end{equation}
+so that a homogeneous Poisson null gives unit-mean exponential rescaled gaps. For an alternative rate $\lambda_1=(1+r)\lambda_0$, the log-likelihood-ratio increment of a gap is
+
+\begin{equation}\ell_k(r)=\log(1+r)-r\,g_k.\end{equation}
+FixedLR fixes $r=1$ and accumulates
+
+\begin{equation}L_n(1)=\sum_{k=1}^{n}\bigl(\log 2-g_k\bigr).\end{equation}
+An alarm is raised at the first event for which the cumulative statistic exceeds the calibrated threshold. The detector uses a fixed rate ratio, so its power depends on that choice.
+
+GLRT maximizes the same cumulative sum over a fixed rate grid:
+
+\begin{equation}G_n=\max_{r\in\mathcal{R}}\sum_{k=1}^{n}\ell_k(r).\end{equation}
+The grid is $\mathcal{R}=\{0.05,0.1,0.2,0.5,1,2\}$, and the running maximum is updated after each event. The grid spans relative rate increases from 5\% to 200\%, allowing the detector to accommodate alternatives of different strengths. The grid is specified before evaluation to limit model complexity and avoid tuning the alternative rate ratios on the test data.
+
+Linear CUSUM accumulates the signed increment $1-g_k$ and resets whenever the running sum becomes negative:
+
+\begin{equation}C_n=\max\{0,\,C_{n-1}+1-g_n\},\end{equation}
+and alarms when $C_n$ crosses its threshold. A large gap produces a negative increment that can return the statistic to zero, so detection requires a sustained decrease in the rescaled gap, i.e., a sustained increase in event rate. This reset makes the statistic sensitive to overdispersion.
+
+LR-CUSUM applies the same recursion to the log-likelihood-ratio increment:
+
+\begin{equation}C_n^{\mathrm{LR}}=\max\{0,\,C_{n-1}^{\mathrm{LR}}+\ell_n(1)\}.\end{equation}
+It is therefore a one-sided CUSUM for a doubling of the event rate, with the same reset rule and threshold calibration as Linear CUSUM.
+
+The likelihood-ratio (LR) mixture combines $J=6$ likelihood ratios over the same grid with uniform weights $w_j=1/J$:
+
+\begin{equation}E_n=\sum_{j=1}^{J}w_j\exp\bigl(L_n(r_j)\bigr).\end{equation}
+The mixture is computed recursively, and the threshold is the $(1-0.02)$ quantile of validation negative maxima. We call it an LR mixture rather than an e-process: because the null rate is estimated retrospectively in some configurations and the empirical background need not satisfy the Poisson assumption, no anytime-valid error-control guarantee is asserted for the implemented statistic. We refer to this detector as the LR mixture.
+
+Window count compares the number of events in a trailing window of duration $w=6$ h with the expected count:
+
+\begin{equation}W(t)=N\bigl((t-w,t]\bigr)-\lambda_0 w.\end{equation}
+The statistic increases by one when an event enters the window and decreases by one when an event leaves it; the expected count $\lambda$0w is constant. The alarm threshold is calibrated on validation negatives. This statistic is closely related to a fixed-window count test and serves as a low-complexity reference. All detectors share the same host folds, warm-up lengths, threshold quantile and tie-breaking rule. No hyperparameter was tuned on the test folds: the rate grid and the number of mixture components were fixed before the experiments, and the neural baselines use the same five seeds and the same calibration split. All detectors are evaluated using the same procedure to isolate the effects of evaluation protocols. Detector comparisons are therefore conditional on the common calibration procedure.
+
+For all detectors the threshold is the $(1-0.02)$ quantile of the maximum validation score of held-out negative pairs, frozen before test evaluation. Ties at the threshold are broken by the earliest crossing. Once the null parameters and thresholds are specified, the scoring rules operate sequentially. However, the retrospective parameter construction in S0 and S1 does not satisfy a strictly causal deployment protocol; S2 provides a common pre-window estimation rule for both classes. The six detectors address different statistical objectives: CUSUM is designed for change detection and is often evaluated by average run length, whereas the LR mixture targets a fixed null under a mixture alternative. We do not claim that one family is inherently superior; including both tests whether the protocol effect is specific to one construction.
+
+\subsection{Data partitioning and statistical analysis}\label{sec:5.3}
+Hosts are split 60/20/20 into training, validation and test sets, with no host overlap. The null intensity is estimated on a warm-up segment; the threshold is the (1 - 0.02) quantile of validation negative scores, frozen before test evaluation. Test false alarms are measured on held-out negatives only. Detection probability and RMST are computed over all test positives, with non-detections contributing the full window.
+
+A single 60/20/20 split leaves only 36 test positive pairs and makes the result sensitive to one partition. We therefore evaluate each host using out-of-fold predictions: for each of five host folds, thresholds and calibration are estimated on the other four folds, and the fold is tested once. The evaluation uses 180 positive pairs from profile A and 2,198 negative pairs; profile C has no negative pairs and is treated as a detection-only auxiliary analysis. Cross-fitting allows all 180 positive pairs to contribute to test evaluation but does not make them independent: the 180 positives come from 30 hosts, training folds overlap, and hosts within a collection cell are correlated. A host-cluster bootstrap (5,000 resamples of the 30 hosts) provides 95\% intervals, and the host is treated as the effective replication unit.
+
+\section{Experimental Results}\label{sec:6}
+\subsection{Effects of evaluation protocols}\label{sec:6.1}
+Table~\ref{tab:3} compares detection probabilities under matched and mismatched background conditions at the full-threshold and full-grid setting (T = 1, G = 1) at $\rho$ = 20. The complete eight-row factorial design is provided as Table S2 in the supplementary material.
+
+\begin{table}[!ht]\centering\small\setlength{\tabcolsep}{3pt}
+\caption{Effect of background matching at T = 1 and G = 1 under Poisson background ($\rho$ = 20, 24 h detection).}\label{tab:3}
+\begin{tabularx}{\columnwidth}{l>{\centering\arraybackslash}X>{\centering\arraybackslash}X}
+\toprule
+Detector & B0 & B1 \\
+\midrule
+FixedLR & 0.000 & 0.083 \\
+GLRT & 0.167 & 0.250 \\
+Linear CUSUM & 1.000 & 0.000 \\
+LR-CUSUM & 1.000 & 0.056 \\
+LR mixture & 0.167 & 0.139 \\
+Window count & 1.000 & 0.083 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+Holding out the threshold-selection data raises the realized false-alarm proportion from 2.1\% to 2.4--3.7\%, and extending the candidate grid improves GLRT detection from 11.1\% to 22.2\% and LR mixture detection from 8.3\% to 13.9\%; both effects are visible in Table S2. At T = 1, G = 1, background matching leaves FixedLR and GLRT at low detection (0.000 and 0.167 under B0), while the CUSUM variants and the window count fall from 100\% to 0\%, 5.6\% and 8.3\%. The effect of background matching therefore depends on the detector and its operating regime.
+
+\subsection{Detection performance under background mismatch}\label{sec:6.2}
+Table~\ref{tab:4} lists the cross-fitted results at $\rho$ = 20 for all six detectors, together with paired effects and detection delay. Detection, false alarms, the host-clustered paired difference and RMST are listed together.
+
+\begin{table}[!ht]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Detection performance and paired effects at $\rho$ = 20 under the empirical-gap S0 protocol (180 positive pairs, 2,198 negative pairs; FAR = empirical false-alarm proportion).}\label{tab:4}
+\par\smallskip\emph{(a) Detection and false-alarm proportions}\par
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Detector & B0 & B1 & B0 FAR & B1 FAR \\
+\midrule
+FixedLR & 0.350 & 0.039 & 0.022 & 0.023 \\
+GLRT & 0.411 & 0.022 & 0.022 & 0.020 \\
+Linear CUSUM & 1.000 & 0.000 & 0.064 & 0.054 \\
+LR-CUSUM & 1.000 & 0.028 & 0.028 & 0.023 \\
+LR mixture & 1.000 & 0.000 & 0.026 & 0.054 \\
+Window count & 0.978 & 0.000 & 0.038 & 0.035 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\par\smallskip\emph{(b) Paired effects and RMST}\par
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Detector & $\Delta P$ & 95\% CI & RMST B0 & RMST B1 \\
+\midrule
+FixedLR & 0.311 & 0.233--0.389 & 15.79 & 23.12 \\
+GLRT & 0.389 & 0.306--0.467 & 14.84 & 23.52 \\
+Linear CUSUM & 1.000 & degenerate & --- & 24.00 \\
+LR-CUSUM & 0.972 & 0.950--0.989 & 2.02 & 23.72 \\
+LR mixture & 1.000 & degenerate & 1.87 & 24.00 \\
+Window count & 0.978 & 0.956--0.994 & --- & 24.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+Degenerate intervals are empirical bootstrap intervals [1.000, 1.000]; “---” indicates that RMST was not computed for that detector.
+
+At $\rho$ = 20, FixedLR and GLRT have substantially higher RMST values under matched conditions than under mismatched conditions.
+
+Background matching substantially reduces detection probability and increases RMST, despite comparable empirical false-alarm proportions. The difference between B0 and B1 is large for every detector, but its size varies. Detection probabilities for FixedLR and GLRT decrease by 31.1 and 38.9 percentage points, respectively, after background matching; the CUSUM variants, the LR mixture and the window count fall to 0--2.8\%. The false-alarm proportions remain in the same range under both protocols (0.020--0.064), so the reduction cannot be explained solely by differences in the measured false-alarm proportions. FixedLR and GLRT are already at a low detection level under B0, which limits how far they can fall; their paired differences are nevertheless positive in every host-cluster resample.
+
+The LR mixture has a higher false-alarm proportion under B1 than under B0 at $\rho$ = 20 (0.054 vs 0.026). The threshold is estimated on the matched null model, so the same nominal 2\% target produces a larger realized proportion. The lower detection probability under B1 is therefore not accompanied by a lower empirical false-alarm proportion. The two detectors with 100\% detection under B0 and 0\% under B1 have degenerate bootstrap intervals ([1.000, 1.000]); these indicate a complete reversal in every resample but do not capture population uncertainty. As an auxiliary reference, 30/30 full reversals give a Clopper--Pearson interval of [0.884, 1.000] for the proportion of reversed hosts. LR-CUSUM is not degenerate (0.972, 95\% CI 0.950--0.989).
+
+Figure~\ref{fig:4} compares detection probabilities at four background-to-C2 ratios. At $\rho$ = 0.2 all three plotted detectors detect every positive under both protocols, resulting in identical detection probabilities. At $\rho$ = 1, background matching reduces detection probabilities by 6.1, 14.4 and 50.0 percentage points for FixedLR, GLRT and the LR mixture, respectively. At $\rho$ = 5 and 20 the matched rates of the three detectors fall below 13\% and 4\%, while the mismatched rates remain between 35\% and 100\%.
+
+\begin{figure}[!ht]\centering
+\includegraphics[width=\columnwidth]{figs/fig4.pdf}
+\caption{24 h detection as a function of background-to-C2 ratio for FixedLR, GLRT and the LR mixture. Solid lines: B1 (matched); dashed lines: B0 (mismatched).}\label{fig:4}
+\end{figure}
+\subsection{Sensitivity to null estimation}\label{sec:6.3}
+Table~\ref{tab:5} compares four null-construction rules, from the asymmetric S0 protocol to the benign-only oracle S3. All variants use the same host folds and threshold rule; S0 and S1 use 24 h, S2 and S3 use 18 h.
+
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{1.5pt}
+\caption{Sensitivity to null estimation at $\rho$ = 20 (B0 / B1 detection; S0/S1 use 24 h and S2/S3 use 18 h; S3 is an oracle benign-history reference).}\label{tab:5}
+\begin{tabularx}{\columnwidth}{l>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X}
+\toprule
+Detector & S0 & S1 & S2 & S3 \\
+\midrule
+FixedLR & 0.606 / 0.039 & 0.533 / 0.267 & 0.422 / 0.050 & 0.450 / 0.078 \\
+GLRT & 0.800 / 0.022 & 0.744 / 0.344 & 0.500 / 0.033 & 0.450 / 0.078 \\
+LR-CUSUM & 1.000 / 0.028 & 1.000 / 0.811 & 0.983 / 0.056 & 0.983 / 0.072 \\
+LR mixture & 1.000 / 0.000 & 1.000 / 1.000 & 0.928 / 0.006 & 0.933 / 0.006 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+Under S2, both classes use the first six hours to estimate the null and are scored over the remaining 18 h. At $\rho$ = 20, matched detection is 0.6--5.6\% while mismatched detection is 42.2--98.3\%. The benign-only oracle variant S3 gives 0.6--7.8\% matched and 45.0--98.3\% mismatched, so contamination of the positive pre-window accounts for part of the S2 reduction but the mismatch effect persists when the estimate uses benign events only.
+
+With retrospective reference parameters S1, matched detection rises to 26.7--100\%, and the LR mixture reaches 100\% under both protocols. In the empirical-background experiment of Table~\ref{tab:4}, the asymmetric protocol S0, in which positives use the injection rate and negatives a first-half estimate, produces 0--4\% matched and 35--100\% mismatched detection; the observed reduction reflects both background mismatch and asymmetric null estimation. The realized false-alarm proportions range from 0.019 to 0.054 and are reported for all four rules in Table S6. The results under S1 and S2 illustrate the sensitivity of detection performance to null-rate estimation and observation duration. The S0 rows in Table~\ref{tab:5} come from the null-estimation sensitivity experiment, which draws Poisson background samples; Table~\ref{tab:4} resamples empirical gaps. The two therefore differ, particularly for FixedLR and GLRT (0.606 vs 0.350 and 0.800 vs 0.411 at $\rho$ = 20), so comparisons should be made within a table rather than across the two.
+
+\subsection{Detection delay and observation horizon}\label{sec:6.4}
+The results in Table~\ref{tab:4} show that background matching reduces detection probability and increases RMST. At $\rho$ = 20, the restricted mean time to alarm is 15.79 h under B0 and 23.12 h under B1 for FixedLR, 14.84 and 23.52 h for GLRT, and 2.02 and 23.72 h for LR-CUSUM, with non-detections contributing 24 h. Under B1, the LR mixture detects no positive pairs, yielding an RMST of 24 h.
+
+Figure~\ref{fig:5} shows cumulative detection at 1, 3, 6, 12 and 24 h for the matched protocol. Thresholds are selected once per fold at the 24 h horizon and then applied to shorter windows; the curves are therefore detection-versus-time curves for one monitoring policy, not separately calibrated operating points. At $\rho$ = 0.2 most alarms are triggered between 3 and 12 h. At $\rho$ = 1 they spread across 6--24 h. At $\rho$ $\geq$ 5 the curves are nearly flat, so extending the window within 24 h does not recover detection. Cumulative false-alarm proportions are non-decreasing per detector; for FixedLR at $\rho$ = 20 they are 0.013, 0.021, 0.023, 0.023 and 0.023 at 1, 3, 6, 12 and 24 h, and for the LR mixture 0.000, 0.000, 0.014, 0.036 and 0.054. The detection curves are obtained using fixed thresholds across all observation horizons.
+
+\begin{figure}[!ht]\centering
+\includegraphics[width=\columnwidth]{figs/fig5.pdf}
+\caption{Cumulative matched detection at 1, 3, 6, 12 and 24 h for FixedLR, GLRT and the LR mixture at four background ratios. Thresholds are fixed at the 24 h calibration horizon.}\label{fig:5}
+\end{figure}
+\subsection{Robustness and supplementary analyses}\label{sec:6.5}
+Table~\ref{tab:6} compares independent-gap resampling with contiguous 50-gap block resampling under the matched protocol, showing detection and the corresponding empirical false-alarm proportions. Table~\ref{tab:7} gives the fixed-window neural baselines at the two high-background ratios. Both experiments follow the same cross-fitting and threshold-selection procedure as the main experiments.
+
+\begin{table}[!ht]\centering\small\setlength{\tabcolsep}{3pt}
+\caption{Sensitivity to background resampling (matched condition, B1; LR mix. = LR mixture; FAR = empirical false-alarm proportion).}\label{tab:6}
+\begin{tabularx}{\columnwidth}{l>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X}
+\toprule
+$\rho$ & Detector & Indep. det. & Indep. FAR & Block det. & Block FAR \\
+\midrule
+1 & FixedLR & 0.911 & 0.021 & 0.672 & 0.021 \\
+1 & GLRT & 0.728 & 0.020 & 0.583 & 0.020 \\
+1 & LR mix. & 0.456 & 0.030 & 0.500 & 0.022 \\
+5 & FixedLR & 0.128 & 0.020 & 0.089 & 0.021 \\
+5 & GLRT & 0.117 & 0.021 & 0.078 & 0.022 \\
+5 & LR mix. & 0.006 & 0.043 & 0.006 & 0.041 \\
+20 & FixedLR & 0.039 & 0.023 & 0.022 & 0.020 \\
+20 & GLRT & 0.022 & 0.020 & 0.022 & 0.020 \\
+20 & LR mix. & 0.000 & 0.054 & 0.000 & 0.053 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+Retaining local dependence lowers matched detection at $\rho$ = 1 from 0.911 to 0.672 for FixedLR, from 0.728 to 0.583 for GLRT, and raises it slightly for the LR mixture (0.456 to 0.500). At $\rho$ = 5 and 20 the two constructions are close, and detection probabilities under matched conditions remain low. The block experiment therefore affects detection probabilities at lower background intensities but does not remove the high-background pattern. It also shows that neither resampling method consistently yields higher detection probabilities: the LR mixture shows a higher detection rate under block resampling at $\rho$ = 1, while detection probabilities decrease for FixedLR and GLRT. Because the block experiment was run only under B1, it is a robustness check on the matched condition, not a full B0/B1 replication.
+
+\begin{table}[!ht]\centering\small\setlength{\tabcolsep}{3pt}
+\caption{Fixed-window neural baselines and count-only reference across background ratios (FAR = empirical false-alarm proportion).}\label{tab:7}
+\begin{tabularx}{\columnwidth}{l>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X}
+\toprule
+$\rho$ & Model & B0 detection & B1 detection & B0 FAR & B1 FAR \\
+\midrule
+1 & Count-only & 0.200 & 0.000 & 0.056 & 0.056 \\
+5 & Count-only & 1.000 & 0.000 & 0.056 & 0.056 \\
+20 & Count-only & 1.000 & 0.000 & 0.056 & 0.054 \\
+5 & CNN & 1.000 & 0.260 & 0.036 & 0.022 \\
+5 & GRU & 0.581 & 0.029 & 0.036 & 0.021 \\
+20 & CNN & 1.000 & 0.030 & 0.036 & 0.019 \\
+20 & GRU & 0.679 & 0.023 & 0.036 & 0.021 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+At $\rho$ = 5 the CNN falls from 1.000 under B0 to 0.260 under B1, and the GRU from 0.581 to 0.029; at $\rho$ = 20 the corresponding rates are 0.030 and 0.023. The neural baselines therefore show the same direction as the statistical detectors: performance measured under a mismatched protocol is much higher than under a matched one. One possible explanation for the GRU's rising B0 rate is that the injected background creates a count and sequence-length cue that is absent from negative sequences; the CNN already achieves 100\% detection under B0.
+
+A count-only threshold baseline detects all positive pairs under B0 at $\rho$ = 5 and 20, but none under B1, with a realized false-alarm proportion of 0.054--0.056 because the count is discrete. This reproduces the direction of the GRU's B0 trend and shows that a count cue is sufficient to generate the observed pattern. It does not show that the GRU relies on that cue.
+
+The neural models use overlapping training and calibration folds, which may affect threshold calibration. Their performance is evaluated on separate outer test folds, and the direction of the resulting bias is unknown. The comparison is not a ranking of architectures. They serve as auxiliary evidence that the protocol effect is not specific to CUSUM-type statistics.
+
+The CTU-13 stress test uses 4,715 botnet-dominant pairs and background-only negatives. The empirical background-to-C2 ratio has median 0.01, yet only 1.9\% of the 2,535 test positives are detected at a pair-level false-alarm proportion of 1.7\%. The result suggests that destination-level null misspecification may contribute to poor detection, although alternative-model mismatch and label limitations cannot be excluded. The label-sensitivity analysis yields 91 pairs that triggered alarms on 19 distinct hosts over 138.3 host-days; the host-level rate is 0.137, while the pair-level alarm proportion is 0.765. The scoring kernel processes 0.083--0.139 $\mu$s per event on a single core, excluding parsing, I/O and model fitting.
+
+\section{Discussion}\label{sec:7}
+\subsection{Interpretation of the findings}\label{sec:7.1}
+The comparison under S2 provides evidence of background-mismatch effects under a common null-estimation procedure. At $\rho$ = 20, matched detection under S2 was 0.6--5.6\% while mismatched detection was 42.2--98.3\%; the benign-only oracle pre-window S3 gave 0.6--7.8\% and 45.0--98.3\%. Under S2, both classes use the same estimation procedure and observation horizon, which rules out differences in parameter availability as an explanation for the observed gap. Because S1 and S2 differ in both null-rate estimation and scoring duration, their individual effects cannot be separated in this comparison. Sequential detection accumulates evidence: under B0 the positive sequence contains an extra background process that the negative sequence lacks, and a null estimated on the negative side treats that process as persistent positive evidence. The asymmetric S0 protocol reduced detection from 0.35--1.00 to 0.00--0.04 at $\rho$ = 20, but the substantial reduction in detection probability mixes background mismatch with asymmetric null estimation; S1 shows that matched detection recovers to 27--100\% when retrospective reference parameters are used.
+
+The information-rate analysis explains the direction of these effects. The ratio of the KL divergence rates does not directly quantify the difference in detection probability: the analysis compares per-hour divergences under an idealized model, whereas the experiments measure finite-window detection with estimated thresholds. At $\rho$ = 5 the optimal Poisson test reaches 0.819, while matched FixedLR reaches 0.128; the gap may reflect differences in detector efficiency, threshold estimation and the overdispersed empirical background, and cannot be attributed to a single factor. The empirical background is strongly overdispersed, so a Poisson null is misspecified in both B0 and B1. This misspecification may partly explain the low detection probabilities under matched conditions even when the protocol is symmetric, and why the theoretical reference is used as a bound rather than as a prediction.
+
+CUSUM and LR mixtures target different objectives: change detection under an average-run-length constraint versus a fixed-null sequential test. Holding the false-alarm proportion fixed while leaving the statistical target implicit can therefore rank detectors differently. We report the target of each construction and do not claim a universal ranking. A similar limitation concerns the neural baselines: overlapping training and calibration folds may affect threshold calibration, and their false-alarm proportions are therefore not an independent estimate of deployment false alarms. They serve as auxiliary evidence rather than as a comparison of architectures.
+
+\subsection{Implications for sequential C2 evaluation}\label{sec:7.2}
+In practical evaluations, a sequential C2 study should state how background traffic is constructed, which observations are available for null estimation, and how alarm thresholds are selected. Detection probability and delay should be reported together with false alarms measured on held-out negative sequences. We recommend symmetric background injection and a common pre-window estimation procedure for sequential C2 evaluation. When empirical background traffic is resampled, contiguous-block resampling can be used to assess sensitivity to local temporal dependence. Detection probability, empirical false-alarm proportion and RMST should be reported under the same observation horizon.
+
+Background mismatch can often be detected before the full experiment is run. A useful diagnostic is to compare the event rate of positives and negatives after the injection step, and to compare the null estimate used for positives with the rate observed on the negative side. If the positive null is close to the injection rate while the negative null is estimated from a much quieter sequence, the two classes are evaluated under different statistical conditions. A second diagnostic is to remove the injected component from the positive side and recompute detection without recalibrating the threshold; a large drop indicates that the measured effect depends on the additional process rather than on C2 timing.
+
+A third is to repeat the experiment with a common pre-window and with a benign-only pre-window, as in S2 and S3, and to report whether the qualitative finding persists. These checks are inexpensive relative to retraining a detector and can be included in benchmark validation.
+
+Reproducible sequential C2 evaluation requires explicit documentation of background construction, null-rate estimation and threshold calibration. Detector performance should be reported using detection probability, empirical false-alarm proportion and RMST under a specified observation horizon. The audit in Section S6 indicates that these reporting practices are not consistently followed in existing studies, although background consistency itself is often satisfied; the risk is therefore better described as an under-specified protocol than as a known widespread error.
+
+\subsection{Threats to validity and limitations}\label{sec:7.3}
+The semi-synthetic design uses recorded C2 event timestamps but a constructed background resampled from CTU-13, not captured at the same destination. This is a threat to construct validity: the injected process reproduces marginal burstiness but not the destination-specific correlation of a real enterprise background. The block-resampling check addresses part of this concern by retaining local dependence, but it was run only under B1 and therefore does not replicate the full B0/B1 contrast. The 180 positives limit precision; paired intervals are wide, and boundary cases are supplemented by exact binomial bounds. The host split reduces but does not eliminate correlation among positives from the same collection cell, so the effective sample size is smaller than the pair count suggests.
+
+The neural baselines are small supervised models that use overlapping training and calibration sets, which may affect threshold calibration. Their performance is evaluated on separate outer test folds, but the reported false-alarm proportions are not an independent estimate of deployment false alarms; these models do not represent large pre-trained detectors.
+
+False-alarm proportions are pair-level, not host-day rates, because host-level aggregation is not uniformly supported by the data. The empirical component covers one C2 profile and 24 h captures; the 72 h and 168 h curves are model projections, and the magnitude of the effect in operational networks remains unknown. Finally, the audit covers a small number of accessible papers and codes only what their texts report; it cannot establish how often background mismatch occurs in unpublished pipelines. Together, these limitations restrict the generalizability of the findings to the experimental conditions considered in this study.
+
+\section{Conclusion}\label{sec:8}
+This study examined how background construction and null estimation affect sequential C2 evaluation. Under a common pre-window rule, mismatched backgrounds produced much higher detection than matched ones, and a benign-only pre-window gave similar results, so the effect cannot be explained solely by contamination of the positive pre-window. The magnitude depends on the information available for null estimation. A Poisson analysis explains the direction of these effects, and the block-resampling experiment further shows that detection probabilities remain low under matched conditions at high background-to-C2 ratios. Background construction and null estimation should therefore be reported explicitly. The findings are limited to profile A of TQH-C2 and the semi-synthetic conditions considered here; the magnitude of these effects in operational networks remains unknown.
+
+\section*{CRediT authorship contribution statement}
+Xi Yao: Conceptualization, Methodology, Software, Writing -- original draft. Yan Feng: Supervision, Validation, Writing -- review \& editing. Fuxing Wang: Data curation, Investigation, Visualization.
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Funding}
+This work was supported by the Science and Technology Projects of Ngari Prefecture, Xizang Autonomous Region, China (Grant No. QYXTZX-AL2026-01).
+
+\section*{Data availability}
+CTU-13 is available from the Stratosphere IPS project (\url{https://stratosphereips.org/category/dataset.html}); CIC-IoT2023 is available from the Canadian Institute for Cybersecurity (\url{https://www.unb.ca/cic/datasets/iotdataset-2023.html}); TQH-C2 is available from Zenodo at \url{https://doi.org/10.5281/zenodo.23902887} under its original license. The supplementary artifact provided with the submission contains the audit scripts, the protocol-ablation code, the cross-fitting splits for the empirical background, the fairness-check code, the multi-seed CNN/GRU training code, the CTU-13 stress-test script, the detection-curve generator, and all derived result files. A public repository will be linked upon acceptance.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the writing process}
+During the preparation of this work the authors used ChatGPT (OpenAI) to improve the language and readability of the manuscript. After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the publication.
+
+{\sloppy
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+}
+
+\end{document}

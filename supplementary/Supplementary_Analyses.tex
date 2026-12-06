@@ -1,0 +1,202 @@
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Termes}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{longtable}
+\usepackage{amsmath}
+\usepackage{caption}
+\usepackage{microtype}
+\captionsetup{font=small}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thepage}{S\arabic{page}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\title{Supplementary Materials\\[2pt]\large Background Mismatch in Sequential C2 Detection: An Information-Theoretic and Empirical Study}
+\author{Xi Yao, Yan Feng, Fuxing Wang\\School of Information Science and Technology, Xizang University, Lhasa 850000, China}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent This document provides additional experimental results, implementation details, statistical analyses, and reproducibility information supporting the main article.
+
+\section{Experimental configuration and reproducibility}
+
+The main experiments use the profile-A cells of TQH-C2 (beacon intervals 30, 300, 1800 and 3600 s; jitter 0, 30 and 70), with CTU-13 background gaps resampled to the target rate. Positive and negative pairs are split by host into five folds; thresholds are the 98th percentile of validation negative maxima and are frozen before testing. Host splits use a stable hash, so the folds are reproducible without storing an index file. The cross-fitting script, the fairness-check harness, the neural training code, the CTU-13 stress test and the figure generators are provided in the accompanying artifact. Random seeds are fixed; the five neural seeds are 0--4.
+
+\section{Extended benchmark audit}
+
+The per-cell single-feature matrix is reported as Figure 1 of the main text; the underlying values are provided in the accompanying artifact. Table~\ref{tab:bg} reports the background statistics that motivate the use of CTU-13 as the empirical background source.
+
+
+
+\begin{table}[H]\centering\small
+\caption{Background statistics (medians) for the two sources.}
+\label{tab:bg}
+\begin{tabular}{lccc}
+\toprule
+Source & Hourly-count Fano factor & Lag-1 autocorrelation & Gap CV \\
+\midrule
+TQH-C2 & 0.96 & $-0.10$ & 0.83 \\
+CTU-13 & 44.9 & 0.16 & 2.51 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Complete protocol ablation}
+
+Table~\ref{tab:fact} gives all eight configurations of the $2^3$ design. The main text reports the T=1, G=1 contrast.
+
+\begin{table}[H]\centering\small
+\caption{Full $2^3$ protocol ablation on profile A ($\rho=20$, 24 h detection).}
+\label{tab:fact}
+\begin{tabular}{ccccccccc}
+\toprule
+T & B & G & FixedLR & GLRT & Linear CUSUM & LR-CUSUM & LR mixture & Window \\
+\midrule
+0 & 0 & 0 & 0.000 & 0.000 & 1.000 & 0.806 & 0.000 & 1.000 \\
+0 & 0 & 1 & 0.000 & 0.139 & 1.000 & 0.806 & 0.111 & 1.000 \\
+0 & 1 & 0 & 0.083 & 0.111 & 0.000 & 0.056 & 0.083 & 0.083 \\
+0 & 1 & 1 & 0.083 & 0.222 & 0.000 & 0.056 & 0.139 & 0.083 \\
+1 & 0 & 0 & 0.000 & 0.000 & 1.000 & 1.000 & 0.000 & 1.000 \\
+1 & 0 & 1 & 0.000 & 0.167 & 1.000 & 1.000 & 0.167 & 1.000 \\
+1 & 1 & 0 & 0.083 & 0.111 & 0.000 & 0.056 & 0.056 & 0.083 \\
+1 & 1 & 1 & 0.083 & 0.250 & 0.000 & 0.056 & 0.139 & 0.083 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Extended detection and statistical results}
+
+Table~\ref{tab:workpoints} reports all background ratios and detectors. Table~\ref{tab:neural} reports the five-seed neural results. The workpoint table is the authoritative source for the six-detector comparison; no separate detector table is reported.
+
+\begin{table}[H]\centering\small
+\caption{Cross-fitted detection and pair-level false alarm proportions, profile A (180 positive pairs, 2,198 negative pairs; FAR = empirical false-alarm proportion).}
+\label{tab:workpoints}
+\begin{tabular}{cccccc}
+\toprule
+$\rho$ & Detector & B0 det. & B0 FAR & B1 det. & B1 FAR \\
+\midrule
+0.2 & FixedLR & 1.000 & 0.022 & 1.000 & 0.024 \\
+0.2 & GLRT & 1.000 & 0.022 & 1.000 & 0.024 \\
+0.2 & Linear CUSUM & 1.000 & 0.064 & 0.200 & 0.055 \\
+0.2 & LR-CUSUM & 1.000 & 0.028 & 1.000 & 0.031 \\
+0.2 & LR mixture & 1.000 & 0.026 & 1.000 & 0.025 \\
+0.2 & Window count & 0.450 & 0.038 & 0.533 & 0.032 \\
+1 & FixedLR & 0.972 & 0.022 & 0.911 & 0.023 \\
+1 & GLRT & 0.872 & 0.022 & 0.728 & 0.020 \\
+1 & Linear CUSUM & 0.189 & 0.064 & 0.000 & 0.057 \\
+1 & LR-CUSUM & 0.939 & 0.028 & 0.339 & 0.030 \\
+1 & LR mixture & 0.956 & 0.026 & 0.456 & 0.030 \\
+1 & Window count & 0.700 & 0.038 & 0.106 & 0.038 \\
+5 & FixedLR & 0.383 & 0.022 & 0.128 & 0.020 \\
+5 & GLRT & 0.372 & 0.022 & 0.117 & 0.021 \\
+5 & Linear CUSUM & 1.000 & 0.064 & 0.000 & 0.056 \\
+5 & LR-CUSUM & 0.944 & 0.028 & 0.083 & 0.033 \\
+5 & LR mixture & 0.978 & 0.026 & 0.006 & 0.043 \\
+5 & Window count & 0.983 & 0.038 & 0.039 & 0.036 \\
+20 & FixedLR & 0.350 & 0.022 & 0.039 & 0.023 \\
+20 & GLRT & 0.411 & 0.022 & 0.022 & 0.020 \\
+20 & Linear CUSUM & 1.000 & 0.064 & 0.000 & 0.054 \\
+20 & LR-CUSUM & 1.000 & 0.028 & 0.028 & 0.023 \\
+20 & LR mixture & 1.000 & 0.026 & 0.000 & 0.054 \\
+20 & Window count & 0.978 & 0.038 & 0.000 & 0.035 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]\centering\small
+\caption{Fixed-window neural baselines (mean $\pm$ sd over five seeds; false-alarm proportion).}
+\label{tab:neural}
+\begin{tabular}{cccccc}
+\toprule
+$\rho$ & Protocol & Model & Detection & False alarms \\
+\midrule
+0.2 & B0 & CNN & 1.000 $\pm$ 0.000 & 0.031 $\pm$ 0.004 \\
+0.2 & B0 & GRU & 1.000 $\pm$ 0.000 & 0.022 $\pm$ 0.003 \\
+0.2 & B1 & CNN & 1.000 $\pm$ 0.000 & 0.024 $\pm$ 0.003 \\
+0.2 & B1 & GRU & 1.000 $\pm$ 0.000 & 0.029 $\pm$ 0.009 \\
+1 & B0 & CNN & 0.994 $\pm$ 0.007 & 0.045 $\pm$ 0.002 \\
+1 & B0 & GRU & 0.561 $\pm$ 0.269 & 0.128 $\pm$ 0.100 \\
+1 & B1 & CNN & 1.000 $\pm$ 0.000 & 0.021 $\pm$ 0.002 \\
+1 & B1 & GRU & 0.741 $\pm$ 0.102 & 0.020 $\pm$ 0.004 \\
+5 & B0 & CNN & 1.000 $\pm$ 0.000 & 0.036 $\pm$ 0.001 \\
+5 & B0 & GRU & 0.581 $\pm$ 0.069 & 0.036 $\pm$ 0.000 \\
+5 & B1 & CNN & 0.260 $\pm$ 0.033 & 0.022 $\pm$ 0.001 \\
+5 & B1 & GRU & 0.029 $\pm$ 0.015 & 0.021 $\pm$ 0.001 \\
+20 & B0 & CNN & 1.000 $\pm$ 0.000 & 0.036 $\pm$ 0.001 \\
+20 & B0 & GRU & 0.679 $\pm$ 0.056 & 0.036 $\pm$ 0.000 \\
+20 & B1 & CNN & 0.030 $\pm$ 0.019 & 0.019 $\pm$ 0.004 \\
+20 & B1 & GRU & 0.023 $\pm$ 0.005 & 0.021 $\pm$ 0.003 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Robustness and additional experiments}
+
+The block-resampling experiment is reported as Table 6 of the main text, and the neural baselines as Table 7. Table~\ref{tab:aux} collects the remaining auxiliary analyses: the CTU-13 stress test, the label-sensitivity check and the scoring-kernel microbenchmark. Full five-seed neural results are reported in Table~\ref{tab:neural} above. Profile C is detection-only: its B1 detection is 1.00, 0.95, 0.39 and 0.31 at $\rho=0.2,1,5,20$ for FixedLR, but no valid false-alarm estimate is available because the profile has no qualifying negative pairs.
+
+\begin{table}[H]\centering\small
+\caption{Auxiliary analyses not reported in the main text.}
+\label{tab:aux}
+\begin{tabular}{p{3.0cm}p{4.8cm}p{6.0cm}}
+\toprule
+Analysis & Setting & Key result \\
+\midrule
+CTU-13 stress test & 2,535 positive pairs & 1.9\% detection at 1.7\% pair-level false alarms \\
+Label sensitivity & 119 pairs, 19 hosts, 138.3 host-days & 0.137 host-level rate; 91 pairs that triggered alarms \\
+Scoring kernel & 1,000--20,000 events, single core & 0.083--0.139 $\mu$s per event \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+Table~\ref{tab:fairfar} reports the empirical false-alarm proportions for the four null-construction rules at $\rho=5$ and 20. The values accompany the detection results of Table 5 in the main text; S3 is the oracle benign-history reference. The S0 rows come from the fairness-check harness with Poisson background draws; the empirical-gap workpoints in Table~\ref{tab:workpoints} therefore differ slightly.
+
+\begin{table}[H]\centering\small
+\caption{Empirical false-alarm proportions for the four null-construction rules (B0 / B1).}
+\label{tab:fairfar}
+\begin{tabular}{lccccc}
+\toprule
+$\rho$ & Detector & S0 & S1 & S2 & S3 \\
+\midrule
+5 & FixedLR & 0.022 / 0.020 & 0.023 / 0.023 & 0.023 / 0.020 & 0.022 / 0.020 \\
+5 & GLRT & 0.020 / 0.021 & 0.026 / 0.021 & 0.023 / 0.020 & 0.022 / 0.020 \\
+5 & LR-CUSUM & 0.025 / 0.033 & 0.026 / 0.025 & 0.026 / 0.021 & 0.021 / 0.021 \\
+5 & LR mixture & 0.022 / 0.043 & 0.025 / 0.020 & 0.023 / 0.028 & 0.023 / 0.028 \\
+20 & FixedLR & 0.022 / 0.023 & 0.023 / 0.020 & 0.023 / 0.021 & 0.022 / 0.021 \\
+20 & GLRT & 0.020 / 0.020 & 0.026 / 0.020 & 0.023 / 0.021 & 0.022 / 0.021 \\
+20 & LR-CUSUM & 0.025 / 0.023 & 0.026 / 0.020 & 0.026 / 0.019 & 0.021 / 0.019 \\
+20 & LR mixture & 0.022 / 0.054 & 0.025 / 0.020 & 0.023 / 0.036 & 0.023 / 0.036 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Literature protocol audit}
+
+Coding was performed from the full text where accessible. BAYWATCH (2016) is listed in the table but could not be coded: the IEEE version is closed access, and no open full text was available at the time of writing. It is therefore marked as not coded rather than inferred from its abstract. Full citations for all studies appear in the main reference list. Y: yes; N: no; U: unclear; --: full text not accessed. BG: background consistency; TH: independent threshold; HS: host/scenario split; FA: windowed false alarms; DD: delay/censoring.
+
+\begin{table}[H]\centering\footnotesize
+\caption{Protocol audit of representative studies.}
+\label{tab:audit}
+\begin{tabular}{lccccccc}
+\toprule
+Study & Full text & BG & TH & HS & FA & DD & Sections \\
+\midrule
+{Apruzzese et al. (2017)} & Y & Y & N & N & U & N & IV-A/B \\
+{Y{\i}lmaz et al. (2026)} & Y & Y & N & N & N & U & 3.2/4 \\
+{Nguyen-Huu et al. (2026)} & Y & Y & N & Y & N & N & 5/6 \\
+{Cordero (2026)} & Y & Y & N & N & N & N & Methods \\
+{Garcia et al. (2014)} & Y & Y & Y & Y & Y & Y & 3.5/8.2 \\
+{Hu et al. (2016)} & N & -- & -- & -- & -- & -- & -- \\
+{Gupta et al. (2025)} & N & -- & -- & -- & -- & -- & -- \\
+{Do{\u{g}}an et al. (2025)} & N & -- & -- & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\end{document}

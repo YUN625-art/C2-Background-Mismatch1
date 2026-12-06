@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.aux
+*.log
+*.out
+*.spl
+*.bbl
+*.blg
+.DS_Store
+.venv/
+data/raw/

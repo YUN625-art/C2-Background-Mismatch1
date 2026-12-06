@@ -1,0 +1,16 @@
+{
+ "fixedLR": {
+  "pos": 2535,
+  "det": 0.0189,
+  "median_delay_h": 24.0,
+  "neg": 24303,
+  "far": 0.0166
+ },
+ "eproc": {
+  "pos": 2535,
+  "det": 0.0189,
+  "median_delay_h": 24.0,
+  "neg": 24303,
+  "far": 0.0166
+ }
+}

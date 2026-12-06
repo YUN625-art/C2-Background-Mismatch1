@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite the manuscript."
+title: "Background Mismatch in Sequential C2 Detection: An Information-Theoretic and Empirical Study"
+authors:
+  - family-names: "Yao"
+    given-names: "Xi"
+  - family-names: "Feng"
+    given-names: "Yan"
+  - family-names: "Wang"
+    given-names: "Fuxing"
+year: 2026
+type: software
