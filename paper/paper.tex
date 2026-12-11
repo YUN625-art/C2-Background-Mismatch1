@@ -6,6 +6,7 @@
 \setlength{\intextsep}{6pt plus 2pt minus 2pt}
 \setlength{\bibsep}{0pt}
 \usepackage{float}
+\usepackage{flafter}
 \usepackage{amsmath}
 \usepackage{booktabs}
 \usepackage{tabularx}
@@ -211,17 +212,18 @@ Optimal power in Table~\ref{tab:2} is computed for a non-randomized count test a
 At $\rho$ = 5 the optimal test reaches 0.819 while detection probabilities under matched conditions are 0.128, 0.117 and 0.006 (Section~\ref{sec:6}). Because the ideal model and the empirical background are different probability models, the difference cannot be attributed solely to detector efficiency; it shows that empirical detection performance is lower than the ideal Poisson benchmark. At $\rho$ = 20 the optimal test reaches 0.300 while the empirical detectors reach at most 0.04. The KL-implied bound is loose at small $\rho$ and is tighter at higher background-to-C2 ratios in Table~\ref{tab:2}. As the injected background rate increases, the matched rate decays as $I_{\mathrm{mat}}$ $\approx$ $\lambda_C$$^{2}$/(2($\lambda_B$+$\mu$)), whereas the mismatched rate grows as $I_{\mathrm{unm}} \approx \mu \ln(\mu/\lambda_B)$. These are standard asymptotic approximations of the Poisson KL divergence.
 
 \subsection{Count--timing information decomposition}\label{sec:4.3}
-For a fixed window of length T, an observed sequence is an event count N = N(T) together with ordered timestamps \textbackslash\{\}mathbf t = (t\_1, ..., t\_N). The joint distribution factorizes as p\_h(N, \textbackslash\{\}mathbf t) = p\_h(N) \textbackslash\{\}, p\_h(\textbackslash\{\}mathbf t \textbackslash\{\}mid N), so by the chain rule for the Kullback--Leibler divergence,
+For a fixed window of length $T$, an observed sequence is an event count $N = N(T)$ together with ordered timestamps $\mathbf t = (t_1, \ldots, t_N)$. The joint distribution factorizes as $p_h(N, \mathbf t) = p_h(N)\,p_h(\mathbf t \mid N)$, so by the chain rule for the Kullback--Leibler divergence,
 
 \begin{equation}D_{\mathrm{KL}}(P_1\|P_0) = D_{\mathrm{count}} + D_{\mathrm{timing}},\end{equation}
 where
 
 \begin{equation}D_{\mathrm{count}} = D_{\mathrm{KL}}\bigl(P_1(N)\,\|\,P_0(N)\bigr),\end{equation}
-\begin{equation}D_{\mathrm{timing}} = \mathbb E_{N\sim P_1}\Bigl[D_{\mathrm{KL}}\bigl(P_1(\mathbf t\mid N)\,\|\,P_0(\mathbf t\mid N)\bigr)\Bigr].\end{equation}
-For a homogeneous Poisson process of known constant intensity, the event times are conditionally uniform order statistics: p(\textbackslash\{\}mathbf t \textbackslash\{\}mid N = n) = n!/T\textasciicircum{}n. Hence P\_1(\textbackslash\{\}mathbf t\textbackslash\{\}mid N)=P\_0(\textbackslash\{\}mathbf t\textbackslash\{\}mid N) whenever both hypotheses are homogeneous Poisson models, and D\_timing = 0; the count is then a sufficient statistic. Under non-Poisson backgrounds D\_timing $\geq$ 0 and can be strictly positive, so the decomposition links the idealized Poisson analysis to the empirical timing experiments. It separates information, but the corresponding detection probabilities are not additive: the empirical contribution of each term must be estimated by controlled experiments rather than inferred from the divergence alone.
+\begin{equation}d(N) = D_{\mathrm{KL}}\bigl(P_1(\mathbf t\mid N)\,\|\,P_0(\mathbf t\mid N)\bigr),\end{equation}
+\begin{equation}D_{\mathrm{timing}} = \mathbb E_{N\sim P_1}\bigl[d(N)\bigr].\end{equation}
+For a homogeneous Poisson process of known constant intensity, the event times are conditionally uniform order statistics: $p(\mathbf t \mid N = n) = n!/T^n$. Hence $P_1(\mathbf t\mid N)=P_0(\mathbf t\mid N)$ whenever both hypotheses are homogeneous Poisson models, and $D_{\mathrm{timing}} = 0$; the count is then a sufficient statistic. Under non-Poisson backgrounds $D_{\mathrm{timing}} \geq 0$ and can be strictly positive, so the decomposition links the idealized Poisson analysis to the empirical timing experiments. It separates information, but the corresponding detection probabilities are not additive: the empirical contribution of each term must be estimated by controlled experiments rather than inferred from the divergence alone.
 
 \subsection{Conditional point-process view}\label{sec:4.4}
-The same reasoning extends to history-dependent intensity. Let $\lambda$\_h(t \textbackslash\{\}mid H\_t) be the conditional intensity under hypothesis h. The log-likelihood ratio of a sequence observed on [0,T] is
+The same reasoning extends to history-dependent intensity. Let $\lambda_h(t \mid \mathcal H_t)$ be the conditional intensity under hypothesis $h$. The log-likelihood ratio of a sequence observed on [0,T] is
 
 \begin{equation}L_T = \int_0^T \log\frac{\lambda_1(t\mid\mathcal H_t)}{\lambda_0(t\mid\mathcal H_t)}\,dN_t - \int_0^T \bigl[\lambda_1(t\mid\mathcal H_t)-\lambda_0(t\mid\mathcal H_t)\bigr]\,dt,\end{equation}
 and, under the usual integrability conditions,
@@ -230,13 +232,13 @@ and, under the usual integrability conditions,
 This is a standard conditional point-process identity, included here so that the constant-rate results of Section~\ref{sec:4.2} can be read as a special case of a general framework rather than as an isolated Poisson calculation.
 
 \subsection{Null-model misspecification}\label{sec:4.5}
-Let P\_0 be the true null and Q\_0 the null actually used to compute the sequential statistic. If the likelihood ratio dP\_1/dQ\_0 is well defined and integrable, then
+Let $P_0$ be the true null and $Q_0$ the null actually used to compute the sequential statistic. If the likelihood ratio $dP_1/dQ_0$ is well defined and integrable, then
 
 \begin{equation}\mathbb E_{P_1}\Bigl[\log\frac{dP_1}{dQ_0}\Bigr] = D_{\mathrm{KL}}(P_1\|Q_0),\end{equation}
 and the change in expected evidence relative to the correctly specified null is
 
 \begin{equation}\Delta_{\mathrm{null}} = D_{\mathrm{KL}}(P_1\|Q_0) - D_{\mathrm{KL}}(P_1\|P_0).\end{equation}
-This quantity can be positive or negative, so a misspecified null does not automatically inflate detection; its sign depends on how Q\_0 is chosen. This motivates the S0--S3 experiments of Section~\ref{sec:5}, which vary the null estimation rule while holding the observation model fixed.
+This quantity can be positive or negative, so a misspecified null does not automatically inflate detection; its sign depends on how $Q_0$ is chosen. This motivates the S0--S3 experiments of Section~\ref{sec:5}, which vary the null estimation rule while holding the observation model fixed.
 
 \section{Evaluation Methodology}\label{sec:5}
 \subsection{Experimental protocols and background construction}\label{sec:5.1}
@@ -483,7 +485,7 @@ Table~\ref{tab:8} reports pair-weighted pooled detection probabilities, so its B
 The cross-background results of Section~\ref{sec:6.6} use the 24 h S0 framework. To check whether the effect survives a deployable null-estimation rule, we re-ran the cross-background comparison under S2, which uses a common six-hour calibration window and an 18 h scoring window for both classes. Table~\ref{tab:9} reports the $\rho$ = 20 results.
 
 \begin{table}[!ht]\centering\small\setlength{\tabcolsep}{3pt}
-\caption{S2 cross-background B0/B1 detection at $\rho$ = 20 (6 h calibration, 18 h scoring; 24 h detection is a model projection; FAR = empirical false-alarm proportion).}\label{tab:9}
+\caption{S2 cross-background B0/B1 detection at $\rho$ = 20 (6 h calibration, 18 h scoring window; FAR = empirical false-alarm proportion).}\label{tab:9}
 \begin{tabularx}{\columnwidth}{l>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X}
 \toprule
 Background & FixedLR B0 & FixedLR B1 & GLRT B0 & GLRT B1 \\
@@ -515,7 +517,7 @@ CTU-SME-11 & B1 & 0.022 (0.010) & 0.067 (0.021) & 0.111 (0.051) & 0.144 (0.103) 
 \end{table}
 The realized false-alarm proportions track the nominal budgets, and the B0/B1 detection gap is not removed by lowering the budget; this supports interpreting the gap as a property of the protocol rather than of a single operating point.
 
-To isolate the count cue from the empirical gap distribution, we added a count-distribution-matched timing control: positives always receive empirical CTU-13 background, while negatives receive background at the same rate but with either no injection (B0), exponential/Poisson gaps (uniform timing), or empirical gaps (B1). The counts are matched in distribution (equal rate and Poisson count law), not paired exactly per sequence; replacing the bursty empirical gaps with uniform Poisson gaps keeps the rate and count distribution while removing the empirical temporal structure. Figure~\ref{fig:9} shows the three conditions.
+To isolate the count cue from the empirical gap distribution, we added a count-distribution-matched timing control: positives always receive empirical CTU-13 background, while negatives receive background at the same rate but with either no injection (B0), exponential/Poisson gaps (uniform timing), or empirical gaps (B1). The counts are matched in distribution (equal rate and Poisson count law), not paired exactly per sequence; replacing the bursty empirical gaps with uniform Poisson gaps keeps the rate and count distribution while removing the empirical temporal structure. In both the uniform and empirical conditions the injected count is first drawn from the same $\mathrm{Poisson}(\mu\, T)$ distribution and only then is the gap structure generated, so the count law is identical by construction. Figure~\ref{fig:9} shows the three conditions.
 
 \begin{figure}[!ht]\centering
 \includegraphics[width=\columnwidth]{figs/fig9.pdf}

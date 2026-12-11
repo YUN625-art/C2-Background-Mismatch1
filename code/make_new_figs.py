@@ -52,21 +52,25 @@ M = np.zeros((9, 4))
 for i, bg in enumerate(bg_names):
     for j, sc in enumerate(score_names):
         M[i * 3 + j] = data[(bg, sc)]
-fig, ax = plt.subplots(figsize=(3.6, 2.6), dpi=300)
-im = ax.imshow(M, cmap="viridis", vmin=0, vmax=1, aspect="auto")
+fig, ax = plt.subplots(figsize=(3.7, 2.7), dpi=300)
+im = ax.imshow(M, cmap="Blues", vmin=0, vmax=1, aspect="auto")
 ax.set_xticks([0, 1, 2, 3]); ax.set_xticklabels(["B0", "B1", "B0", "B1"])
 ax.set_yticks(range(9))
-ax.set_yticklabels([f"{bg}\n{sc}" for bg in bg_names for sc in score_names], fontsize=5)
-# add rho separator labels
-ax.text(-0.55, 1.0, "ρ = 5", fontsize=6, va="center")
-ax.text(2.55, 1.0, "ρ = 20", fontsize=6, va="center")
+ax.set_yticklabels([f"{bg} · {sc}" for bg in bg_names for sc in score_names], fontsize=5.5)
+# group labels on a top axis to avoid overlap
+ax_top = ax.twiny()
+ax_top.set_xlim(ax.get_xlim())
+ax_top.set_xticks([0.5, 2.5])
+ax_top.set_xticklabels([r"$\rho = 5$", r"$\rho = 20$"], fontsize=6.5)
+ax_top.spines["top"].set_visible(False)
+ax_top.tick_params(top=False)
 for i in range(9):
     for j in range(4):
         ax.text(j, i, f"{M[i, j]:.2f}" if M[i, j] > 0 else "0", ha="center", va="center",
-                fontsize=4.6, color="white" if M[i, j] > 0.5 else "black")
-fig.colorbar(im, ax=ax, shrink=0.8, label="24 h detection")
+                fontsize=4.6, color="white" if M[i, j] > 0.45 else "#0b2d4a")
+fig.colorbar(im, ax=ax, shrink=0.85, pad=0.02, label="24 h detection")
 ax.set_title("Diagnostic score comparison (B0/B1)")
-fig.tight_layout(pad=0.3)
+fig.subplots_adjust(left=0.24, top=0.86, bottom=0.10)
 fig.savefig(OUT + r"\fig7.pdf", bbox_inches="tight", pad_inches=0.02)
 fig.savefig(OUT + r"\fig7.png", bbox_inches="tight", pad_inches=0.02, dpi=300)
 plt.close(fig)

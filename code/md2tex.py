@@ -351,6 +351,7 @@ doc = r"""\documentclass[preprint,11pt,number,sort&compress]{elsarticle}
 \setlength{\intextsep}{6pt plus 2pt minus 2pt}
 \setlength{\bibsep}{0pt}
 \usepackage{float}
+\usepackage{flafter}
 \usepackage{amsmath}
 \usepackage{booktabs}
 \usepackage{tabularx}
