@@ -1,4 +1,4 @@
-"""Convert en_manuscript.md to an elsarticle (Computers & Security) LaTeX file."""
+"""Convert en_manuscript.md to an elsarticle LaTeX file."""
 import re, sys, os
 from pathlib import Path
 sys.path.insert(0, r"F:\JNCA\work")

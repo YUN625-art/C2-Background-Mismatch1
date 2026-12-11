@@ -1,9 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Unified cross-background build: FixedLR, GLRT, count-only, gap-CV timing-only.
-
-All scores come from the same injected sequences, host folds, seeds and thresholds,
-so Tables 8 and 10 are directly comparable.
-"""
+"""Unified cross-background scores: FixedLR, GLRT, count-only and gap-CV."""
 import json, os, math
 import numpy as np
 from collections import defaultdict

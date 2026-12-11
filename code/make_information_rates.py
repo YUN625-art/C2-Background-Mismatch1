@@ -1,4 +1,4 @@
-﻿import numpy as np, matplotlib
+import numpy as np, matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 mu=np.linspace(0.01,20,300)

@@ -1,6 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Generate Figures 6-9 (redesigned cross-background, diagnostic heatmap,
-forest plot, connected dot plot)."""
+"""Generate Figures 6-9."""
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt

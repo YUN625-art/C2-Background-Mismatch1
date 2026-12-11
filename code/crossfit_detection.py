@@ -1,10 +1,4 @@
-"""Cross-fitted detectability boundary experiment (TQH-C2 A and C).
-
-Every host is scored out-of-fold: thresholds/calibration come from the other four
-folds, so all positives (not just 20%) contribute. Background is injected from an
-empirical CTU-13 gap pool; B0 leaves negatives uninjected, B1 injects both sides.
-Grid: rho in {0.2, 1, 5, 20}; detectors: fixedLR, GLRT, e-Process, linear CUSUM.
-"""
+"""Cross-fitted B0/B1 detection experiment on TQH-C2 profiles A and C."""
 import json, os, math, csv, glob
 import numpy as np
 from collections import defaultdict

@@ -1,11 +1,4 @@
-"""Fairness check: unify the null-construction rule across positives and negatives.
-
-S0: positives use the experimental injection rate; negatives use a first-half
-    estimate (current protocol).
-S1: both use known parameters (positives: injection rate; negatives: full-window
-    rate plus injection). No estimation asymmetry; oracle benign rates.
-S2: both use a 6 h pre-window estimate and score only the remaining 18 h.
-"""
+"""Null-construction sensitivity (S0-S3) across background ratios."""
 import json, os, math
 import numpy as np
 from collections import defaultdict

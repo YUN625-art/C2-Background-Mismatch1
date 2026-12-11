@@ -1,10 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Count-matched timing control: empirical vs uniform (Poisson) background gaps.
-
-Positives always receive empirical CTU-13 background (B0). Negatives receive the
-same rate but either (a) no background (B0), (b) empirical gaps (B1), or (c)
-exponential/Poisson gaps with the same mean (count-matched, uniform timing).
-"""
+"""Count-matched timing control with empirical and uniform background gaps."""
 import json, os, math
 import numpy as np
 from collections import defaultdict

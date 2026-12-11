@@ -1,4 +1,4 @@
-﻿import math
+import math
 import numpy as np
 from scipy.stats import poisson
 from scipy.optimize import brentq

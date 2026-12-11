@@ -1,9 +1,4 @@
-"""CTU-13 end-to-end: detect real C2 channels among background pairs (no injection).
-
-H0 rate for every pair is the host's background event rate divided by a destination
-prior (unseen destination -> floor), so the C2 pair's own rate is not absorbed.
-Five-fold by source host; threshold from held-out negatives at 2%.
-"""
+"""CTU-13 real-traffic stress test without injection."""
 import csv, glob, math
 import numpy as np
 from collections import defaultdict

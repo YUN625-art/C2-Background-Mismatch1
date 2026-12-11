@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""P0 experiments: S2 cross-background, B0/B1 block resampling, detection-at-fixed-FAR."""
+"""S2 cross-background, B0/B1 block resampling and fixed-FAR experiments."""
 import json, os, math
 import numpy as np
 from collections import defaultdict

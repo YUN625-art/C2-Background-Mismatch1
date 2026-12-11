@@ -1,8 +1,4 @@
-"""2^3 protocol factorial on TQH-C2 (A and C separately), six detectors.
-
-Factors: independent threshold (T), matched background (B), full candidate grid (G).
-Detectors: fixedLR, GLRT, linear CUSUM, LR-CUSUM, e-process bank, window count.
-"""
+"""2^3 protocol factorial on TQH-C2 profiles A and C."""
 import json, os, math
 import numpy as np
 from collections import defaultdict

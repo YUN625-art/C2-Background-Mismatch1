@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Build benign background gap pools (per-session) and report per-session stats."""
+"""Build per-session benign background gap pools."""
 import os, csv, glob
 from datetime import datetime
 import numpy as np
