@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Count-matched B0 control: match injected event counts but vary temporal pool."""
+"""Count-only vs timing-only vs full (FixedLR) decomposition across backgrounds."""
 import json, os, math
 import numpy as np
 from collections import defaultdict
@@ -12,12 +12,14 @@ for i in ["1800", "3600"]:
         if os.path.exists(p):
             CELLS.append(p)
 
-POS_POOL = np.load(r"F:\JNCA\work\gap_pool.npy")          # CTU-13
-NEG_POOL = np.load(r"F:\JNCA\work\gap_pool_cicids.npy")   # CIC-IDS2017 (distinct structure)
+POOLS = {
+    "CTU-13": r"F:\JNCA\work\gap_pool.npy",
+    "CTU-SME-11": r"F:\JNCA\work\gap_pool_ctusme.npy",
+    "CIC-IDS2017": r"F:\JNCA\work\gap_pool_cicids.npy",
+}
 FULL = [0.05, 0.1, 0.2, 0.5, 1.0, 2.0]
 WIN = 24 * 3600.0
 TARGET = 0.02
-METHODS = ["fixedLR", "GLRT", "eproc"]
 
 
 def split(h):
@@ -46,18 +48,22 @@ def inject(base, mu, rng, pool):
     return np.sort(np.concatenate([base, t]))
 
 
-def paths(ts, lam0):
+def scores(ts, lam0):
     ts = np.asarray(ts, float)
     u = lam0 / 3600.0 * (ts - ts[0])
     g = np.maximum(np.diff(u), 1e-9)
     lr = {r: np.log1p(r) - r * g for r in FULL}
     fixed = np.cumsum(lr[1.0])
-    glrt = np.maximum.accumulate(np.array([np.cumsum(lr[r]) for r in FULL]).max(axis=0))
-    bank = np.cumsum(np.logaddexp.reduce(np.array([lr[r] for r in FULL]), axis=0) - math.log(len(FULL)))
-    return {"fixedLR": fixed, "GLRT": glrt, "eproc": bank}, ts[1:]
+    # count score = number of events within the 24 h window (counts accumulate)
+    count = np.arange(1, len(ts))  # events at each step
+    # timing score = -coefficient of variation of raw inter-arrival gaps (periodicity)
+    raw = np.maximum(np.diff(ts), 1e-12)
+    cv = raw.std() / raw.mean()
+    timing = -cv
+    return {"fixed": fixed, "count": count.astype(float), "timing": np.full(len(g), timing)}, ts[1:]
 
 
-def build(rho, mode):
+def build(pool, rho, matched):
     rng = np.random.default_rng(0)
     out = []
     for p in CELLS:
@@ -74,36 +80,31 @@ def build(rho, mode):
             i_eff = np.median(np.diff(base)) if len(base) > 1 else 3600.0
             mu = rho / max(i_eff, 1.0)
             if y:
-                ts = inject(base, mu, rng, POS_POOL)
+                ts = inject(base, mu, rng, pool)
                 lam = mu * 3600.0
+            elif matched:
+                ts = inject(base, mu, rng, pool)
+                lam = len(base) / max((base[-1] - base[0]) / 3600.0, 1e-3) + mu * 3600.0
             else:
-                if mode == "B1":
-                    ts = inject(base, mu, rng, POS_POOL)
-                    lam = len(base) / max((base[-1] - base[0]) / 3600.0, 1e-3) + mu * 3600.0
-                elif mode == "CM":
-                    # count-matched: inject negatives from a different pool at same rate
-                    ts = inject(base, mu, rng, NEG_POOL)
-                    lam = len(base) / max((base[-1] - base[0]) / 3600.0, 1e-3) + mu * 3600.0
-                else:  # B0 full (no injection)
-                    ts = base
-                    lam = len(base) / max((base[-1] - base[0]) / 3600.0, 1e-3)
+                ts = base
+                lam = len(base) / max((base[-1] - base[0]) / 3600.0, 1e-3)
             if len(ts) < 6:
                 continue
-            sc, times = paths(ts, lam)
+            sc, times = scores(ts, lam)
             mask = (times - ts[0]) <= WIN
             rec = {"host": h, "y": y}
-            for m in METHODS:
+            for m in ["fixed", "count", "timing"]:
                 rec[m] = sc[m][mask]; rec[m + "_t"] = times[mask]
             out.append(rec)
     return out
 
 
 def crossfit(data):
-    res = {m: {"pos": [], "neg": []} for m in METHODS}
+    res = {m: {"pos": [], "neg": []} for m in ["fixed", "count", "timing"]}
     for f in range(5):
         cal = [r for r in data if split(r["host"]) != f]
         te = [r for r in data if split(r["host"]) == f]
-        for m in METHODS:
+        for m in res:
             vn = [r[m].max() for r in cal if not r["y"]]
             if not vn:
                 continue
@@ -116,17 +117,22 @@ def crossfit(data):
 
 
 out = {}
-for rho in [5.0, 20.0]:
-    for mode in ["B0", "CM", "B1"]:
-        data = build(rho, mode)
-        res = crossfit(data)
-        row = {"n_pos": len(res["eproc"]["pos"]), "n_neg": len(res["eproc"]["neg"])}
-        for m in METHODS:
-            pos = np.array(res[m]["pos"]); neg = np.array(res[m]["neg"])
-            row[m] = {"det24": round(float(np.mean(pos < WIN)), 3),
-                      "far": round(float(np.mean(neg < WIN)), 3) if len(neg) else None}
-        out[f"rho{rho}_{mode}"] = row
-        print(rho, mode, row, flush=True)
+for name, path in POOLS.items():
+    pool = np.load(path)
+    if len(pool) > 300000:
+        pool = np.random.default_rng(0).choice(pool, 300000, replace=False)
+    for rho in [5.0, 20.0]:
+        for matched in [False, True]:
+            data = build(pool, rho, matched)
+            res = crossfit(data)
+            row = {}
+            for m in ["fixed", "count", "timing"]:
+                pos = np.array(res[m]["pos"]); neg = np.array(res[m]["neg"])
+                row[m] = {"det24": round(float(np.mean(pos < WIN)), 3),
+                          "far": round(float(np.mean(neg < WIN)), 3) if len(neg) else None}
+            key = f"{name}_rho{rho}_B{int(matched)}"
+            out[key] = row
+            print(key, row, flush=True)
 
-json.dump(out, open(r"F:\JNCA\work\count_matched_results.json", "w"), indent=1)
+json.dump(out, open(r"F:\JNCA\work\decomposition_results.json", "w"), indent=1)
 print("done")
