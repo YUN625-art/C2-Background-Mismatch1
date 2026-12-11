@@ -240,18 +240,39 @@ CTU-IoT-Malware-Capture-7-1 & 5,778 & 23.08 & 6.06 & 16.03 & 4.35 \\
 
 \section{IoT-23 external detection check}
 
-Table~\ref{tab:iot23det} reports the FixedLR detection of C\&C-HeartBeat windows against benign windows in the three stable IoT-23 scenarios, using the scenario's benign rate as the null and a 2\% threshold on negative windows.
+Table~\ref{tab:iot23det} reports the FixedLR detection of C\&C-HeartBeat windows against benign windows in the three stable IoT-23 scenarios. The null is the scenario's benign rate; the threshold is the 98th percentile of the 24 benign window scores, so one false alarm corresponds to 0.042.
 
 \begin{table}[H]\centering\small
 \caption{IoT-23 C\&C-HeartBeat detection against benign (1 h windows, FixedLR, benign-rate null).}
 \label{tab:iot23det}
-\begin{tabular}{lcccc}
+\begin{tabular}{lccccccc}
 \toprule
-Scenario & Positive windows & Negative windows & Detection & FAR \\
+Scenario & Pos. win. & Detected & Benign win. & False alarms & FAR & Benign rate/h & Threshold \\
 \midrule
-CTU-IoT-Malware-Capture-17-1 & 24 & 24 & 0.000 & 0.042 \\
-CTU-IoT-Malware-Capture-33-1 & 24 & 24 & 0.000 & 0.042 \\
-CTU-IoT-Malware-Capture-36-1 & 24 & 24 & 1.000 & 0.042 \\
+Capture-17-1 & 24 & 0 & 24 & 1 & 0.042 & 1310.1 & $-330.17$ \\
+Capture-33-1 & 24 & 0 & 24 & 1 & 0.042 & 57536.8 & $-17267.11$ \\
+Capture-36-1 & 24 & 24 & 24 & 1 & 0.042 & 111.0 & 119.06 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Gamma-renewal overdispersion sensitivity}
+
+Table~\ref{tab:gamma} reports all conditions of the Gamma-renewal sweep at $\rho=20$. Each condition re-runs the full cross-fitted evaluation on the same 180 positive and 2,198 negative pairs, with thresholds recalibrated per fold; cells give 24 h detection with the realized FAR in parentheses.
+
+\begin{table}[H]\centering\small
+\caption{Detection versus injected-background gap CV (Gamma renewal, $\rho=20$; FAR in parentheses).}
+\label{tab:gamma}
+\begin{tabular}{ccccc}
+\toprule
+Gap CV & FixedLR B0 & FixedLR B1 & GLRT B0 & GLRT B1 \\
+\midrule
+0.5 & 0.000 (0.023) & 0.017 (0.021) & 0.006 (0.026) & 0.261 (0.022) \\
+1 & 0.128 (0.023) & 0.033 (0.020) & 0.356 (0.026) & 0.044 (0.021) \\
+2 & 0.578 (0.023) & 0.017 (0.020) & 0.794 (0.026) & 0.022 (0.022) \\
+4 & 0.878 (0.023) & 0.033 (0.021) & 0.950 (0.026) & 0.022 (0.020) \\
+8 & 0.961 (0.023) & 0.011 (0.024) & 0.972 (0.026) & 0.017 (0.022) \\
+16 & 0.983 (0.023) & 0.000 (0.026) & 0.994 (0.026) & 0.000 (0.024) \\
 \bottomrule
 \end{tabular}
 \end{table}
