@@ -449,7 +449,7 @@ The results so far use background resampled from CTU-13. To test whether the pro
 
 \begin{figure}[!ht]\centering
 \includegraphics[width=\columnwidth]{figs/fig6.pdf}
-\caption{Cross-background B0/B1 detection at $\rho$ = 20. CTU-13, CTU-SME-11 and CIC-IDS2017 denote the benign gap pool used for background injection.}\label{fig:6}
+\caption{Cross-background B0/B1 detection at $\rho$ = 20 (24 h detection). Each panel connects the B0 (mismatched) and B1 (matched) detection for one detector; CTU-13, CTU-SME-11 and CIC-IDS2017 denote the benign gap pool used for background injection.}\label{fig:6}
 \end{figure}
 \begin{table}[!ht]\centering\small\setlength{\tabcolsep}{3pt}
 \caption{Cross-background B0/B1 detection at $\rho$ = 20 (24 h detection; each cell: B0 / B1, with FAR in parentheses).}\label{tab:8}
@@ -465,56 +465,25 @@ CIC-IDS2017 & 0.050 / 0.011 (0.023 / 0.021) & 0.078 / 0.017 (0.026 / 0.022) \\
 \end{table}
 The CTU-13 and CTU-SME-11 pools reproduce a large B0/B1 gap, while the CIC-IDS2017 pool shows only a small difference; because B0 and B1 both sit in a low-detection range there, we describe the effect as substantially weakened rather than absent.
 
-\begin{table}[!ht]\centering\small\setlength{\tabcolsep}{3pt}
-\caption{Cross-background B0-B1 detection difference at $\rho$ = 20 (host-cluster paired bootstrap, 95\% CI).}\label{tab:9}
-\begin{tabularx}{\columnwidth}{l>{\centering\arraybackslash}X>{\centering\arraybackslash}X}
-\toprule
-Background & FixedLR $\Delta$Pd (95\% CI) & GLRT $\Delta$Pd (95\% CI) \\
-\midrule
-CTU-13 & 0.533 (0.333--0.700) & 0.833 (0.667--0.933) \\
-CTU-SME-11 & 0.800 (0.633--0.933) & 0.867 (0.733--0.967) \\
-CIC-IDS2017 & -0.033 (-0.167--0.067) & -0.033 (-0.167--0.100) \\
-\bottomrule
-\end{tabularx}
-\end{table}
-Table~\ref{tab:8} reports pair-weighted pooled detection probabilities, so its B0-B1 difference is the difference of two pair-level proportions (for example, 0.533-0.039 = 0.494 for CTU-13 FixedLR). Table~\ref{tab:9} reports a different estimand: the host-cluster bootstrap mean, which weights the thirty hosts equally. The two can differ, and for near-zero effects such as CIC-IDS2017 the sign can change because detection is rare and concentrated in a few hosts. The bootstrap intervals in Table~\ref{tab:9} are computed on the host-cluster statistic and should be interpreted together with that point estimate, not with the pair-level difference of Table~\ref{tab:8}.
+To compare count-based and gap-dispersion signals on identical sequences, we evaluated three scores per sequence: a count-only score (the number of events), a gap-dispersion score (the negative gap coefficient of variation), and the full FixedLR statistic. Figure~\ref{fig:7} reports these diagnostic scores as a heatmap; they do not form a decomposition of information, because the gap-dispersion score only captures part of the temporal structure.
 
-To compare count-based and gap-dispersion signals on identical sequences, we evaluated three scores per sequence: a count-only score (the number of events), a gap-dispersion score (the negative gap coefficient of variation), and the full FixedLR statistic. Table~\ref{tab:10} reports these diagnostic scores; they do not form a decomposition of information, because the gap-dispersion score only captures part of the temporal structure.
-
-\begin{table}[!ht]\centering\small\setlength{\tabcolsep}{3pt}
-\caption{Diagnostic score comparison (24 h detection; Count = count-only, Disp = gap-dispersion, Full = FixedLR).}\label{tab:10}
-\begin{tabularx}{\columnwidth}{l>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X}
-\toprule
-Background & $\rho$ & Score & B0 & B1 \\
-\midrule
-CTU-13 & 5 & Count & 1.000 & 0.000 \\
-CTU-13 & 5 & Disp & 0.000 & 0.011 \\
-CTU-13 & 5 & Full & 0.617 & 0.117 \\
-CTU-13 & 20 & Count & 1.000 & 0.000 \\
-CTU-13 & 20 & Disp & 0.000 & 0.000 \\
-CTU-13 & 20 & Full & 0.533 & 0.039 \\
-CTU-SME-11 & 5 & Count & 0.994 & 0.000 \\
-CTU-SME-11 & 5 & Disp & 0.000 & 0.117 \\
-CTU-SME-11 & 5 & Full & 0.839 & 0.022 \\
-CTU-SME-11 & 20 & Count & 1.000 & 0.000 \\
-CTU-SME-11 & 20 & Disp & 0.000 & 0.022 \\
-CTU-SME-11 & 20 & Full & 0.894 & 0.067 \\
-CIC-IDS2017 & 5 & Count & 1.000 & 0.000 \\
-CIC-IDS2017 & 5 & Disp & 0.000 & 0.000 \\
-CIC-IDS2017 & 5 & Full & 0.039 & 0.028 \\
-CIC-IDS2017 & 20 & Count & 1.000 & 0.000 \\
-CIC-IDS2017 & 20 & Disp & 0.000 & 0.000 \\
-CIC-IDS2017 & 20 & Full & 0.050 & 0.011 \\
-\bottomrule
-\end{tabularx}
-\end{table}
+\begin{figure}[!ht]\centering
+\includegraphics[width=\columnwidth]{figs/fig7.pdf}
+\caption{Diagnostic score comparison (24 h detection). The left and right column pairs report $\rho$ = 5 and $\rho$ = 20; within each pair, B0 precedes B1. Count = count-only score, Disp = gap-dispersion score, Full = FixedLR.}\label{fig:7}
+\end{figure}
 Under independent gap resampling, the count-only score attains near-perfect B0 detection on every background, including CIC-IDS2017, while the gap-dispersion score carries almost no B0/B1 separation. A count-based shortcut is therefore available in all three pools, but the gap-dispersion score represents only one aspect of temporal structure, so this does not quantify how much of an individual detector's performance comes from count versus timing. The count-matched timing control of Section~\ref{sec:6.7} shows instead that, once counts are matched, the empirical gap distribution still contributes a large share of the remaining discrimination for the full detectors.
 
+\begin{figure}[!ht]\centering
+\includegraphics[width=\columnwidth]{figs/fig8.pdf}
+\caption{Cross-background B0-B1 detection difference at $\rho$ = 20 (host-cluster paired bootstrap, 95\% CI).}\label{fig:8}
+\end{figure}
+Table~\ref{tab:8} reports pair-weighted pooled detection probabilities, so its B0-B1 difference is the difference of two pair-level proportions (for example, 0.533-0.039 = 0.494 for CTU-13 FixedLR). Figure~\ref{fig:8} reports a different estimand: the host-cluster bootstrap mean, which weights the thirty hosts equally. The two can differ, and for near-zero effects such as CIC-IDS2017 the sign can change because detection is rare and concentrated in a few hosts. The bootstrap intervals in Figure~\ref{fig:8} are computed on the host-cluster statistic and should be interpreted together with that point estimate, not with the pair-level difference of Table~\ref{tab:8}.
+
 \subsection{Primary protocol, block resampling and fixed false-alarm budgets}\label{sec:6.7}
-The cross-background results of Section~\ref{sec:6.6} use the 24 h S0 framework. To check whether the effect survives a deployable null-estimation rule, we re-ran the cross-background comparison under S2, which uses a common six-hour calibration window and an 18 h scoring window for both classes. Table~\ref{tab:11} reports the $\rho$ = 20 results.
+The cross-background results of Section~\ref{sec:6.6} use the 24 h S0 framework. To check whether the effect survives a deployable null-estimation rule, we re-ran the cross-background comparison under S2, which uses a common six-hour calibration window and an 18 h scoring window for both classes. Table~\ref{tab:9} reports the $\rho$ = 20 results.
 
 \begin{table}[!ht]\centering\small\setlength{\tabcolsep}{3pt}
-\caption{S2 cross-background B0/B1 detection at $\rho$ = 20 (6 h calibration, 18 h scoring; 24 h detection is a model projection; FAR = empirical false-alarm proportion).}\label{tab:11}
+\caption{S2 cross-background B0/B1 detection at $\rho$ = 20 (6 h calibration, 18 h scoring; 24 h detection is a model projection; FAR = empirical false-alarm proportion).}\label{tab:9}
 \begin{tabularx}{\columnwidth}{l>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X}
 \toprule
 Background & FixedLR B0 & FixedLR B1 & GLRT B0 & GLRT B1 \\
@@ -527,12 +496,12 @@ CIC-IDS2017 & 0.017 (0.022) & 0.011 (0.020) & 0.039 (0.022) & 0.011 (0.021) \\
 \end{table}
 The B0/B1 gap persists under S2 for CTU-13 and CTU-SME-11 and remains weak for CIC-IDS2017, so the qualitative cross-background conclusion is robust to the null-estimation rule.
 
-The block-resampling robustness check of Section~\ref{sec:6.5} was previously run only under B1. We extended it to both B0 and B1 with block-50 injection; Table S8 in the supplementary material reports the results. For CTU-13 and CTU-SME-11 the B0/B1 gap remains large under block resampling (for example, FixedLR 0.589/0.017 and 0.928/0.028), so the effect is not an artefact of independent gap resampling alone.
+The block-resampling robustness check of Section~\ref{sec:6.5} was previously run only under B1. We extended it to both B0 and B1 with block-50 injection; Table S8 in the supplementary material reports the results. Table~\ref{tab:6} compares independent-gap and block resampling under B1 only, whereas Table S8 extends block resampling to both protocols, so the two are complementary rather than redundant. For CTU-13 and CTU-SME-11 the B0/B1 gap remains large under block resampling (for example, FixedLR 0.589/0.017 and 0.928/0.028), so the effect is not an artefact of independent gap resampling alone.
 
-Table~\ref{tab:12} evaluates detection at four nominal false-alarm budgets using thresholds fixed on independent calibration folds and then reporting the realized false-alarm proportion on the test folds. This fixed-budget check is reported for the two backgrounds with a clear effect, CTU-13 and CTU-SME-11; CIC-IDS2017 is omitted because its B0/B1 effect is near zero under every budget.
+Table~\ref{tab:10} evaluates detection at four nominal false-alarm budgets using thresholds fixed on independent calibration folds and then reporting the realized false-alarm proportion on the test folds. This fixed-budget check is reported for the two backgrounds with a clear effect, CTU-13 and CTU-SME-11; CIC-IDS2017 is omitted because its B0/B1 effect is near zero under every budget.
 
 \begin{table}[!ht]\centering\small\setlength{\tabcolsep}{3pt}
-\caption{Detection at fixed false-alarm budgets for FixedLR, $\rho$ = 20 (each cell: detection, with realized FAR in parentheses).}\label{tab:12}
+\caption{Detection at fixed false-alarm budgets for FixedLR, $\rho$ = 20 (each cell: detection, with realized FAR in parentheses).}\label{tab:10}
 \begin{tabularx}{\columnwidth}{l>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X}
 \toprule
 Background & B & $\alpha$ = 1\% & $\alpha$ = 2\% & $\alpha$ = 5\% & $\alpha$ = 10\% \\
@@ -546,24 +515,13 @@ CTU-SME-11 & B1 & 0.022 (0.010) & 0.067 (0.021) & 0.111 (0.051) & 0.144 (0.103) 
 \end{table}
 The realized false-alarm proportions track the nominal budgets, and the B0/B1 detection gap is not removed by lowering the budget; this supports interpreting the gap as a property of the protocol rather than of a single operating point.
 
-To isolate the count cue from the empirical gap distribution, we added a count-matched timing control: positives always receive empirical CTU-13 background, while negatives receive background at the same rate but with either no injection (B0), exponential/Poisson gaps (uniform timing), or empirical gaps (B1). Matching the count while replacing the bursty empirical gaps with uniform Poisson gaps keeps the same rate and count distribution but removes the empirical temporal structure.
+To isolate the count cue from the empirical gap distribution, we added a count-distribution-matched timing control: positives always receive empirical CTU-13 background, while negatives receive background at the same rate but with either no injection (B0), exponential/Poisson gaps (uniform timing), or empirical gaps (B1). The counts are matched in distribution (equal rate and Poisson count law), not paired exactly per sequence; replacing the bursty empirical gaps with uniform Poisson gaps keeps the rate and count distribution while removing the empirical temporal structure. Figure~\ref{fig:9} shows the three conditions.
 
-\begin{table}[!ht]\centering\small\setlength{\tabcolsep}{3pt}
-\caption{Count-matched timing control (CTU-13, 24 h detection; FAR in parentheses).}\label{tab:13}
-\begin{tabularx}{\columnwidth}{l>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X}
-\toprule
-$\rho$ & Condition & FixedLR & GLRT \\
-\midrule
-5 & B0 (no negative background) & 0.617 (0.023) & 0.794 (0.026) \\
-5 & Count-matched, uniform timing & 0.544 (0.021) & 0.617 (0.023) \\
-5 & B1 (empirical background) & 0.117 (0.021) & 0.111 (0.022) \\
-20 & B0 (no negative background) & 0.611 (0.023) & 0.783 (0.026) \\
-20 & Count-matched, uniform timing & 0.456 (0.020) & 0.594 (0.022) \\
-20 & B1 (empirical background) & 0.039 (0.022) & 0.022 (0.021) \\
-\bottomrule
-\end{tabularx}
-\end{table}
-The three conditions decompose the B0-B1 gap at $\rho$ = 20 into two steps. Matching the count while replacing the empirical gaps with uniform Poisson gaps lowers detection from 0.611 to 0.456 for FixedLR (and 0.783 to 0.594 for GLRT), a reduction of roughly a quarter of the total gap; matching the empirical gap distribution in addition lowers it to 0.039 (0.022 for GLRT), which accounts for the remaining three quarters. For these full sequential detectors the empirical temporal structure therefore explains the larger share of the discrimination once the count is matched, even though the count-only score of Section~\ref{sec:6.6} shows that a count shortcut is available. The count-matched condition does not quantify each detector's internal use of count information, and it holds the null rate fixed rather than estimating it from data.
+\begin{figure}[!ht]\centering
+\includegraphics[width=\columnwidth]{figs/fig9.pdf}
+\caption{Count-distribution-matched timing control (CTU-13, 24 h detection). Panels (a)--(d) trace the B0 $\to$ count-matched $\to$ B1 progression for FixedLR and GLRT at $\rho$ = 5 and $\rho$ = 20.}\label{fig:9}
+\end{figure}
+The three conditions decompose the B0-B1 gap at $\rho$ = 20 into two steps. Matching the count distribution while replacing the empirical gaps with uniform Poisson gaps lowers detection from 0.611 to 0.456 for FixedLR (and 0.783 to 0.594 for GLRT), a reduction of roughly a quarter of the total gap; matching the empirical gap distribution in addition lowers it to 0.039 (0.022 for GLRT), which accounts for the remaining three quarters. For these full sequential detectors the empirical temporal structure therefore accounts for the larger share of the observed B0-B1 detection-probability gap under this control, even though the count-only score of Section~\ref{sec:6.6} shows that a count shortcut is available. This control holds the null rate fixed and matches the count distribution rather than the per-sequence count, so it does not quantify each detector's internal use of count information.
 
 As an external C2-source check, we audited the IoT-23 dataset \citep{IOT23}, which contains per-scenario Zeek logs with detailed labels including C\&C-HeartBeat. Six scenarios contain C\&C-HeartBeat traffic; five provide at least eight beacons over half an hour or more (supplementary Table S9). Across the three Mirai captures with stable beaconing, the median beacon interval is 6.2--20.1 s and the beacon gap coefficient of variation is 0.31--0.39, substantially lower than the benign gap CV (1.11--3.80); two further captures show irregular, bursty beaconing (gap CV 16--19). These per-scenario C2 sequences confirm that the beaconing-periodicity assumption underlying the semi-synthetic design is present in independent malware traffic; a full cross-C2 B0/B1 factor experiment over IoT-23 is left to future work because the scenarios differ widely in benign background structure and capture duration.
 
