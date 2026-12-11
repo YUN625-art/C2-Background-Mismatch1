@@ -49,7 +49,7 @@
 \address{School of Information Science and Technology, Xizang University, Lhasa 850000, China}
 
 \begin{abstract}
-Command-and-control (C2) detectors are often evaluated on semi-synthetic traffic that combines recorded C2 communications with benign background traffic. If background traffic is added differently to positive and negative sequences, part of the measured performance may come from the experimental design rather than from the C2 signal. We study this problem for sequential detection, using an idealized Poisson model and controlled experiments on TQH-C2 traces with backgrounds derived from CTU-13. Increasing background intensity reduces the information available under a matched background but increases it under mismatched conditions. In a cross-fitted experiment with 180 positive pairs and 2,198 negative pairs, detection probabilities at a background-to-C2 ratio of 20 ranged from 0.6\% to 5.6\% under matched conditions and from 42.2\% to 98.3\% under mismatched conditions when a common six-hour pre-window was used for null estimation and detection was evaluated over the remaining 18 h. Using an oracle benign-only pre-window yielded 0.6--7.8\% matched and 45.0--98.3\% mismatched detection. Cross-background replication with CTU-SME-11 and CIC-IDS2017 shows that the effect depends on background temporal structure, and a count-timing decomposition shows the count cue dominates under independent gap resampling. With retrospective reference parameters and a 24 h scoring horizon, detection probabilities under matched conditions rose to 26.7--100\%. These results demonstrate the sensitivity of sequential C2 evaluation to background construction and null-rate estimation. Detection probability, false alarms and delay should be stated under explicitly defined observation conditions. The main findings are limited to profile A of TQH-C2 and the semi-synthetic conditions considered here.
+Command-and-control (C2) detectors are often evaluated on semi-synthetic traffic that combines recorded C2 communications with benign background traffic. If background traffic is added differently to positive and negative sequences, part of the measured performance may come from the experimental design rather than from the C2 signal. We study this problem for sequential detection, using an idealized Poisson model and controlled experiments on TQH-C2 traces with backgrounds derived from CTU-13. Increasing background intensity reduces the information available under a matched background but increases it under mismatched conditions. In a cross-fitted experiment with 180 positive pairs and 2,198 negative pairs, detection probabilities at a background-to-C2 ratio of 20 ranged from 0.6\% to 5.6\% under matched conditions and from 42.2\% to 98.3\% under mismatched conditions when a common six-hour pre-window was used for null estimation and detection was evaluated over the remaining 18 h. Using a benign-only pre-window yielded 0.6--7.8\% matched and 45.0--98.3\% mismatched detection. Cross-background replication with CTU-SME-11 and CIC-IDS2017 shows the effect depends on background temporal structure, and a diagnostic comparison shows a count-based shortcut under independent gap resampling, while a gap-dispersion score barely separates. With retrospective reference parameters and a 24 h scoring horizon, detection probabilities under matched conditions rose to 26.7--100\%. These results demonstrate the sensitivity of sequential C2 evaluation to background construction and null-rate estimation. Detection probability, false alarms and delay should be stated under explicitly defined observation conditions. The main findings are limited to profile A of TQH-C2 and the semi-synthetic conditions considered here.
 \end{abstract}
 
 \begin{keyword}
@@ -209,6 +209,34 @@ $\rho$ & T$\cdot$I (nat) & Optimal power & KL upper bound & Empirical FixedLR \\
 Optimal power in Table~\ref{tab:2} is computed for a non-randomized count test at $\alpha$ = 0.02; allowing randomization at the boundary would give 0.821 at $\rho$ = 5 and 0.304 at $\rho$ = 20. The KL-based necessary information threshold for 90\% power (3.20 nats) lies between the information values at $\rho$ = 5 and $\rho$ = 20; under the ideal model, $\rho$ = 5 still has 0.819 power. The measured matched detection is already 0.128 at $\rho$ = 5, so empirical detection performance is substantially lower than the ideal Poisson benchmark. These calculations provide a theoretical reference for interpreting the empirical results.
 
 At $\rho$ = 5 the optimal test reaches 0.819 while detection probabilities under matched conditions are 0.128, 0.117 and 0.006 (Section~\ref{sec:6}). Because the ideal model and the empirical background are different probability models, the difference cannot be attributed solely to detector efficiency; it shows that empirical detection performance is lower than the ideal Poisson benchmark. At $\rho$ = 20 the optimal test reaches 0.300 while the empirical detectors reach at most 0.04. The KL-implied bound is loose at small $\rho$ and is tighter at higher background-to-C2 ratios in Table~\ref{tab:2}. As the injected background rate increases, the matched rate decays as $I_{\mathrm{mat}}$ $\approx$ $\lambda_C$$^{2}$/(2($\lambda_B$+$\mu$)), whereas the mismatched rate grows as $I_{\mathrm{unm}} \approx \mu \ln(\mu/\lambda_B)$. These are standard asymptotic approximations of the Poisson KL divergence.
+
+\subsection{Count--timing information decomposition}\label{sec:4.3}
+For a fixed window of length T, an observed sequence is an event count N = N(T) together with ordered timestamps \textbackslash\{\}mathbf t = (t\_1, ..., t\_N). The joint distribution factorizes as p\_h(N, \textbackslash\{\}mathbf t) = p\_h(N) \textbackslash\{\}, p\_h(\textbackslash\{\}mathbf t \textbackslash\{\}mid N), so by the chain rule for the Kullback--Leibler divergence,
+
+\begin{equation}D_{\mathrm{KL}}(P_1\|P_0) = D_{\mathrm{count}} + D_{\mathrm{timing}},\end{equation}
+where
+
+\begin{equation}D_{\mathrm{count}} = D_{\mathrm{KL}}\bigl(P_1(N)\,\|\,P_0(N)\bigr),\end{equation}
+\begin{equation}D_{\mathrm{timing}} = \mathbb E_{N\sim P_1}\Bigl[D_{\mathrm{KL}}\bigl(P_1(\mathbf t\mid N)\,\|\,P_0(\mathbf t\mid N)\bigr)\Bigr].\end{equation}
+For a homogeneous Poisson process of known constant intensity, the event times are conditionally uniform order statistics: p(\textbackslash\{\}mathbf t \textbackslash\{\}mid N = n) = n!/T\textasciicircum{}n. Hence P\_1(\textbackslash\{\}mathbf t\textbackslash\{\}mid N)=P\_0(\textbackslash\{\}mathbf t\textbackslash\{\}mid N) whenever both hypotheses are homogeneous Poisson models, and D\_timing = 0; the count is then a sufficient statistic. Under non-Poisson backgrounds D\_timing $\geq$ 0 and can be strictly positive, so the decomposition links the idealized Poisson analysis to the empirical timing experiments. It separates information, but the corresponding detection probabilities are not additive: the empirical contribution of each term must be estimated by controlled experiments rather than inferred from the divergence alone.
+
+\subsection{Conditional point-process view}\label{sec:4.4}
+The same reasoning extends to history-dependent intensity. Let $\lambda$\_h(t \textbackslash\{\}mid H\_t) be the conditional intensity under hypothesis h. The log-likelihood ratio of a sequence observed on [0,T] is
+
+\begin{equation}L_T = \int_0^T \log\frac{\lambda_1(t\mid\mathcal H_t)}{\lambda_0(t\mid\mathcal H_t)}\,dN_t - \int_0^T \bigl[\lambda_1(t\mid\mathcal H_t)-\lambda_0(t\mid\mathcal H_t)\bigr]\,dt,\end{equation}
+and, under the usual integrability conditions,
+
+\begin{equation}D_{\mathrm{KL}}(P_1\|P_0) = \mathbb E_1 \int_0^T \left[ \lambda_1(t)\log\frac{\lambda_1(t)}{\lambda_0(t)} - \lambda_1(t) + \lambda_0(t) \right] dt.\end{equation}
+This is a standard conditional point-process identity, included here so that the constant-rate results of Section~\ref{sec:4.2} can be read as a special case of a general framework rather than as an isolated Poisson calculation.
+
+\subsection{Null-model misspecification}\label{sec:4.5}
+Let P\_0 be the true null and Q\_0 the null actually used to compute the sequential statistic. If the likelihood ratio dP\_1/dQ\_0 is well defined and integrable, then
+
+\begin{equation}\mathbb E_{P_1}\Bigl[\log\frac{dP_1}{dQ_0}\Bigr] = D_{\mathrm{KL}}(P_1\|Q_0),\end{equation}
+and the change in expected evidence relative to the correctly specified null is
+
+\begin{equation}\Delta_{\mathrm{null}} = D_{\mathrm{KL}}(P_1\|Q_0) - D_{\mathrm{KL}}(P_1\|P_0).\end{equation}
+This quantity can be positive or negative, so a misspecified null does not automatically inflate detection; its sign depends on how Q\_0 is chosen. This motivates the S0--S3 experiments of Section~\ref{sec:5}, which vary the null estimation rule while holding the observation model fixed.
 
 \section{Evaluation Methodology}\label{sec:5}
 \subsection{Experimental protocols and background construction}\label{sec:5.1}
@@ -416,12 +444,12 @@ The neural models use overlapping training and calibration folds, which may affe
 
 The CTU-13 stress test uses 4,715 botnet-dominant pairs and background-only negatives. The empirical background-to-C2 ratio has median 0.01, yet only 1.9\% of the 2,535 test positives are detected at a pair-level false-alarm proportion of 1.7\%. The result suggests that destination-level null misspecification may contribute to poor detection, although alternative-model mismatch and label limitations cannot be excluded. The label-sensitivity analysis yields 91 pairs that triggered alarms on 19 distinct hosts over 138.3 host-days; the host-level rate is 0.137, while the pair-level alarm proportion is 0.765. The scoring kernel processes 0.083--0.139 $\mu$s per event on a single core, excluding parsing, I/O and model fitting.
 
-\subsection{Cross-background replication and count-timing decomposition}\label{sec:6.6}
+\subsection{Cross-background replication and diagnostic score comparison}\label{sec:6.6}
 The results so far use background resampled from CTU-13. To test whether the protocol effect depends on that particular background, we rebuilt the background pool from two further public sources: CTU-SME-11 \citep{CTUSME11}, an enterprise-style capture whose benign flows span eleven devices over seven days, and CIC-IDS2017 \citep{CICIDS2017}, whose benign working-hours traffic is strongly overdispersed. We repeated the cross-fitted B0/B1 experiment with each pool at $\rho$ = 20; Figure~\ref{fig:6} and Table~\ref{tab:8} report the 24 h detection probabilities.
 
 \begin{figure}[!ht]\centering
 \includegraphics[width=\columnwidth]{figs/fig6.pdf}
-\caption{\textbf{Figure 6. Cross-background B0/B1 detection at $\rho$ = 20.} CTU-13, CTU-SME-11 and CIC-IDS2017 denote the benign gap pool used for background injection.}\label{fig:6}
+\caption{Cross-background B0/B1 detection at $\rho$ = 20. CTU-13, CTU-SME-11 and CIC-IDS2017 denote the benign gap pool used for background injection.}\label{fig:6}
 \end{figure}
 \begin{table}[!ht]\centering\small\setlength{\tabcolsep}{3pt}
 \caption{Cross-background B0/B1 detection at $\rho$ = 20 (24 h detection; each cell: B0 / B1, with FAR in parentheses).}\label{tab:8}
@@ -429,52 +457,56 @@ The results so far use background resampled from CTU-13. To test whether the pro
 \toprule
 Background & FixedLR & GLRT \\
 \midrule
-CTU-13 & 0.350 / 0.039 (0.022 / 0.023) & 0.411 / 0.022 (0.022 / 0.020) \\
-CTU-SME-11 & 0.806 / 0.072 (0.022 / 0.020) & 0.833 / 0.056 (0.022 / 0.020) \\
-CIC-IDS2017 & 0.050 / 0.011 (0.022 / 0.021) & 0.050 / 0.017 (0.022 / 0.022) \\
+CTU-13 & 0.533 / 0.039 (0.023 / 0.022) & 0.744 / 0.022 (0.026 / 0.021) \\
+CTU-SME-11 & 0.894 / 0.067 (0.023 / 0.021) & 0.950 / 0.050 (0.026 / 0.020) \\
+CIC-IDS2017 & 0.050 / 0.011 (0.023 / 0.021) & 0.078 / 0.017 (0.026 / 0.022) \\
 \bottomrule
 \end{tabularx}
 \end{table}
-The CTU-13 and CTU-SME-11 pools reproduce a large B0/B1 gap, while the CIC-IDS2017 pool does not: its background is so bursty that the injected background under B0 no longer provides a clean rate or count cue, and detection stays low under both protocols. This shows that the magnitude of the background-mismatch effect depends on the temporal structure of the background, not only on its rate.
+The CTU-13 and CTU-SME-11 pools reproduce a large B0/B1 gap, while the CIC-IDS2017 pool shows only a small difference; because B0 and B1 both sit in a low-detection range there, we describe the effect as substantially weakened rather than absent.
 
 \begin{table}[!ht]\centering\small\setlength{\tabcolsep}{3pt}
 \caption{Cross-background B0-B1 detection difference at $\rho$ = 20 (host-cluster paired bootstrap, 95\% CI).}\label{tab:9}
-\begin{tabularx}{\columnwidth}{l>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X}
+\begin{tabularx}{\columnwidth}{l>{\centering\arraybackslash}X>{\centering\arraybackslash}X}
 \toprule
-Background & FixedLR $\Delta$Pd & FixedLR 95\% CI & GLRT $\Delta$Pd & GLRT 95\% CI \\
+Background & FixedLR $\Delta$Pd (95\% CI) & GLRT $\Delta$Pd (95\% CI) \\
 \midrule
-CTU-13 & 0.311 & 0.233--0.389 & 0.389 & 0.306--0.467 \\
-CTU-SME-11 & 0.733 & 0.667--0.794 & 0.778 & 0.722--0.833 \\
-CIC-IDS2017 & 0.039 & 0.011--0.072 & 0.033 & 0.000--0.072 \\
+CTU-13 & 0.533 (0.333--0.700) & 0.833 (0.667--0.933) \\
+CTU-SME-11 & 0.800 (0.633--0.933) & 0.867 (0.733--0.967) \\
+CIC-IDS2017 & -0.033 (-0.167--0.067) & -0.033 (-0.167--0.100) \\
 \bottomrule
 \end{tabularx}
 \end{table}
-The CIC-IDS2017 difference is small but not zero (Table~\ref{tab:9}); because B0 and B1 both sit in a low-detection range there, we describe the effect as substantially weakened rather than absent.
-
-To separate the count cue from temporal structure without confounding the background source, we evaluated three diagnostic scores on the same injected sequences: a count-only score (the number of events), a timing-only score (the negative gap coefficient of variation, which ignores the total count), and the full FixedLR statistic.
+To compare count-based and gap-dispersion signals on identical sequences, we evaluated three scores per sequence: a count-only score (the number of events), a gap-dispersion score (the negative gap coefficient of variation), and the full FixedLR statistic. Table~\ref{tab:10} reports these diagnostic scores; they do not form a decomposition of information, because the gap-dispersion score only captures part of the temporal structure.
 
 \begin{table}[!ht]\centering\small\setlength{\tabcolsep}{3pt}
-\caption{Count-timing decomposition at $\rho$ = 5 and 20 (24 h detection; Count = count-only, Timing = gap-CV only, Full = FixedLR).}\label{tab:10}
+\caption{Diagnostic score comparison (24 h detection; Count = count-only, Disp = gap-dispersion, Full = FixedLR).}\label{tab:10}
 \begin{tabularx}{\columnwidth}{l>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X}
 \toprule
 Background & $\rho$ & Score & B0 & B1 \\
 \midrule
 CTU-13 & 5 & Count & 1.000 & 0.000 \\
-CTU-13 & 5 & Timing & 0.000 & 0.011 \\
+CTU-13 & 5 & Disp & 0.000 & 0.011 \\
 CTU-13 & 5 & Full & 0.617 & 0.117 \\
 CTU-13 & 20 & Count & 1.000 & 0.000 \\
-CTU-13 & 20 & Timing & 0.000 & 0.000 \\
+CTU-13 & 20 & Disp & 0.000 & 0.000 \\
 CTU-13 & 20 & Full & 0.533 & 0.039 \\
 CTU-SME-11 & 5 & Count & 0.994 & 0.000 \\
-CTU-SME-11 & 5 & Timing & 0.000 & 0.117 \\
+CTU-SME-11 & 5 & Disp & 0.000 & 0.117 \\
 CTU-SME-11 & 5 & Full & 0.839 & 0.022 \\
 CTU-SME-11 & 20 & Count & 1.000 & 0.000 \\
-CTU-SME-11 & 20 & Timing & 0.000 & 0.022 \\
+CTU-SME-11 & 20 & Disp & 0.000 & 0.022 \\
 CTU-SME-11 & 20 & Full & 0.894 & 0.067 \\
+CIC-IDS2017 & 5 & Count & 1.000 & 0.000 \\
+CIC-IDS2017 & 5 & Disp & 0.000 & 0.000 \\
+CIC-IDS2017 & 5 & Full & 0.039 & 0.028 \\
+CIC-IDS2017 & 20 & Count & 1.000 & 0.000 \\
+CIC-IDS2017 & 20 & Disp & 0.000 & 0.000 \\
+CIC-IDS2017 & 20 & Full & 0.050 & 0.011 \\
 \bottomrule
 \end{tabularx}
 \end{table}
-Under independent gap resampling, the count-only score attains near-perfect B0 detection while the timing-only score carries almost no B0/B1 separation. This indicates that the inflated B0 detection observed in the main experiments is driven primarily by the count cue, whereas the temporal-structure cue is largely removed by IID gap resampling. The timing-only detector is a diagnostic control, not a deployment configuration; it isolates the gap-dispersion signal and confirms that a stronger background model (for example, contiguous-block or bursty resampling) is needed to study the timing contribution.
+Under independent gap resampling, the count-only score attains near-perfect B0 detection on every background, including CIC-IDS2017, while the gap-dispersion score carries almost no B0/B1 separation. A count-based shortcut is therefore available in all three pools; the full detector exploits it to a degree that depends on the background. This does not quantify how much of an individual detector's performance comes from count versus timing, because the gap-dispersion score represents only one aspect of temporal structure. Stronger controls---contiguous-block resampling and within-sequence gap permutation---are needed to attribute the timing contribution.
 
 \section{Discussion}\label{sec:7}
 \subsection{Interpretation of the findings}\label{sec:7.1}
@@ -501,7 +533,7 @@ The neural baselines are small supervised models that use overlapping training a
 False-alarm proportions are pair-level, not host-day rates, because host-level aggregation is not uniformly supported by the data. The empirical component covers one C2 profile and 24 h captures; the 72 h and 168 h curves are model projections, and the magnitude of the effect in operational networks remains unknown. Finally, the audit covers a small number of accessible papers and codes only what their texts report; it cannot establish how often background mismatch occurs in unpublished pipelines. Together, these limitations restrict the generalizability of the findings to the experimental conditions considered in this study.
 
 \section{Conclusion}\label{sec:8}
-This study examined how background construction and null estimation affect sequential C2 evaluation. Under a common pre-window rule, mismatched backgrounds produced much higher detection than matched ones, and a benign-only pre-window gave similar results, so the effect cannot be explained solely by contamination of the positive pre-window. The magnitude depends on the information available for null estimation. A Poisson analysis explains the direction of these effects, and the block-resampling experiment further shows that detection probabilities remain low under matched conditions at high background-to-C2 ratios. Cross-background replication confirms the effect with CTU-13 and CTU-SME-11 backgrounds, while it is substantially weakened for the strongly overdispersed CIC-IDS2017 background. A count-timing decomposition shows that, under independent gap resampling, the count cue accounts for most of the inflated B0 detection, whereas the timing cue contributes little; stronger background models are needed to characterize the timing contribution. Background construction, null estimation and the temporal structure of the background pool should therefore be reported explicitly. The findings are limited to profile A of TQH-C2 and the semi-synthetic conditions considered here; the magnitude of these effects in operational networks remains unknown.
+This study examined how background construction and null estimation affect sequential C2 evaluation. Under a common pre-window rule, mismatched backgrounds produced much higher detection than matched ones, and a benign-only pre-window gave similar results, so the effect cannot be explained solely by contamination of the positive pre-window. The magnitude depends on the information available for null estimation. A Poisson analysis explains the direction of these effects, and the block-resampling experiment further shows that detection probabilities remain low under matched conditions at high background-to-C2 ratios. Cross-background replication confirms the effect with CTU-13 and CTU-SME-11 backgrounds, while it is substantially weakened for the strongly overdispersed CIC-IDS2017 background. A diagnostic score comparison shows that a count-based shortcut is available under independent gap resampling in all three backgrounds, while a gap-dispersion score shows little separation; stronger background models are needed to characterize the timing contribution. Background construction, null estimation and the temporal structure of the background pool should therefore be reported explicitly. The findings are limited to profile A of TQH-C2 and the semi-synthetic conditions considered here; the magnitude of these effects in operational networks remains unknown.
 
 \section*{CRediT authorship contribution statement}
 Xi Yao: Conceptualization, Methodology, Software, Writing -- original draft. Yan Feng: Supervision, Validation, Writing -- review \& editing. Fuxing Wang: Data curation, Investigation, Visualization.

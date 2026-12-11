@@ -1,5 +1,9 @@
 # -*- coding: utf-8 -*-
-"""Count-only vs timing-only vs full (FixedLR) decomposition across backgrounds."""
+"""Unified cross-background build: FixedLR, GLRT, count-only, gap-CV timing-only.
+
+All scores come from the same injected sequences, host folds, seeds and thresholds,
+so Tables 8 and 10 are directly comparable.
+"""
 import json, os, math
 import numpy as np
 from collections import defaultdict
@@ -20,6 +24,7 @@ POOLS = {
 FULL = [0.05, 0.1, 0.2, 0.5, 1.0, 2.0]
 WIN = 24 * 3600.0
 TARGET = 0.02
+RHOS = [5.0, 20.0]
 
 
 def split(h):
@@ -54,13 +59,12 @@ def scores(ts, lam0):
     g = np.maximum(np.diff(u), 1e-9)
     lr = {r: np.log1p(r) - r * g for r in FULL}
     fixed = np.cumsum(lr[1.0])
-    # count score = number of events within the 24 h window (counts accumulate)
-    count = np.arange(1, len(ts))  # events at each step
-    # timing score = -coefficient of variation of raw inter-arrival gaps (periodicity)
+    glrt = np.maximum.accumulate(np.array([np.cumsum(lr[r]) for r in FULL]).max(axis=0))
+    count = np.arange(1, len(ts)).astype(float)
     raw = np.maximum(np.diff(ts), 1e-12)
-    cv = raw.std() / raw.mean()
-    timing = -cv
-    return {"fixed": fixed, "count": count.astype(float), "timing": np.full(len(g), timing)}, ts[1:]
+    timing = - (raw.std() / raw.mean())
+    return {"fixedLR": fixed, "GLRT": glrt, "count": count,
+            "timing": np.full(len(g), timing)}, ts[1:]
 
 
 def build(pool, rho, matched):
@@ -93,14 +97,14 @@ def build(pool, rho, matched):
             sc, times = scores(ts, lam)
             mask = (times - ts[0]) <= WIN
             rec = {"host": h, "y": y}
-            for m in ["fixed", "count", "timing"]:
+            for m in ["fixedLR", "GLRT", "count", "timing"]:
                 rec[m] = sc[m][mask]; rec[m + "_t"] = times[mask]
             out.append(rec)
     return out
 
 
-def crossfit(data):
-    res = {m: {"pos": [], "neg": []} for m in ["fixed", "count", "timing"]}
+def evaluate(data):
+    res = {m: {"pos": [], "neg": []} for m in ["fixedLR", "GLRT", "count", "timing"]}
     for f in range(5):
         cal = [r for r in data if split(r["host"]) != f]
         te = [r for r in data if split(r["host"]) == f]
@@ -112,7 +116,10 @@ def crossfit(data):
             for r in te:
                 idx = np.where(r[m] >= tau)[0]
                 t = WIN if len(idx) == 0 else min(float(r[m + "_t"][idx[0]] - r[m + "_t"][0]), WIN)
-                (res[m]["pos"] if r["y"] else res[m]["neg"]).append(t)
+                if r["y"]:
+                    res[m]["pos"].append((r["host"], t))
+                else:
+                    res[m]["neg"].append(t)
     return res
 
 
@@ -121,18 +128,20 @@ for name, path in POOLS.items():
     pool = np.load(path)
     if len(pool) > 300000:
         pool = np.random.default_rng(0).choice(pool, 300000, replace=False)
-    for rho in [5.0, 20.0]:
+    for rho in RHOS:
         for matched in [False, True]:
             data = build(pool, rho, matched)
-            res = crossfit(data)
-            row = {}
-            for m in ["fixed", "count", "timing"]:
-                pos = np.array(res[m]["pos"]); neg = np.array(res[m]["neg"])
-                row[m] = {"det24": round(float(np.mean(pos < WIN)), 3),
-                          "far": round(float(np.mean(neg < WIN)), 3) if len(neg) else None}
-            key = f"{name}_rho{rho}_B{int(matched)}"
+            res = evaluate(data)
+            key = f"{name}_rho{int(rho)}_B{int(matched)}"
+            row = {"n_pos": len(res["fixedLR"]["pos"]), "n_neg": len(res["fixedLR"]["neg"])}
+            for m in ["fixedLR", "GLRT", "count", "timing"]:
+                pos_t = np.array([t for _, t in res[m]["pos"]])
+                neg = np.array(res[m]["neg"])
+                row[m] = {"det24": round(float(np.mean(pos_t < WIN)), 4),
+                          "far": round(float(np.mean(neg < WIN)), 4) if len(neg) else None}
+                row[m]["pos_per_host"] = {h: 1.0 if t < WIN else 0.0 for h, t in res[m]["pos"]}
             out[key] = row
-            print(key, row, flush=True)
+            print(key, {m: (row[m]["det24"], row[m]["far"]) for m in row if m in ("fixedLR", "GLRT", "count", "timing")}, flush=True)
 
-json.dump(out, open(r"F:\JNCA\work\decomposition_results.json", "w"), indent=1)
+json.dump(out, open(r"F:\JNCA\work\unified_results.json", "w"), indent=1)
 print("done")
