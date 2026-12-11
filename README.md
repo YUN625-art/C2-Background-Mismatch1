@@ -153,6 +153,8 @@ The main numerical results are in `results/`:
 | `overdispersion_sensitivity.json` | Figure 10, Table S11 |
 | `iot23_external_results.json` | Table S9 |
 | `iot23_split_results.json` | Table S10 |
+| `multiseed_results.json` | Table S14 |
+| `seq_stats.json` | Table S15, Figure S1 |
 | `ctu13_end_to_end_results.json` | CTU-13 stress test |
 | `ctu13_rho_sensitivity_results.json` | CTU-13 rho distribution |
 

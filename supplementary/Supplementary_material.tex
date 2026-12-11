@@ -323,41 +323,47 @@ S3 & benign-only oracle 6 h & common 6 h pre-window & no & 18 h & oracle referen
 
 \section{Multi-seed variability of the core comparison}
 
-Table~\ref{tab:multiseed} reports the core B0/B1 comparison at $\rho=20$ over three independent background-injection seeds (mean $\pm$ standard deviation of 24 h detection).
+Table~\ref{tab:multiseed} reports the core B0/B1 comparison at $\rho=20$ over three independent background-injection seeds. Cells give mean $\pm$ sd; the raw per-seed values are listed in the last two columns. The three seeds are repeated injections into the same pairs, not independent datasets.
 
 \begin{table}[H]\centering\small
-\caption{B0/B1 detection over three injection seeds ($\rho=20$, mean $\pm$ sd).}
+\caption{B0/B1 detection over three injection seeds ($\rho=20$; mean $\pm$ sd, with raw FixedLR and GLRT values).}
 \label{tab:multiseed}
-\begin{tabular}{llcc}
+\begin{tabular}{llcccl}
 \toprule
-Background & Condition & FixedLR & GLRT \\
+Background & Condition & FixedLR & GLRT & FixedLR seeds & GLRT seeds \\
 \midrule
-CTU-13 & B0 & 0.596 $\pm$ 0.055 & 0.798 $\pm$ 0.047 \\
-CTU-13 & B1 & 0.035 $\pm$ 0.012 & 0.032 $\pm$ 0.009 \\
-CTU-SME-11 & B0 & 0.896 $\pm$ 0.020 & 0.954 $\pm$ 0.012 \\
-CTU-SME-11 & B1 & 0.044 $\pm$ 0.020 & 0.028 $\pm$ 0.020 \\
+CTU-13 & B0 & 0.596 $\pm$ 0.055 & 0.798 $\pm$ 0.047 & 0.53/0.63/0.63 & 0.74/0.82/0.83 \\
+CTU-13 & B1 & 0.035 $\pm$ 0.012 & 0.032 $\pm$ 0.009 & 0.04/0.02/0.04 & 0.02/0.04/0.03 \\
+CTU-SME-11 & B0 & 0.896 $\pm$ 0.020 & 0.954 $\pm$ 0.012 & 0.89/0.92/0.88 & 0.95/0.97/0.94 \\
+CTU-SME-11 & B1 & 0.044 $\pm$ 0.020 & 0.028 $\pm$ 0.020 & 0.07/0.04/0.03 & 0.05/0.01/0.02 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \section{Injected-sequence statistics}
 
-Table~\ref{tab:seqstats} reports the event-count and gap statistics of the sequences used at $\rho=20$ (CTU-13 background). It shows what the B0 and B1 conditions actually match.
+Table~\ref{tab:seqstats} reports the injected-background and total-sequence statistics at $\rho=20$ (CTU-13 background). The B1 condition matches the background injection process, not the total observed count: positives always contain C2 events and the realized injected count depends on each pair's span.
 
 \begin{table}[H]\centering\small
-\caption{Injected-sequence statistics at $\rho=20$ (CTU-13 background).}
+\caption{Injected-background and total-sequence statistics at $\rho=20$ (CTU-13 background). ``Injected'' is the mean number of background events added; ``total'' is the observed sequence length.}
 \label{tab:seqstats}
-\begin{tabular}{llcccc}
+\begin{tabular}{llcccccc}
 \toprule
-Condition & Class & Mean count & Count CV & Rate/h & Median gap CV \\
+Condition & Class & Injected & Total & Total count CV & Rate/h & Median gap CV \\
 \midrule
-B0 & Positive & 459.9 & 0.03 & 30.7 & 2.07 \\
-B0 & Negative & 19.2 & 1.02 & 1.4 & 0.88 \\
-B1 & Positive & 461.2 & 0.03 & 30.7 & 2.05 \\
-B1 & Negative & 574.4 & 1.10 & 42.9 & 2.21 \\
+B0 & Positive & 436.6 & 459.9 & 0.03 & 30.7 & 2.07 \\
+B0 & Negative & 0.0 & 19.2 & 1.02 & 1.4 & 0.88 \\
+B1 & Positive & 437.9 & 461.2 & 0.03 & 30.7 & 2.05 \\
+B1 & Negative & 555.2 & 574.4 & 1.10 & 42.9 & 2.21 \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.8\linewidth]{figs/figS1.pdf}
+\caption{Distribution of total events per sequence at $\rho=20$ with the CTU-13 background. B0 separates the two classes by count; B1 overlaps them, although the injected background counts still differ because the pair spans differ.}
+\label{fig:counts}
+\end{figure}
 
 
 \end{document}

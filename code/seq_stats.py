@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Injected-sequence count and gap statistics for B0/B1 at rho=20 (CTU-13)."""
+"""Injected-background and total-sequence statistics at rho=20 (CTU-13)."""
 import json, os
 import numpy as np
 from collections import defaultdict
@@ -31,12 +31,12 @@ def inject(base, mu, rng):
     span = base[-1] - base[0]
     n = rng.poisson(mu * span)
     if n <= 0:
-        return base
+        return base, 0
     g = rng.choice(POOL, n, replace=True)
     g = g / g.mean() / mu
     t = base[0] + np.cumsum(g)
     t = t[t < base[-1]]
-    return np.sort(np.concatenate([base, t]))
+    return np.sort(np.concatenate([base, t])), len(t)
 
 
 def cv(a):
@@ -60,18 +60,16 @@ def collect(matched):
                 continue
             i_eff = np.median(np.diff(base)) if len(base) > 1 else 3600.0
             mu = 20.0 / max(i_eff, 1.0)
-            if y:
-                ts = inject(base, mu, rng)
-            elif matched:
-                ts = inject(base, mu, rng)
+            if y or matched:
+                ts, n_inj = inject(base, mu, rng)
             else:
-                ts = base
+                ts, n_inj = base, 0
             if len(ts) < 6:
                 continue
             span = max((ts[-1] - ts[0]) / 3600.0, 1e-3)
             out["pos" if y else "neg"].append({
-                "count": len(ts), "rate": len(ts) / span,
-                "gap_cv": cv(np.diff(ts)),
+                "total": len(ts), "base": len(base), "inj": n_inj,
+                "rate": len(ts) / span, "gap_cv": cv(np.diff(ts)),
             })
     return out
 
@@ -81,17 +79,20 @@ for matched in [False, True]:
     d = collect(matched)
     row = {}
     for k in ["pos", "neg"]:
-        counts = [x["count"] for x in d[k]]
+        tot = [x["total"] for x in d[k]]
+        inj = [x["inj"] for x in d[k]]
         rates = [x["rate"] for x in d[k]]
         gcvs = [x["gap_cv"] for x in d[k] if np.isfinite(x["gap_cv"])]
         row[k] = {
-            "mean_count": round(float(np.mean(counts)), 1),
-            "count_cv": round(cv(counts), 2),
+            "mean_injected": round(float(np.mean(inj)), 1),
+            "mean_total": round(float(np.mean(tot)), 1),
+            "total_count_cv": round(cv(tot), 2),
             "mean_rate_per_h": round(float(np.mean(rates)), 1),
             "median_gap_cv": round(float(np.median(gcvs)), 2),
+            "counts": [int(x) for x in tot],
         }
     res[f"B{int(matched)}"] = row
-    print(f"B{int(matched)}", row, flush=True)
+    print(f"B{int(matched)}", {k: {kk: vv for kk, vv in row[k].items() if kk != 'counts'} for k in row}, flush=True)
 
 json.dump(res, open(r"F:\JNCA\work\seq_stats.json", "w"), indent=1)
 print("done")
