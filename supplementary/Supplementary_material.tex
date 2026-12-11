@@ -50,14 +50,14 @@ CIC-IDS2017 & 506.99 & 0.00 & 21.85 \\
 
 \section{Complete protocol ablation}
 
-Table~\ref{tab:fact} gives all eight configurations of the $2^3$ design. The main text reports the T=1, G=1 contrast.
+Table~\ref{tab:fact} gives all eight configurations of the $2^3$ design. The factors are threshold holdout (Thr.: 1 = threshold-selection data held out), background matching (Bkg.: 0 = B0, 1 = B1) and candidate-grid extension (Grid: 1 = extended grid). The main text reports the full-threshold, matched, extended-grid contrast.
 
 \begin{table}[H]\centering\small
-\caption{Full $2^3$ protocol ablation on profile A ($\rho=20$, 24 h detection).}
+\caption{Full $2^3$ protocol ablation on profile A ($\rho=20$, 24 h detection; Thr. = threshold holdout, Bkg. = background matching, Grid = extended grid).}
 \label{tab:fact}
 \begin{tabular}{ccccccccc}
 \toprule
-T & B & G & FixedLR & GLRT & Linear CUSUM & LR-CUSUM & LR mixture & Window \\
+Thr. & Bkg. & Grid & FixedLR & GLRT & Linear CUSUM & LR-CUSUM & LR mixture & Window \\
 \midrule
 0 & 0 & 0 & 0.000 & 0.000 & 1.000 & 0.806 & 0.000 & 1.000 \\
 0 & 0 & 1 & 0.000 & 0.139 & 1.000 & 0.806 & 0.111 & 1.000 \\
