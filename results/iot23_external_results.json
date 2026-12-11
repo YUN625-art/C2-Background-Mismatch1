@@ -1,0 +1,187 @@
+{
+ "scenarios": [
+  {
+   "scenario": "CTU-Honeypot-Capture-4-1",
+   "n_beacon": 0,
+   "qualifies": false
+  },
+  {
+   "scenario": "CTU-Honeypot-Capture-5-1",
+   "n_beacon": 0,
+   "qualifies": false
+  },
+  {
+   "scenario": "CTU-IoT-Malware-Capture-1-1",
+   "n_beacon": 0,
+   "qualifies": false
+  },
+  {
+   "scenario": "CTU-IoT-Malware-Capture-17-1",
+   "n_beacon": 6834,
+   "duration_h": 23.99,
+   "median_beacon_interval_s": 16.64,
+   "beacon_gap_cv": 0.391,
+   "benign_gap_cv": 1.106,
+   "qualifies": true
+  },
+  {
+   "scenario": "CTU-IoT-Malware-Capture-20-1",
+   "n_beacon": 0,
+   "qualifies": false
+  },
+  {
+   "scenario": "CTU-IoT-Malware-Capture-21-1",
+   "n_beacon": 0,
+   "qualifies": false
+  },
+  {
+   "scenario": "CTU-IoT-Malware-Capture-3-1",
+   "n_beacon": 0,
+   "qualifies": false
+  },
+  {
+   "scenario": "CTU-IoT-Malware-Capture-33-1",
+   "n_beacon": 5278,
+   "duration_h": 23.94,
+   "median_beacon_interval_s": 20.07,
+   "beacon_gap_cv": 0.362,
+   "benign_gap_cv": 3.803,
+   "qualifies": true
+  },
+  {
+   "scenario": "CTU-IoT-Malware-Capture-34-1",
+   "n_beacon": 0,
+   "qualifies": false
+  },
+  {
+   "scenario": "CTU-IoT-Malware-Capture-35-1",
+   "n_beacon": 0,
+   "qualifies": false
+  },
+  {
+   "scenario": "CTU-IoT-Malware-Capture-36-1",
+   "n_beacon": 15688,
+   "duration_h": 23.99,
+   "median_beacon_interval_s": 6.17,
+   "beacon_gap_cv": 0.308,
+   "benign_gap_cv": 1.624,
+   "qualifies": true
+  },
+  {
+   "scenario": "CTU-IoT-Malware-Capture-39-1",
+   "n_beacon": 0,
+   "qualifies": false
+  },
+  {
+   "scenario": "CTU-IoT-Malware-Capture-42-1",
+   "n_beacon": 0,
+   "qualifies": false
+  },
+  {
+   "scenario": "CTU-IoT-Malware-Capture-43-1",
+   "n_beacon": 0,
+   "qualifies": false
+  },
+  {
+   "scenario": "CTU-IoT-Malware-Capture-44-1",
+   "n_beacon": 0,
+   "qualifies": false
+  },
+  {
+   "scenario": "CTU-IoT-Malware-Capture-48-1",
+   "n_beacon": 845,
+   "duration_h": 9.76,
+   "median_beacon_interval_s": 6.17,
+   "beacon_gap_cv": 18.545,
+   "benign_gap_cv": 0.921,
+   "qualifies": true
+  },
+  {
+   "scenario": "CTU-IoT-Malware-Capture-49-1",
+   "n_beacon": 0,
+   "qualifies": false
+  },
+  {
+   "scenario": "CTU-IoT-Malware-Capture-52-1",
+   "n_beacon": 0,
+   "qualifies": false
+  },
+  {
+   "scenario": "CTU-IoT-Malware-Capture-60-1",
+   "n_beacon": 95,
+   "duration_h": 0.34,
+   "median_beacon_interval_s": 19.28,
+   "beacon_gap_cv": 0.548,
+   "benign_gap_cv": 2.683,
+   "qualifies": false
+  },
+  {
+   "scenario": "CTU-IoT-Malware-Capture-7-1",
+   "n_beacon": 5778,
+   "duration_h": 23.08,
+   "median_beacon_interval_s": 6.06,
+   "beacon_gap_cv": 16.033,
+   "benign_gap_cv": 4.352,
+   "qualifies": true
+  },
+  {
+   "scenario": "CTU-IoT-Malware-Capture-8-1",
+   "n_beacon": 0,
+   "qualifies": false
+  },
+  {
+   "scenario": "CTU-IoT-Malware-Capture-9-1",
+   "n_beacon": 0,
+   "qualifies": false
+  }
+ ],
+ "n_scenarios_with_heartbeat": 6,
+ "n_qualifying": 5,
+ "qualifying": [
+  {
+   "scenario": "CTU-IoT-Malware-Capture-17-1",
+   "n_beacon": 6834,
+   "duration_h": 23.99,
+   "median_beacon_interval_s": 16.64,
+   "beacon_gap_cv": 0.391,
+   "benign_gap_cv": 1.106,
+   "qualifies": true
+  },
+  {
+   "scenario": "CTU-IoT-Malware-Capture-33-1",
+   "n_beacon": 5278,
+   "duration_h": 23.94,
+   "median_beacon_interval_s": 20.07,
+   "beacon_gap_cv": 0.362,
+   "benign_gap_cv": 3.803,
+   "qualifies": true
+  },
+  {
+   "scenario": "CTU-IoT-Malware-Capture-36-1",
+   "n_beacon": 15688,
+   "duration_h": 23.99,
+   "median_beacon_interval_s": 6.17,
+   "beacon_gap_cv": 0.308,
+   "benign_gap_cv": 1.624,
+   "qualifies": true
+  },
+  {
+   "scenario": "CTU-IoT-Malware-Capture-48-1",
+   "n_beacon": 845,
+   "duration_h": 9.76,
+   "median_beacon_interval_s": 6.17,
+   "beacon_gap_cv": 18.545,
+   "benign_gap_cv": 0.921,
+   "qualifies": true
+  },
+  {
+   "scenario": "CTU-IoT-Malware-Capture-7-1",
+   "n_beacon": 5778,
+   "duration_h": 23.08,
+   "median_beacon_interval_s": 6.06,
+   "beacon_gap_cv": 16.033,
+   "benign_gap_cv": 4.352,
+   "qualifies": true
+  }
+ ]
+}

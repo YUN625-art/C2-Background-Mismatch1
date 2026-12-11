@@ -1,0 +1,62 @@
+{
+ "rho5_none": {
+  "fixedLR": {
+   "det24": 0.6167,
+   "far": 0.0227
+  },
+  "GLRT": {
+   "det24": 0.7944,
+   "far": 0.0264
+  }
+ },
+ "rho5_uniform": {
+  "fixedLR": {
+   "det24": 0.5444,
+   "far": 0.0209
+  },
+  "GLRT": {
+   "det24": 0.6167,
+   "far": 0.0232
+  }
+ },
+ "rho5_empirical": {
+  "fixedLR": {
+   "det24": 0.1167,
+   "far": 0.0209
+  },
+  "GLRT": {
+   "det24": 0.1111,
+   "far": 0.0223
+  }
+ },
+ "rho20_none": {
+  "fixedLR": {
+   "det24": 0.6111,
+   "far": 0.0227
+  },
+  "GLRT": {
+   "det24": 0.7833,
+   "far": 0.0264
+  }
+ },
+ "rho20_uniform": {
+  "fixedLR": {
+   "det24": 0.4556,
+   "far": 0.02
+  },
+  "GLRT": {
+   "det24": 0.5944,
+   "far": 0.0218
+  }
+ },
+ "rho20_empirical": {
+  "fixedLR": {
+   "det24": 0.0389,
+   "far": 0.0223
+  },
+  "GLRT": {
+   "det24": 0.0222,
+   "far": 0.0205
+  }
+ }
+}

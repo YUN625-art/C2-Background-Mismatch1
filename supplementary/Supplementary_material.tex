@@ -218,5 +218,25 @@ CIC-IDS2017 & 0.072 (0.023) & 0.017 (0.022) & 0.389 (0.026) & 0.017 (0.022) \\
 \end{tabular}
 \end{table}
 
+\section{IoT-23 C\&C-HeartBeat audit}
+
+Table~\ref{tab:iot23} reports the IoT-23 scenarios containing C\&C-HeartBeat traffic. Gap CV is the coefficient of variation of inter-beacon intervals; benign gap CV is computed on the benign flows of the same scenario.
+
+\begin{table}[H]\centering\small
+\caption{IoT-23 C\&C-HeartBeat scenarios (external C2-source audit).}
+\label{tab:iot23}
+\begin{tabular}{lccccc}
+\toprule
+Scenario & Beacons & Duration (h) & Median interval (s) & Beacon gap CV & Benign gap CV \\
+\midrule
+CTU-IoT-Malware-Capture-17-1 & 6,834 & 23.99 & 16.64 & 0.39 & 1.11 \\
+CTU-IoT-Malware-Capture-33-1 & 5,278 & 23.94 & 20.07 & 0.36 & 3.80 \\
+CTU-IoT-Malware-Capture-36-1 & 15,688 & 23.99 & 6.17 & 0.31 & 1.62 \\
+CTU-IoT-Malware-Capture-48-1 & 845 & 9.76 & 6.17 & 18.55 & 0.92 \\
+CTU-IoT-Malware-Capture-7-1 & 5,778 & 23.08 & 6.06 & 16.03 & 4.35 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 
 \end{document}

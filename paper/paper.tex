@@ -544,7 +544,26 @@ CTU-SME-11 & B1 & 0.022 (0.010) & 0.067 (0.021) & 0.111 (0.051) & 0.144 (0.103) 
 \end{table}
 The realized false-alarm proportions track the nominal budgets, and the B0/B1 detection gap is not removed by lowering the budget; this supports interpreting the gap as a property of the protocol rather than of a single operating point.
 
-Finally, we attempted an external C2-source validation with the IoT dataset available to us. CIC-IoT2023 contains no beaconing command-and-control category (its attack classes are web, DDoS and Mirai floods); its CommandInjection class is a single-request web attack rather than periodic C2 heartbeat traffic. Independent C2-source validation therefore requires the IoT-23 C\&C-HeartBeat traces, which were not available, and is left as future work.
+To isolate the count cue from the empirical gap distribution, we added a count-matched timing control: positives always receive empirical CTU-13 background, while negatives receive background at the same rate but with either no injection (B0), exponential/Poisson gaps (uniform timing), or empirical gaps (B1). Matching the count while replacing the bursty empirical gaps with uniform Poisson gaps keeps the same rate and count distribution but removes the empirical temporal structure.
+
+\begin{table}[!ht]\centering\small\setlength{\tabcolsep}{3pt}
+\caption{Count-matched timing control (CTU-13, 24 h detection; FAR in parentheses).}\label{tab:13}
+\begin{tabularx}{\columnwidth}{l>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X}
+\toprule
+$\rho$ & Condition & FixedLR & GLRT \\
+\midrule
+5 & B0 (no negative background) & 0.617 (0.023) & 0.794 (0.026) \\
+5 & Count-matched, uniform timing & 0.544 (0.021) & 0.617 (0.023) \\
+5 & B1 (empirical background) & 0.117 (0.021) & 0.111 (0.022) \\
+20 & B0 (no negative background) & 0.611 (0.023) & 0.783 (0.026) \\
+20 & Count-matched, uniform timing & 0.456 (0.020) & 0.594 (0.022) \\
+20 & B1 (empirical background) & 0.039 (0.022) & 0.022 (0.021) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+Matching the count with uniform Poisson timing leaves detection far above the matched B1 level (0.456/0.594 versus 0.039/0.022 at $\rho$ = 20), so the count cue alone reproduces most of the B0 inflation; the empirical burstiness adds a further, smaller increment. This supports the diagnostic conclusion of Section~\ref{sec:6.6} without changing the background source. The control assumes a fixed null rate and does not quantify each detector's internal use of count information.
+
+As an external C2-source check, we audited the IoT-23 dataset, which contains per-scenario Zeek logs with detailed labels including C\&C-HeartBeat. Six scenarios contain C\&C-HeartBeat traffic; five provide at least eight beacons over half an hour or more (supplementary Table S9). Across the three Mirai captures with stable beaconing, the median beacon interval is 6.2--20.1 s and the beacon gap coefficient of variation is 0.31--0.39, substantially lower than the benign gap CV (1.11--3.80); two further captures show irregular, bursty beaconing (gap CV 16--19). These per-scenario C2 sequences confirm that the beaconing-periodicity assumption underlying the semi-synthetic design is present in independent malware traffic; a full cross-C2 B0/B1 factor experiment over IoT-23 is left to future work because the scenarios differ widely in benign background structure and capture duration.
 
 \section{Discussion}\label{sec:7}
 \subsection{Interpretation of the findings}\label{sec:7.1}
