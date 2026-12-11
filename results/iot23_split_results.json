@@ -2,34 +2,70 @@
  "CTU-IoT-Malware-Capture-17-1": {
   "n_pos": 48,
   "n_neg": 48,
-  "det": 0.0,
-  "far_cal": 0.042,
-  "far_test": 0.083,
-  "n_cal": 24,
-  "n_test": 24,
   "benign_rate_per_h": 1310.1,
-  "threshold": -146.968
+  "fixedLR": {
+   "det": 0.0,
+   "far_cal": 0.042,
+   "far_test": 0.042,
+   "threshold": 3.88
+  },
+  "GLRT": {
+   "det": 0.0,
+   "far_cal": 0.042,
+   "far_test": 0.042,
+   "threshold": 5.06
+  },
+  "LRmix": {
+   "det": 0.0,
+   "far_cal": 0.042,
+   "far_test": 0.083,
+   "threshold": 6.4
+  }
  },
  "CTU-IoT-Malware-Capture-33-1": {
   "n_pos": 48,
   "n_neg": 48,
-  "det": 0.0,
-  "far_cal": 0.042,
-  "far_test": 0.0,
-  "n_cal": 24,
-  "n_test": 24,
   "benign_rate_per_h": 57536.8,
-  "threshold": -8610.04
+  "fixedLR": {
+   "det": 0.0,
+   "far_cal": 0.042,
+   "far_test": 0.0,
+   "threshold": 10.58
+  },
+  "GLRT": {
+   "det": 0.0,
+   "far_cal": 0.042,
+   "far_test": 0.0,
+   "threshold": 16.68
+  },
+  "LRmix": {
+   "det": 0.0,
+   "far_cal": 0.042,
+   "far_test": 0.0,
+   "threshold": 9195.34
+  }
  },
  "CTU-IoT-Malware-Capture-36-1": {
   "n_pos": 48,
   "n_neg": 48,
-  "det": 1.0,
-  "far_cal": 0.042,
-  "far_test": 0.042,
-  "n_cal": 24,
-  "n_test": 24,
   "benign_rate_per_h": 111.0,
-  "threshold": 64.319
+  "fixedLR": {
+   "det": 1.0,
+   "far_cal": 0.042,
+   "far_test": 0.042,
+   "threshold": 70.08
+  },
+  "GLRT": {
+   "det": 1.0,
+   "far_cal": 0.042,
+   "far_test": 0.042,
+   "threshold": 95.11
+  },
+  "LRmix": {
+   "det": 1.0,
+   "far_cal": 0.042,
+   "far_test": 0.042,
+   "threshold": 46.57
+  }
  }
 }

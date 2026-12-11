@@ -240,18 +240,24 @@ CTU-IoT-Malware-Capture-7-1 & 5,778 & 23.08 & 6.06 & 16.03 & 4.35 \\
 
 \section{IoT-23 external detection check}
 
-Table~\ref{tab:iot23det} reports the FixedLR detection of C\&C-HeartBeat windows against benign windows in the three stable IoT-23 scenarios. Windows are 30 min; thresholds are calibrated on 24 benign windows and evaluated on a disjoint set of 24 benign windows.
+Table~\ref{tab:iot23det} reports the within-scenario check. Windows are 30 min; thresholds are calibrated on 24 benign windows and evaluated on a disjoint set of 24 benign windows. The benign rates are 1310.1, 57{,}536.8 and 111.0 events per hour for scenarios 17, 33 and 36.
 
 \begin{table}[H]\centering\small
-\caption{IoT-23 C\&C-HeartBeat detection against benign (30 min windows, FixedLR, benign-rate null; calibration and test windows disjoint).}
+\caption{IoT-23 C\&C-HeartBeat detection against benign (30 min windows, benign-rate null, disjoint calibration and test windows).}
 \label{tab:iot23det}
-\begin{tabular}{lcccccccc}
+\begin{tabular}{lcccccc}
 \toprule
-Scenario & Pos. & Det. & Cal. & Test & FAR cal. & FAR test & Rate/h & Threshold \\
+Scenario & Detector & Pos. & Det. & FAR cal. & FAR test & Threshold \\
 \midrule
-Capture-17-1 & 48 & 0 & 24 & 24 & 0.042 & 0.083 & 1310.1 & $-146.97$ \\
-Capture-33-1 & 48 & 0 & 24 & 24 & 0.042 & 0.000 & 57536.8 & $-8610.04$ \\
-Capture-36-1 & 48 & 48 & 24 & 24 & 0.042 & 0.042 & 111.0 & 64.32 \\
+Capture-17-1 & FixedLR & 48 & 0.000 & 0.042 & 0.042 & 3.88 \\
+Capture-17-1 & GLRT & 48 & 0.000 & 0.042 & 0.042 & 5.06 \\
+Capture-17-1 & LR mixture & 48 & 0.000 & 0.042 & 0.083 & 6.40 \\
+Capture-33-1 & FixedLR & 48 & 0.000 & 0.042 & 0.000 & 10.58 \\
+Capture-33-1 & GLRT & 48 & 0.000 & 0.042 & 0.000 & 16.68 \\
+Capture-33-1 & LR mixture & 48 & 0.000 & 0.042 & 0.000 & 9195.34 \\
+Capture-36-1 & FixedLR & 48 & 1.000 & 0.042 & 0.042 & 70.08 \\
+Capture-36-1 & GLRT & 48 & 1.000 & 0.042 & 0.042 & 95.11 \\
+Capture-36-1 & LR mixture & 48 & 1.000 & 0.042 & 0.042 & 46.57 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -311,6 +317,25 @@ S0 & injection rate & first-half estimate & no & 24 h & legacy asymmetric stress
 S1 & injection rate & full-window rate + injection & no & 24 h & retrospective sensitivity \\
 S2 & common 6 h pre-window & common 6 h pre-window & partial & 18 h & primary common-window \\
 S3 & benign-only oracle 6 h & common 6 h pre-window & no & 18 h & oracle reference \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Multi-seed variability of the core comparison}
+
+Table~\ref{tab:multiseed} reports the core B0/B1 comparison at $\rho=20$ over three independent background-injection seeds (mean $\pm$ standard deviation of 24 h detection).
+
+\begin{table}[H]\centering\small
+\caption{B0/B1 detection over three injection seeds ($\rho=20$, mean $\pm$ sd).}
+\label{tab:multiseed}
+\begin{tabular}{llcc}
+\toprule
+Background & Condition & FixedLR & GLRT \\
+\midrule
+CTU-13 & B0 & 0.596 $\pm$ 0.055 & 0.798 $\pm$ 0.047 \\
+CTU-13 & B1 & 0.035 $\pm$ 0.012 & 0.032 $\pm$ 0.009 \\
+CTU-SME-11 & B0 & 0.896 $\pm$ 0.020 & 0.954 $\pm$ 0.012 \\
+CTU-SME-11 & B1 & 0.044 $\pm$ 0.020 & 0.028 $\pm$ 0.020 \\
 \bottomrule
 \end{tabular}
 \end{table}
