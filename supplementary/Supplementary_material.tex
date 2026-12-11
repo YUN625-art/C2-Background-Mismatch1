@@ -48,6 +48,16 @@ CIC-IDS2017 & 506.99 & 0.00 & 21.85 \\
 \end{tabular}
 \end{table}
 
+\section{Flow-feature separability}
+
+Figure~\ref{fig:auc} shows the single-feature separability max(AUC, 1-AUC) for the 48 TQH-C2 cells and three representative features. Many cells provide opportunities for flow-level shortcut learning, which motivates the sequential formulation.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{figs/fig1.pdf}
+\caption{Single-feature separability max(AUC, 1-AUC) for the 48 TQH-C2 cells, grouped by profile.}
+\label{fig:auc}
+\end{figure}
+
 \section{Complete protocol ablation}
 
 Table~\ref{tab:fact} gives all eight configurations of the $2^3$ design. The factors are threshold holdout (Thr.: 1 = threshold-selection data held out), background matching (Bkg.: 0 = B0, 1 = B1) and candidate-grid extension (Grid: 1 = extended grid). The main text reports the full-threshold, matched, extended-grid contrast.
