@@ -25,10 +25,17 @@ TARGET = 0.02
 METHODS = ["fixedLR", "GLRT", "eproc", "cusum", "cusum_lr", "window"]
 CACHE = r"F:\JNCA\work\gap_pool.npy"
 POOL = os.environ.get("TRACE_POOL", "ctu")
+POOL_FILE = os.environ.get("TRACE_POOL_FILE", "")
 PROFILES = os.environ.get("TRACE_PROFILE", "AC")
+RHOS = [float(x) for x in os.environ.get("TRACE_RHOS", "0.2,1.0,5.0,20.0").split(",")]
 
 
 def gap_pool():
+    if POOL_FILE:
+        g = np.load(POOL_FILE)
+        if len(g) > 300000:
+            g = np.random.default_rng(0).choice(g, 300000, replace=False)
+        return g
     if os.path.exists(CACHE):
         return np.load(CACHE)
     gaps = []
@@ -195,7 +202,7 @@ def crossfit(data):
 
 out = {}
 for profile in list(PROFILES):
-    for rho in [0.2, 1.0, 5.0, 20.0]:
+    for rho in RHOS:
         for matched in [False, True]:
             data = build(profile, rho, matched)
             res = crossfit(data)

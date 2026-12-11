@@ -38,7 +38,7 @@
 
 \begin{frontmatter}
 
-\title{Background Mismatch in Sequential C2 Detection: An Information-Theoretic and Empirical Study}
+\title{Reliable Evaluation of Sequential C2 Detection under Background Heterogeneity: Disentangling Count, Temporal, and Null-Model Biases}
 
 \author{Xi Yao}
 \author{Yan Feng\corref{cor1}}
@@ -49,7 +49,7 @@
 \address{School of Information Science and Technology, Xizang University, Lhasa 850000, China}
 
 \begin{abstract}
-Command-and-control (C2) detectors are often evaluated on semi-synthetic traffic that combines recorded C2 communications with benign background traffic. If background traffic is added differently to positive and negative sequences, part of the measured performance may come from the experimental design rather than from the C2 signal. We study this problem for sequential detection, using an idealized Poisson model and controlled experiments on TQH-C2 traces with backgrounds derived from CTU-13. Increasing background intensity reduces the information available under a matched background but increases it under mismatched conditions. In a cross-fitted experiment with 180 positive pairs and 2,198 negative pairs, detection probabilities at a background-to-C2 ratio of 20 ranged from 0.6\% to 5.6\% under matched conditions and from 42.2\% to 98.3\% under mismatched conditions when a common six-hour pre-window was used for null estimation and detection was evaluated over the remaining 18 h. Using an oracle benign-only pre-window yielded 0.6--7.8\% matched and 45.0--98.3\% mismatched detection. With retrospective reference parameters and a 24 h scoring horizon, detection probabilities under matched conditions rose to 26.7--100\%. These results demonstrate the sensitivity of sequential C2 evaluation to background construction and null-rate estimation. Detection probability, false alarms and delay should be stated under explicitly defined observation conditions. The main findings are limited to profile A of TQH-C2 and the semi-synthetic conditions considered here.
+Command-and-control (C2) detectors are often evaluated on semi-synthetic traffic that combines recorded C2 communications with benign background traffic. If background traffic is added differently to positive and negative sequences, part of the measured performance may come from the experimental design rather than from the C2 signal. We study this problem for sequential detection, using an idealized Poisson model and controlled experiments on TQH-C2 traces with backgrounds derived from CTU-13. Increasing background intensity reduces the information available under a matched background but increases it under mismatched conditions. In a cross-fitted experiment with 180 positive pairs and 2,198 negative pairs, detection probabilities at a background-to-C2 ratio of 20 ranged from 0.6\% to 5.6\% under matched conditions and from 42.2\% to 98.3\% under mismatched conditions when a common six-hour pre-window was used for null estimation and detection was evaluated over the remaining 18 h. Using an oracle benign-only pre-window yielded 0.6--7.8\% matched and 45.0--98.3\% mismatched detection. Cross-background replication with CTU-SME-11 and CIC-IDS2017 shows that the effect depends on the temporal structure of the background, and a count-matched control separates the count cue from timing. With retrospective reference parameters and a 24 h scoring horizon, detection probabilities under matched conditions rose to 26.7--100\%. These results demonstrate the sensitivity of sequential C2 evaluation to background construction and null-rate estimation. Detection probability, false alarms and delay should be stated under explicitly defined observation conditions. The main findings are limited to profile A of TQH-C2 and the semi-synthetic conditions considered here.
 \end{abstract}
 
 \begin{keyword}
@@ -71,7 +71,7 @@ The paper makes four contributions. The first is an information-theoretic analys
 
 The second contribution is a set of four evaluation protocols, S0--S3, that separates background construction from null estimation. S0 reproduces the asymmetric rule that a semi-synthetic pipeline may create inadvertently, S1 supplies retrospective reference parameters, S2 applies a common pre-window rule to both classes, and S3 estimates the positive null from benign events only.
 
-The third is an evaluation of these protocols with six statistical detectors, two fixed-window neural baselines and a count-only reference, using cross-fitted host splits, paired confidence intervals, restricted mean survival time and block resampling.
+The third is an evaluation of these protocols with six statistical detectors, two fixed-window neural baselines and a count-only reference, using cross-fitted host splits, paired confidence intervals, restricted mean survival time, block resampling and cross-background replication with three benign background pools.
 
 The fourth contribution is a set of reporting recommendations derived from the results, together with an examination of the evaluation protocols reported in selected C2 and beaconing papers. This examination is descriptive: it records which protocol elements are reported, not whether background mismatch is widespread.
 
@@ -119,7 +119,7 @@ We examine whether individual flow features provide potential classification sho
 \end{figure*}
 Two additional dataset characteristics affect sequential evaluation. First, the nominal beacon interval is not the observed event interval. In profile A the ratio of flow records to beacon events is about 1:1 (a median inter-arrival time of 3633 s, compared with the nominal interval of 3600 s), and in profile C it is about 1.2:1. All experiments therefore use the observed event process and report $i_{\mathrm{eff}}$, the average observed flow-event interval. Second, real C2 channels are temporally heterogeneous. In a fixed CTU-13 window, 71 channels have at least eight events and 44 have at least sixteen. Of these 44 channels, 27 show statistically significant results using a chi-square test before multiple-testing correction, 24 after Benjamini--Hochberg and 21 after Benjamini--Yekutieli.
 
-The two background sources differ substantially. For TQH-C2 the median hourly-count Fano factor is 0.96, the lag-1 autocorrelation is -0.10 and the gap coefficient of variation is 0.83; for CTU-13 the corresponding values are 44.9, 0.16 and 2.51. The hourly-count dispersion of TQH-C2 background is therefore close to that expected under a Poisson model, whereas CTU-13 background traffic is highly overdispersed, which is why the latter supplies the empirical background pool and the block-resampling experiment.
+The two background sources differ substantially. For TQH-C2 the median hourly-count Fano factor is 0.96, the lag-1 autocorrelation is -0.10 and the gap coefficient of variation is 0.83; for CTU-13 the corresponding values are 44.9, 0.16 and 2.51. Two further public backgrounds were used for replication. Per-session medians for CTU-SME-11 are a Fano factor of 92.13, a lag-1 autocorrelation of 0.45 and a gap coefficient of variation of 2.52; for CIC-IDS2017 the corresponding values are 506.99, 0.00 and 21.85. The hourly-count dispersion of TQH-C2 background is therefore close to that expected under a Poisson model, whereas CTU-13 background traffic is highly overdispersed, which is why the latter supplies the empirical background pool and the block-resampling experiment.
 
 \subsection{Observation model and evaluation metrics}\label{sec:3.2}
 The monitoring unit is an ordered host--destination pair, denoted (h, d). Each event is represented by the timestamp at which the host contacts the destination. A monitor observes the sequence in a fixed window and decides, at each event, whether to continue or to raise an alarm. We do not assume access to payloads, labels or future events.
@@ -414,6 +414,46 @@ The neural models use overlapping training and calibration folds, which may affe
 
 The CTU-13 stress test uses 4,715 botnet-dominant pairs and background-only negatives. The empirical background-to-C2 ratio has median 0.01, yet only 1.9\% of the 2,535 test positives are detected at a pair-level false-alarm proportion of 1.7\%. The result suggests that destination-level null misspecification may contribute to poor detection, although alternative-model mismatch and label limitations cannot be excluded. The label-sensitivity analysis yields 91 pairs that triggered alarms on 19 distinct hosts over 138.3 host-days; the host-level rate is 0.137, while the pair-level alarm proportion is 0.765. The scoring kernel processes 0.083--0.139 $\mu$s per event on a single core, excluding parsing, I/O and model fitting.
 
+\subsection{Cross-background replication and count-bias control}\label{sec:6.6}
+The results so far use background resampled from CTU-13. To test whether the protocol effect depends on that particular background, we rebuilt the background pool from two further public sources: CTU-SME-11 \citep{CTUSME11}, an enterprise-style capture whose benign flows span eleven devices over seven days, and CIC-IDS2017 \citep{CICIDS2017}, whose benign working-hours traffic is strongly overdispersed. We repeated the cross-fitted B0/B1 experiment with each pool at $\rho$ = 20; Figure~\ref{fig:6} and Table~\ref{tab:8} report the 24 h detection probabilities.
+
+\begin{figure}[!ht]\centering
+\includegraphics[width=\columnwidth]{figs/fig6.pdf}
+\caption{\textbf{Figure 6. Cross-background B0/B1 detection at $\rho$ = 20.} CTU-13, CTU-SME-11 and CIC-IDS2017 denote the benign gap pool used for background injection.}\label{fig:6}
+\end{figure}
+\begin{table}[!ht]\centering\small\setlength{\tabcolsep}{3pt}
+\caption{Cross-background B0/B1 detection at $\rho$ = 20 (24 h detection; each cell: B0 / B1, with FAR in parentheses).}\label{tab:8}
+\begin{tabularx}{\columnwidth}{l>{\centering\arraybackslash}X>{\centering\arraybackslash}X}
+\toprule
+Background & FixedLR & GLRT \\
+\midrule
+CTU-13 & 0.350 / 0.039 (0.022 / 0.023) & 0.411 / 0.022 (0.022 / 0.020) \\
+CTU-SME-11 & 0.806 / 0.072 (0.022 / 0.020) & 0.833 / 0.056 (0.022 / 0.020) \\
+CIC-IDS2017 & 0.050 / 0.011 (0.022 / 0.021) & 0.050 / 0.017 (0.022 / 0.022) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+The CTU-13 and CTU-SME-11 pools reproduce a large B0/B1 gap, while the CIC-IDS2017 pool does not: its background is so bursty that the injected background under B0 no longer provides a clean rate or count cue, and detection stays low under both protocols. This shows that the magnitude of the background-mismatch effect depends on the temporal structure of the background, not only on its rate.
+
+To separate the count cue from temporal structure, we added a count-matched control. Under B0, positives receive CTU-13 background as before; negatives receive a background injected at the same rate but drawn from the CIC-IDS2017 pool, so the two classes have the same expected event count but different temporal structure.
+
+\begin{table}[!ht]\centering\small\setlength{\tabcolsep}{3pt}
+\caption{Count-matched control (24 h detection; FAR in parentheses).}\label{tab:9}
+\begin{tabularx}{\columnwidth}{l>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X}
+\toprule
+$\rho$ & Condition & FixedLR & GLRT \\
+\midrule
+5 & B0 (unmatched) & 0.617 (0.023) & 0.828 (0.026) \\
+5 & Count-matched & 0.706 (0.023) & 0.856 (0.026) \\
+5 & B1 (matched) & 0.117 (0.021) & 0.111 (0.022) \\
+20 & B0 (unmatched) & 0.533 (0.023) & 0.744 (0.026) \\
+20 & Count-matched & 0.000 (0.021) & 0.000 (0.024) \\
+20 & B1 (matched) & 0.039 (0.022) & 0.022 (0.020) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+At $\rho$ = 20, matching the expected event count removes nearly all of the B0 inflation: detection falls from 0.533/0.744 to 0.000. At $\rho$ = 5, in contrast, the inflation persists under count matching (0.706/0.856), which indicates that a temporal-structure cue, rather than a pure count cue, is still available at lower background intensities. The count-matched condition is a diagnostic control, not a proposed deployment configuration, because it assumes that an alternative background pool can be selected without knowing the C2 events.
+
 \section{Discussion}\label{sec:7}
 \subsection{Interpretation of the findings}\label{sec:7.1}
 The comparison under S2 provides evidence of background-mismatch effects under a common null-estimation procedure. At $\rho$ = 20, matched detection under S2 was 0.6--5.6\% while mismatched detection was 42.2--98.3\%; the benign-only oracle pre-window S3 gave 0.6--7.8\% and 45.0--98.3\%. Under S2, both classes use the same estimation procedure and observation horizon, which rules out differences in parameter availability as an explanation for the observed gap. Because S1 and S2 differ in both null-rate estimation and scoring duration, their individual effects cannot be separated in this comparison. Sequential detection accumulates evidence: under B0 the positive sequence contains an extra background process that the negative sequence lacks, and a null estimated on the negative side treats that process as persistent positive evidence. The asymmetric S0 protocol reduced detection from 0.35--1.00 to 0.00--0.04 at $\rho$ = 20, but the substantial reduction in detection probability mixes background mismatch with asymmetric null estimation; S1 shows that matched detection recovers to 27--100\% when retrospective reference parameters are used.
@@ -439,7 +479,7 @@ The neural baselines are small supervised models that use overlapping training a
 False-alarm proportions are pair-level, not host-day rates, because host-level aggregation is not uniformly supported by the data. The empirical component covers one C2 profile and 24 h captures; the 72 h and 168 h curves are model projections, and the magnitude of the effect in operational networks remains unknown. Finally, the audit covers a small number of accessible papers and codes only what their texts report; it cannot establish how often background mismatch occurs in unpublished pipelines. Together, these limitations restrict the generalizability of the findings to the experimental conditions considered in this study.
 
 \section{Conclusion}\label{sec:8}
-This study examined how background construction and null estimation affect sequential C2 evaluation. Under a common pre-window rule, mismatched backgrounds produced much higher detection than matched ones, and a benign-only pre-window gave similar results, so the effect cannot be explained solely by contamination of the positive pre-window. The magnitude depends on the information available for null estimation. A Poisson analysis explains the direction of these effects, and the block-resampling experiment further shows that detection probabilities remain low under matched conditions at high background-to-C2 ratios. Background construction and null estimation should therefore be reported explicitly. The findings are limited to profile A of TQH-C2 and the semi-synthetic conditions considered here; the magnitude of these effects in operational networks remains unknown.
+This study examined how background construction and null estimation affect sequential C2 evaluation. Under a common pre-window rule, mismatched backgrounds produced much higher detection than matched ones, and a benign-only pre-window gave similar results, so the effect cannot be explained solely by contamination of the positive pre-window. The magnitude depends on the information available for null estimation. A Poisson analysis explains the direction of these effects, and the block-resampling experiment further shows that detection probabilities remain low under matched conditions at high background-to-C2 ratios. Cross-background replication confirms the effect with CTU-13 and CTU-SME-11 backgrounds but not with the strongly overdispersed CIC-IDS2017 background, and a count-matched control indicates that the count cue dominates at high background ratios while temporal structure matters at lower ratios. Background construction, null estimation and the temporal structure of the background pool should therefore be reported explicitly. The findings are limited to profile A of TQH-C2 and the semi-synthetic conditions considered here; the magnitude of these effects in operational networks remains unknown.
 
 \section*{CRediT authorship contribution statement}
 Xi Yao: Conceptualization, Methodology, Software, Writing -- original draft. Yan Feng: Supervision, Validation, Writing -- review \& editing. Fuxing Wang: Data curation, Investigation, Visualization.
@@ -451,7 +491,7 @@ The authors declare that they have no known competing financial interests or per
 This work was supported by the Science and Technology Projects of Ngari Prefecture, Xizang Autonomous Region, China (Grant No. QYXTZX-AL2026-01).
 
 \section*{Data availability}
-CTU-13 is available from the Stratosphere IPS project (\url{https://stratosphereips.org/category/dataset.html}); CIC-IoT2023 is available from the Canadian Institute for Cybersecurity (\url{https://www.unb.ca/cic/datasets/iotdataset-2023.html}); TQH-C2 is available from Zenodo at \url{https://doi.org/10.5281/zenodo.23902887} under its original license. The supplementary artifact provided with the submission contains the audit scripts, the protocol-ablation code, the cross-fitting splits for the empirical background, the fairness-check code, the multi-seed CNN/GRU training code, the CTU-13 stress-test script, the detection-curve generator, and all derived result files. The code and derived results are available at \url{https://github.com/YUN625-art/C2-Background-Mismatch1}.
+CTU-13 is available from the Stratosphere IPS project (\url{https://stratosphereips.org/category/dataset.html}); CIC-IoT2023 is available from the Canadian Institute for Cybersecurity (\url{https://www.unb.ca/cic/datasets/iotdataset-2023.html}); TQH-C2 is available from Zenodo at \url{https://doi.org/10.5281/zenodo.23902887} under its original license; CTU-SME-11 is available from Zenodo at \url{https://doi.org/10.5281/zenodo.7958258}; CIC-IDS2017 is available from the Canadian Institute for Cybersecurity at \url{https://www.unb.ca/cic/datasets/ids-2017.html}. The supplementary artifact provided with the submission contains the audit scripts, the protocol-ablation code, the cross-fitting splits for the empirical background, the fairness-check code, the multi-seed CNN/GRU training code, the CTU-13 stress-test script, the detection-curve generator, and all derived result files. The code and derived results are available at \url{https://github.com/YUN625-art/C2-Background-Mismatch1}.
 
 \section*{Declaration of generative AI and AI-assisted technologies in the writing process}
 During the preparation of this work the authors used ChatGPT (OpenAI) to improve the language and readability of the manuscript. After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the publication.

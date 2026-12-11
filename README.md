@@ -1,8 +1,8 @@
-# Background Mismatch in Sequential C2 Detection
+# Reliable Evaluation of Sequential C2 Detection under Background Heterogeneity
 
 This repository contains the manuscript, figures, experiment code and derived results for:
 
-> **Background Mismatch in Sequential C2 Detection: An Information-Theoretic and Empirical Study**
+> **Reliable Evaluation of Sequential C2 Detection under Background Heterogeneity: An Information-Theoretic and Empirical Study**
 >
 > Xi Yao, Yan Feng, Fuxing Wang
 
@@ -37,6 +37,8 @@ The raw datasets are public and are **not** included in this repository.
 | TQH-C2 | Zenodo, DOI [10.5281/zenodo.23902887](https://doi.org/10.5281/zenodo.23902887) |
 | CTU-13 | Stratosphere IPS, <https://stratosphereips.org/category/dataset.html> |
 | CIC-IoT2023 | Canadian Institute for Cybersecurity, <https://www.unb.ca/cic/datasets/iotdataset-2023.html> |
+| CTU-SME-11 | Zenodo, DOI [10.5281/zenodo.7958258](https://doi.org/10.5281/zenodo.7958258) |
+| CIC-IDS2017 | Canadian Institute for Cybersecurity, <https://www.unb.ca/cic/datasets/ids-2017.html> |
 
 `results/gap_pool.npy` is a derived CTU-13 gap pool used to inject empirical background traffic. It is included so that the figure and table results can be regenerated without rebuilding the pool.
 

@@ -1,0 +1,132 @@
+# -*- coding: utf-8 -*-
+"""Count-matched B0 control: match injected event counts but vary temporal pool."""
+import json, os, math
+import numpy as np
+from collections import defaultdict
+
+BASE = r"F:\dataset\TQH-C2\CSV\TQH-C2_labels_v110"
+CELLS = []
+for i in ["1800", "3600"]:
+    for j in ["0", "30", "70"]:
+        p = os.path.join(BASE, "A", f"A_i{i}_j{j}", "labeled.jsonl")
+        if os.path.exists(p):
+            CELLS.append(p)
+
+POS_POOL = np.load(r"F:\JNCA\work\gap_pool.npy")          # CTU-13
+NEG_POOL = np.load(r"F:\JNCA\work\gap_pool_cicids.npy")   # CIC-IDS2017 (distinct structure)
+FULL = [0.05, 0.1, 0.2, 0.5, 1.0, 2.0]
+WIN = 24 * 3600.0
+TARGET = 0.02
+METHODS = ["fixedLR", "GLRT", "eproc"]
+
+
+def split(h):
+    return sum(h.encode()) % 5
+
+
+def load(path):
+    pairs = defaultdict(list)
+    for line in open(path, encoding="utf-8"):
+        r = json.loads(line)
+        if r.get("ts") is None:
+            continue
+        pairs[(r["orig_h"], r["resp_h"], str(r.get("resp_p")))].append((float(r["ts"]), r["label"]))
+    return pairs
+
+
+def inject(base, mu, rng, pool):
+    span = base[-1] - base[0]
+    n = rng.poisson(mu * span)
+    if n <= 0:
+        return base
+    g = rng.choice(pool, n, replace=True)
+    g = g / g.mean() / mu
+    t = base[0] + np.cumsum(g)
+    t = t[t < base[-1]]
+    return np.sort(np.concatenate([base, t]))
+
+
+def paths(ts, lam0):
+    ts = np.asarray(ts, float)
+    u = lam0 / 3600.0 * (ts - ts[0])
+    g = np.maximum(np.diff(u), 1e-9)
+    lr = {r: np.log1p(r) - r * g for r in FULL}
+    fixed = np.cumsum(lr[1.0])
+    glrt = np.maximum.accumulate(np.array([np.cumsum(lr[r]) for r in FULL]).max(axis=0))
+    bank = np.cumsum(np.logaddexp.reduce(np.array([lr[r] for r in FULL]), axis=0) - math.log(len(FULL)))
+    return {"fixedLR": fixed, "GLRT": glrt, "eproc": bank}, ts[1:]
+
+
+def build(rho, mode):
+    rng = np.random.default_rng(0)
+    out = []
+    for p in CELLS:
+        pairs = load(p)
+        for (h, d, pc), v in pairs.items():
+            ben = [t for t, lab in v if lab == "benign"]
+            c2 = [t for t, lab in v if lab == "malicious_c2"]
+            if len(ben) + len(c2) < 8:
+                continue
+            y = 1 if len(c2) >= max(4, 0.5 * (len(ben) + len(c2))) else 0
+            base = np.sort(np.array(c2 if y else ben))
+            if len(base) < 4:
+                continue
+            i_eff = np.median(np.diff(base)) if len(base) > 1 else 3600.0
+            mu = rho / max(i_eff, 1.0)
+            if y:
+                ts = inject(base, mu, rng, POS_POOL)
+                lam = mu * 3600.0
+            else:
+                if mode == "B1":
+                    ts = inject(base, mu, rng, POS_POOL)
+                    lam = len(base) / max((base[-1] - base[0]) / 3600.0, 1e-3) + mu * 3600.0
+                elif mode == "CM":
+                    # count-matched: inject negatives from a different pool at same rate
+                    ts = inject(base, mu, rng, NEG_POOL)
+                    lam = len(base) / max((base[-1] - base[0]) / 3600.0, 1e-3) + mu * 3600.0
+                else:  # B0 full (no injection)
+                    ts = base
+                    lam = len(base) / max((base[-1] - base[0]) / 3600.0, 1e-3)
+            if len(ts) < 6:
+                continue
+            sc, times = paths(ts, lam)
+            mask = (times - ts[0]) <= WIN
+            rec = {"host": h, "y": y}
+            for m in METHODS:
+                rec[m] = sc[m][mask]; rec[m + "_t"] = times[mask]
+            out.append(rec)
+    return out
+
+
+def crossfit(data):
+    res = {m: {"pos": [], "neg": []} for m in METHODS}
+    for f in range(5):
+        cal = [r for r in data if split(r["host"]) != f]
+        te = [r for r in data if split(r["host"]) == f]
+        for m in METHODS:
+            vn = [r[m].max() for r in cal if not r["y"]]
+            if not vn:
+                continue
+            tau = float(np.quantile(vn, 1 - TARGET))
+            for r in te:
+                idx = np.where(r[m] >= tau)[0]
+                t = WIN if len(idx) == 0 else min(float(r[m + "_t"][idx[0]] - r[m + "_t"][0]), WIN)
+                (res[m]["pos"] if r["y"] else res[m]["neg"]).append(t)
+    return res
+
+
+out = {}
+for rho in [5.0, 20.0]:
+    for mode in ["B0", "CM", "B1"]:
+        data = build(rho, mode)
+        res = crossfit(data)
+        row = {"n_pos": len(res["eproc"]["pos"]), "n_neg": len(res["eproc"]["neg"])}
+        for m in METHODS:
+            pos = np.array(res[m]["pos"]); neg = np.array(res[m]["neg"])
+            row[m] = {"det24": round(float(np.mean(pos < WIN)), 3),
+                      "far": round(float(np.mean(neg < WIN)), 3) if len(neg) else None}
+        out[f"rho{rho}_{mode}"] = row
+        print(rho, mode, row, flush=True)
+
+json.dump(out, open(r"F:\JNCA\work\count_matched_results.json", "w"), indent=1)
+print("done")

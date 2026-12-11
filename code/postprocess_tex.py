@@ -72,6 +72,7 @@ while i < len(lines):
 
 import re
 text = "\n".join(out) + "\n"
-text = re.sub(r"(?<!\\url\{)(https?://[^\s;)]+)", r"\\url{\1}", text)
+text = re.sub(r"\\url\{(https?://[^}]*?)\.\}", r"\\url{\1}", text)
+text = re.sub(r"(?<!\\url\{)(https?://[^\s;)]*[^\s;).,])", r"\\url{\1}", text)
 p.write_text(text, encoding="utf-8")
 print("postprocessed", len(out))

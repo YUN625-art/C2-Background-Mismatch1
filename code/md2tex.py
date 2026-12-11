@@ -6,7 +6,7 @@ from refs_ay import AY, SHORT
 
 MODE = os.environ.get("TEXMODE", "review")
 SRC = Path(r"F:\JNCA\paper\en_manuscript.md")
-OUT = Path(r"F:\JNCA\paper\latex" + ("\\CoSec_5p.tex" if MODE == "5p" else "\\CoSec_Review.tex"))
+OUT = Path(r"F:\JNCA\paper\latex" + ("\\paper.tex" if MODE == "5p" else "\\paper_review.tex"))
 md = SRC.read_text(encoding="utf-8")
 
 title = md.splitlines()[0].lstrip("# ").strip()
@@ -384,13 +384,13 @@ doc = r"""\documentclass[preprint,11pt,number,sort&compress]{elsarticle}
 
 \title{""" + tex(title) + r"""}
 
-\author[a]{Xi Yao}
-\author[a]{Yan Feng\corref{cor1}}
+\author{Xi Yao}
+\author{Yan Feng\corref{cor1}}
 \cortext[cor1]{Corresponding author.}
 \ead{fyfy4528@163.com}
-\author[a]{Fuxing Wang}
+\author{Fuxing Wang}
 
-\address[a]{School of Information Science and Technology, Xizang University, Lhasa 850000, China}
+\address{School of Information Science and Technology, Xizang University, Lhasa 850000, China}
 
 \begin{abstract}
 """ + tex(abstract) + r"""
