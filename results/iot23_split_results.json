@@ -1,0 +1,35 @@
+{
+ "CTU-IoT-Malware-Capture-17-1": {
+  "n_pos": 48,
+  "n_neg": 48,
+  "det": 0.0,
+  "far_cal": 0.042,
+  "far_test": 0.083,
+  "n_cal": 24,
+  "n_test": 24,
+  "benign_rate_per_h": 1310.1,
+  "threshold": -146.968
+ },
+ "CTU-IoT-Malware-Capture-33-1": {
+  "n_pos": 48,
+  "n_neg": 48,
+  "det": 0.0,
+  "far_cal": 0.042,
+  "far_test": 0.0,
+  "n_cal": 24,
+  "n_test": 24,
+  "benign_rate_per_h": 57536.8,
+  "threshold": -8610.04
+ },
+ "CTU-IoT-Malware-Capture-36-1": {
+  "n_pos": 48,
+  "n_neg": 48,
+  "det": 1.0,
+  "far_cal": 0.042,
+  "far_test": 0.042,
+  "n_cal": 24,
+  "n_test": 24,
+  "benign_rate_per_h": 111.0,
+  "threshold": 64.319
+ }
+}

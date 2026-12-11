@@ -240,18 +240,18 @@ CTU-IoT-Malware-Capture-7-1 & 5,778 & 23.08 & 6.06 & 16.03 & 4.35 \\
 
 \section{IoT-23 external detection check}
 
-Table~\ref{tab:iot23det} reports the FixedLR detection of C\&C-HeartBeat windows against benign windows in the three stable IoT-23 scenarios. The null is the scenario's benign rate; the threshold is the 98th percentile of the 24 benign window scores, so one false alarm corresponds to 0.042.
+Table~\ref{tab:iot23det} reports the FixedLR detection of C\&C-HeartBeat windows against benign windows in the three stable IoT-23 scenarios. Windows are 30 min; thresholds are calibrated on 24 benign windows and evaluated on a disjoint set of 24 benign windows.
 
 \begin{table}[H]\centering\small
-\caption{IoT-23 C\&C-HeartBeat detection against benign (1 h windows, FixedLR, benign-rate null).}
+\caption{IoT-23 C\&C-HeartBeat detection against benign (30 min windows, FixedLR, benign-rate null; calibration and test windows disjoint).}
 \label{tab:iot23det}
-\begin{tabular}{lccccccc}
+\begin{tabular}{lcccccccc}
 \toprule
-Scenario & Pos. win. & Detected & Benign win. & False alarms & FAR & Benign rate/h & Threshold \\
+Scenario & Pos. & Det. & Cal. & Test & FAR cal. & FAR test & Rate/h & Threshold \\
 \midrule
-Capture-17-1 & 24 & 0 & 24 & 1 & 0.042 & 1310.1 & $-330.17$ \\
-Capture-33-1 & 24 & 0 & 24 & 1 & 0.042 & 57536.8 & $-17267.11$ \\
-Capture-36-1 & 24 & 24 & 24 & 1 & 0.042 & 111.0 & 119.06 \\
+Capture-17-1 & 48 & 0 & 24 & 24 & 0.042 & 0.083 & 1310.1 & $-146.97$ \\
+Capture-33-1 & 48 & 0 & 24 & 24 & 0.042 & 0.000 & 57536.8 & $-8610.04$ \\
+Capture-36-1 & 48 & 48 & 24 & 24 & 0.042 & 0.042 & 111.0 & 64.32 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -273,6 +273,44 @@ Gap CV & FixedLR B0 & FixedLR B1 & GLRT B0 & GLRT B1 \\
 4 & 0.878 (0.023) & 0.033 (0.021) & 0.950 (0.026) & 0.022 (0.020) \\
 8 & 0.961 (0.023) & 0.011 (0.024) & 0.972 (0.026) & 0.017 (0.022) \\
 16 & 0.983 (0.023) & 0.000 (0.026) & 0.994 (0.026) & 0.000 (0.024) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Pre-window length sensitivity}
+
+Table~\ref{tab:warm} repeats the S2 comparison with four pre-window lengths (CTU-13 background, $\rho=20$). Detection and realized FAR are reported over the remaining horizon.
+
+\begin{table}[H]\centering\small
+\caption{S2 pre-window length sensitivity at $\rho=20$ (detection, FAR in parentheses).}
+\label{tab:warm}
+\begin{tabular}{ccccc}
+\toprule
+Pre-window (h) & FixedLR B0 & FixedLR B1 & GLRT B0 & GLRT B1 \\
+\midrule
+1 & 0.267 (0.026) & 0.033 (0.021) & 0.356 (0.024) & 0.033 (0.021) \\
+3 & 0.256 (0.024) & 0.044 (0.020) & 0.339 (0.024) & 0.044 (0.021) \\
+6 & 0.389 (0.022) & 0.050 (0.021) & 0.406 (0.022) & 0.033 (0.021) \\
+12 & 0.289 (0.022) & 0.044 (0.019) & 0.256 (0.022) & 0.044 (0.019) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Null-estimation protocol comparison}
+
+Table~\ref{tab:protocols} summarizes the four null-estimation variants and their roles.
+
+\begin{table}[H]\centering\small
+\caption{Null-estimation variants (S0--S3).}
+\label{tab:protocols}
+\begin{tabular}{llllll}
+\toprule
+Variant & Positive null & Negative null & Causal & Scoring & Role \\
+\midrule
+S0 & injection rate & first-half estimate & no & 24 h & legacy asymmetric stress test \\
+S1 & injection rate & full-window rate + injection & no & 24 h & retrospective sensitivity \\
+S2 & common 6 h pre-window & common 6 h pre-window & partial & 18 h & primary common-window \\
+S3 & benign-only oracle 6 h & common 6 h pre-window & no & 18 h & oracle reference \\
 \bottomrule
 \end{tabular}
 \end{table}

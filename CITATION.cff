@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this repository, please cite the manuscript."
-title: "Background Mismatch in Sequential C2 Detection: An Information-Theoretic and Empirical Study"
+title: "Reliable Evaluation of Sequential C2 Detection under Background Heterogeneity: Effects of Count Cues, Temporal Structure, and Null-Model Estimation"
 authors:
   - family-names: "Yao"
     given-names: "Xi"
@@ -10,3 +10,4 @@ authors:
     given-names: "Fuxing"
 year: 2026
 type: software
+license: MIT
