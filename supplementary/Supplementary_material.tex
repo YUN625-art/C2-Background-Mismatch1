@@ -238,5 +238,23 @@ CTU-IoT-Malware-Capture-7-1 & 5,778 & 23.08 & 6.06 & 16.03 & 4.35 \\
 \end{tabular}
 \end{table}
 
+\section{IoT-23 external detection check}
+
+Table~\ref{tab:iot23det} reports the FixedLR detection of C\&C-HeartBeat windows against benign windows in the three stable IoT-23 scenarios, using the scenario's benign rate as the null and a 2\% threshold on negative windows.
+
+\begin{table}[H]\centering\small
+\caption{IoT-23 C\&C-HeartBeat detection against benign (1 h windows, FixedLR, benign-rate null).}
+\label{tab:iot23det}
+\begin{tabular}{lcccc}
+\toprule
+Scenario & Positive windows & Negative windows & Detection & FAR \\
+\midrule
+CTU-IoT-Malware-Capture-17-1 & 24 & 24 & 0.000 & 0.042 \\
+CTU-IoT-Malware-Capture-33-1 & 24 & 24 & 0.000 & 0.042 \\
+CTU-IoT-Malware-Capture-36-1 & 24 & 24 & 1.000 & 0.042 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 
 \end{document}

@@ -1,8 +1,6 @@
 """Convert en_manuscript.md to an elsarticle LaTeX file."""
 import re, sys, os
 from pathlib import Path
-sys.path.insert(0, r"F:\JNCA\work")
-from refs_ay import AY, SHORT
 
 MODE = os.environ.get("TEXMODE", "review")
 SRC = Path(r"F:\JNCA\paper\en_manuscript.md")
@@ -319,26 +317,7 @@ while i < len(lines):
 
 body_tex = "\n".join(out)
 
-def label(key):
-    name, year = SHORT[key]
-    return f"{name}({year})"
-
-order = []
-for m in re.finditer(r"@([A-Za-z0-9_]+)", md):
-    k = m.group(1)
-    if k in AY and k not in order:
-        order.append(k)
-for k in sorted(AY):
-    if k not in order:
-        order.append(k)
-bib = []
-for key in order:
-    bib.append("\\bibitem{" + key + "} " + tex(AY[key]))
-bib_tex = "\\begin{thebibliography}{99}\n" + "\n".join(bib) + "\n\\end{thebibliography}"
-if os.environ.get("USEBIB", "1") == "1":
-    body_tex = body_tex.replace("%%BIB%%", "{\\sloppy\n\\bibliographystyle{elsarticle-num}\n\\bibliography{references}\n}")
-else:
-    body_tex = body_tex.replace("%%BIB%%", bib_tex)
+body_tex = body_tex.replace("%%BIB%%", "{\\sloppy\n\\bibliographystyle{elsarticle-num}\n\\bibliography{references}\n}")
 
 hl = "\n".join("\\item " + tex(h) for h in highlights)
 doc = r"""\documentclass[preprint,11pt,number,sort&compress]{elsarticle}

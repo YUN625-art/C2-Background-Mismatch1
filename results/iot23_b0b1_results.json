@@ -1,0 +1,23 @@
+{
+ "CTU-IoT-Malware-Capture-17-1": {
+  "n_pos_windows": 24,
+  "n_neg_windows": 24,
+  "detection": 0.0,
+  "far": 0.042,
+  "median_beacon_gap_cv": null
+ },
+ "CTU-IoT-Malware-Capture-33-1": {
+  "n_pos_windows": 24,
+  "n_neg_windows": 24,
+  "detection": 0.0,
+  "far": 0.042,
+  "median_beacon_gap_cv": null
+ },
+ "CTU-IoT-Malware-Capture-36-1": {
+  "n_pos_windows": 24,
+  "n_neg_windows": 24,
+  "detection": 1.0,
+  "far": 0.042,
+  "median_beacon_gap_cv": null
+ }
+}
