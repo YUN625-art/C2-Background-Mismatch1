@@ -1,0 +1,162 @@
+{
+ "CTU-13_rho20_B0_alpha0.01": {
+  "fixedLR": {
+   "det24": 0.4944,
+   "far": 0.015
+  },
+  "GLRT": {
+   "det24": 0.65,
+   "far": 0.01
+  }
+ },
+ "CTU-13_rho20_B0_alpha0.02": {
+  "fixedLR": {
+   "det24": 0.5333,
+   "far": 0.0227
+  },
+  "GLRT": {
+   "det24": 0.7444,
+   "far": 0.0264
+  }
+ },
+ "CTU-13_rho20_B0_alpha0.05": {
+  "fixedLR": {
+   "det24": 0.6056,
+   "far": 0.051
+  },
+  "GLRT": {
+   "det24": 0.8167,
+   "far": 0.0519
+  }
+ },
+ "CTU-13_rho20_B0_alpha0.1": {
+  "fixedLR": {
+   "det24": 0.6944,
+   "far": 0.0996
+  },
+  "GLRT": {
+   "det24": 0.9,
+   "far": 0.1024
+  }
+ },
+ "CTU-13_rho20_B1_alpha0.01": {
+  "fixedLR": {
+   "det24": 0.0111,
+   "far": 0.0114
+  },
+  "GLRT": {
+   "det24": 0.0056,
+   "far": 0.0109
+  }
+ },
+ "CTU-13_rho20_B1_alpha0.02": {
+  "fixedLR": {
+   "det24": 0.0389,
+   "far": 0.0223
+  },
+  "GLRT": {
+   "det24": 0.0222,
+   "far": 0.0205
+  }
+ },
+ "CTU-13_rho20_B1_alpha0.05": {
+  "fixedLR": {
+   "det24": 0.0611,
+   "far": 0.0514
+  },
+  "GLRT": {
+   "det24": 0.0722,
+   "far": 0.051
+  }
+ },
+ "CTU-13_rho20_B1_alpha0.1": {
+  "fixedLR": {
+   "det24": 0.1056,
+   "far": 0.1005
+  },
+  "GLRT": {
+   "det24": 0.1278,
+   "far": 0.101
+  }
+ },
+ "CTU-SME-11_rho20_B0_alpha0.01": {
+  "fixedLR": {
+   "det24": 0.8778,
+   "far": 0.015
+  },
+  "GLRT": {
+   "det24": 0.9389,
+   "far": 0.01
+  }
+ },
+ "CTU-SME-11_rho20_B0_alpha0.02": {
+  "fixedLR": {
+   "det24": 0.8944,
+   "far": 0.0227
+  },
+  "GLRT": {
+   "det24": 0.95,
+   "far": 0.0264
+  }
+ },
+ "CTU-SME-11_rho20_B0_alpha0.05": {
+  "fixedLR": {
+   "det24": 0.9167,
+   "far": 0.051
+  },
+  "GLRT": {
+   "det24": 0.9667,
+   "far": 0.0519
+  }
+ },
+ "CTU-SME-11_rho20_B0_alpha0.1": {
+  "fixedLR": {
+   "det24": 0.9389,
+   "far": 0.0996
+  },
+  "GLRT": {
+   "det24": 0.9722,
+   "far": 0.1024
+  }
+ },
+ "CTU-SME-11_rho20_B1_alpha0.01": {
+  "fixedLR": {
+   "det24": 0.0222,
+   "far": 0.0096
+  },
+  "GLRT": {
+   "det24": 0.0222,
+   "far": 0.0109
+  }
+ },
+ "CTU-SME-11_rho20_B1_alpha0.02": {
+  "fixedLR": {
+   "det24": 0.0667,
+   "far": 0.0205
+  },
+  "GLRT": {
+   "det24": 0.05,
+   "far": 0.02
+  }
+ },
+ "CTU-SME-11_rho20_B1_alpha0.05": {
+  "fixedLR": {
+   "det24": 0.1111,
+   "far": 0.0505
+  },
+  "GLRT": {
+   "det24": 0.0722,
+   "far": 0.05
+  }
+ },
+ "CTU-SME-11_rho20_B1_alpha0.1": {
+  "fixedLR": {
+   "det24": 0.1444,
+   "far": 0.1028
+  },
+  "GLRT": {
+   "det24": 0.1611,
+   "far": 0.1001
+  }
+ }
+}

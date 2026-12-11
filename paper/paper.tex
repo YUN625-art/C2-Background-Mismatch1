@@ -508,6 +508,44 @@ CIC-IDS2017 & 20 & Full & 0.050 & 0.011 \\
 \end{table}
 Under independent gap resampling, the count-only score attains near-perfect B0 detection on every background, including CIC-IDS2017, while the gap-dispersion score carries almost no B0/B1 separation. A count-based shortcut is therefore available in all three pools; the full detector exploits it to a degree that depends on the background. This does not quantify how much of an individual detector's performance comes from count versus timing, because the gap-dispersion score represents only one aspect of temporal structure. Stronger controls---contiguous-block resampling and within-sequence gap permutation---are needed to attribute the timing contribution.
 
+\subsection{Primary protocol, block resampling and fixed false-alarm budgets}\label{sec:6.7}
+The cross-background results of Section~\ref{sec:6.6} use the 24 h S0 framework. To check whether the effect survives a deployable null-estimation rule, we re-ran the cross-background comparison under S2, which uses a common six-hour calibration window and an 18 h scoring window for both classes. Table~\ref{tab:11} reports the $\rho$ = 20 results.
+
+\begin{table}[!ht]\centering\small\setlength{\tabcolsep}{3pt}
+\caption{S2 cross-background B0/B1 detection at $\rho$ = 20 (6 h calibration, 18 h scoring; 24 h detection is a model projection; FAR = empirical false-alarm proportion).}\label{tab:11}
+\begin{tabularx}{\columnwidth}{l>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X}
+\toprule
+Background & FixedLR B0 & FixedLR B1 & GLRT B0 & GLRT B1 \\
+\midrule
+CTU-13 & 0.389 (0.022) & 0.050 (0.021) & 0.406 (0.022) & 0.033 (0.021) \\
+CTU-SME-11 & 0.600 (0.022) & 0.011 (0.020) & 0.628 (0.022) & 0.006 (0.020) \\
+CIC-IDS2017 & 0.017 (0.022) & 0.011 (0.020) & 0.039 (0.022) & 0.011 (0.021) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+The B0/B1 gap persists under S2 for CTU-13 and CTU-SME-11 and remains weak for CIC-IDS2017, so the qualitative cross-background conclusion is robust to the null-estimation rule.
+
+The block-resampling robustness check of Section~\ref{sec:6.5} was previously run only under B1. We extended it to both B0 and B1 with block-50 injection; Table S8 in the supplementary material reports the results. For CTU-13 and CTU-SME-11 the B0/B1 gap remains large under block resampling (for example, FixedLR 0.589/0.017 and 0.928/0.028), so the effect is not an artefact of independent gap resampling alone.
+
+Table~\ref{tab:12} evaluates detection at four nominal false-alarm budgets using thresholds fixed on independent calibration folds and then reporting the realized false-alarm proportion on the test folds.
+
+\begin{table}[!ht]\centering\small\setlength{\tabcolsep}{3pt}
+\caption{Detection at fixed false-alarm budgets for FixedLR, $\rho$ = 20 (each cell: detection, with realized FAR in parentheses).}\label{tab:12}
+\begin{tabularx}{\columnwidth}{l>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X}
+\toprule
+Background & B & $\alpha$ = 1\% & $\alpha$ = 2\% & $\alpha$ = 5\% & $\alpha$ = 10\% \\
+\midrule
+CTU-13 & B0 & 0.494 (0.015) & 0.533 (0.023) & 0.606 (0.051) & 0.694 (0.100) \\
+CTU-13 & B1 & 0.011 (0.011) & 0.039 (0.022) & 0.061 (0.051) & 0.106 (0.101) \\
+CTU-SME-11 & B0 & 0.878 (0.015) & 0.894 (0.023) & 0.917 (0.051) & 0.939 (0.100) \\
+CTU-SME-11 & B1 & 0.022 (0.010) & 0.067 (0.021) & 0.111 (0.051) & 0.144 (0.103) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+The realized false-alarm proportions track the nominal budgets, and the B0/B1 detection gap is not removed by lowering the budget; this supports interpreting the gap as a property of the protocol rather than of a single operating point.
+
+Finally, we attempted an external C2-source validation with the IoT dataset available to us. CIC-IoT2023 contains no beaconing command-and-control category (its attack classes are web, DDoS and Mirai floods); its CommandInjection class is a single-request web attack rather than periodic C2 heartbeat traffic. Independent C2-source validation therefore requires the IoT-23 C\&C-HeartBeat traces, which were not available, and is left as future work.
+
 \section{Discussion}\label{sec:7}
 \subsection{Interpretation of the findings}\label{sec:7.1}
 The comparison under S2 provides evidence of background-mismatch effects under a common null-estimation procedure. At $\rho$ = 20, matched detection under S2 was 0.6--5.6\% while mismatched detection was 42.2--98.3\%; the benign-only oracle pre-window S3 gave 0.6--7.8\% and 45.0--98.3\%. Under S2, both classes use the same estimation procedure and observation horizon, which rules out differences in parameter availability as an explanation for the observed gap. Because S1 and S2 differ in both null-rate estimation and scoring duration, their individual effects cannot be separated in this comparison. Sequential detection accumulates evidence: under B0 the positive sequence contains an extra background process that the negative sequence lacks, and a null estimated on the negative side treats that process as persistent positive evidence. The asymmetric S0 protocol reduced detection from 0.35--1.00 to 0.00--0.04 at $\rho$ = 20, but the substantial reduction in detection probability mixes background mismatch with asymmetric null estimation; S1 shows that matched detection recovers to 27--100\% when retrospective reference parameters are used.

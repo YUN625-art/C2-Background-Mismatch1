@@ -1,0 +1,62 @@
+{
+ "CTU-13_rho20_B0_block50": {
+  "fixedLR": {
+   "det24": 0.5889,
+   "far": 0.0227
+  },
+  "GLRT": {
+   "det24": 0.7889,
+   "far": 0.0264
+  }
+ },
+ "CTU-13_rho20_B1_block50": {
+  "fixedLR": {
+   "det24": 0.0167,
+   "far": 0.0232
+  },
+  "GLRT": {
+   "det24": 0.0278,
+   "far": 0.0196
+  }
+ },
+ "CTU-SME-11_rho20_B0_block50": {
+  "fixedLR": {
+   "det24": 0.9278,
+   "far": 0.0227
+  },
+  "GLRT": {
+   "det24": 0.9889,
+   "far": 0.0264
+  }
+ },
+ "CTU-SME-11_rho20_B1_block50": {
+  "fixedLR": {
+   "det24": 0.0278,
+   "far": 0.0209
+  },
+  "GLRT": {
+   "det24": 0.0222,
+   "far": 0.0191
+  }
+ },
+ "CIC-IDS2017_rho20_B0_block50": {
+  "fixedLR": {
+   "det24": 0.0722,
+   "far": 0.0227
+  },
+  "GLRT": {
+   "det24": 0.3889,
+   "far": 0.0264
+  }
+ },
+ "CIC-IDS2017_rho20_B1_block50": {
+  "fixedLR": {
+   "det24": 0.0167,
+   "far": 0.0218
+  },
+  "GLRT": {
+   "det24": 0.0167,
+   "far": 0.0218
+  }
+ }
+}
