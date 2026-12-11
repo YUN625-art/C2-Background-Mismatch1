@@ -52,22 +52,26 @@ M = np.zeros((9, 4))
 for i, bg in enumerate(bg_names):
     for j, sc in enumerate(score_names):
         M[i * 3 + j] = data[(bg, sc)]
-fig, (ax5, ax20) = plt.subplots(1, 2, figsize=(4.2, 2.7), dpi=300, sharey=True)
-for ax, rho, Mpanel in [(ax5, 5, M[:, :2]), (ax20, 20, M[:, 2:])]:
-    im = ax.imshow(Mpanel, cmap="Blues", vmin=0, vmax=1, aspect="auto")
+fig = plt.figure(figsize=(3.9, 2.8), dpi=300)
+ax5 = fig.add_axes([0.30, 0.13, 0.22, 0.70])
+ax20 = fig.add_axes([0.56, 0.13, 0.22, 0.70])
+cax = fig.add_axes([0.86, 0.17, 0.028, 0.62])
+for ax, rho, panel in [(ax5, 5, M[:, :2]), (ax20, 20, M[:, 2:])]:
+    im = ax.imshow(panel, cmap="Blues", vmin=0, vmax=1, aspect="auto")
     ax.set_xticks([0, 1]); ax.set_xticklabels(["B0", "B1"])
-    ax.set_title(rf"$\rho = {rho}$", fontsize=7)
+    ax.set_title(rf"$\rho = {rho}$", fontsize=7, pad=4)
     for i in range(9):
         for j in range(2):
-            v = Mpanel[i, j]
+            v = panel[i, j]
             ax.text(j, i, f"{v:.2f}" if v > 0 else "0", ha="center", va="center",
                     fontsize=5, color="white" if v > 0.45 else "#0b2d4a")
 ax5.set_yticks(range(9))
 ax5.set_yticklabels([f"{bg}  {sc}" for bg in bg_names for sc in score_names], fontsize=5.5)
-ax20.tick_params(left=False)
-fig.colorbar(im, ax=[ax5, ax20], shrink=0.9, pad=0.02, label="24 h detection")
-fig.suptitle("Diagnostic score comparison (B0/B1)", fontsize=7)
-fig.subplots_adjust(left=0.26, top=0.86, bottom=0.10, wspace=0.10)
+ax20.set_yticks([])
+cb = fig.colorbar(im, cax=cax)
+cb.set_label("24 h detection", fontsize=6)
+cb.ax.tick_params(labelsize=5.5)
+fig.text(0.5, 0.94, "Diagnostic score comparison (B0/B1)", ha="center", fontsize=7)
 fig.savefig(OUT + r"\fig7.pdf", bbox_inches="tight", pad_inches=0.02)
 fig.savefig(OUT + r"\fig7.png", bbox_inches="tight", pad_inches=0.02, dpi=300)
 plt.close(fig)

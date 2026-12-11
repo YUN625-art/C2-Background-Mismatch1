@@ -223,9 +223,9 @@ where
 For a homogeneous Poisson process of known constant intensity, the event times are conditionally uniform order statistics: $p(\mathbf t \mid N = n) = n!/T^n$. Hence $P_1(\mathbf t\mid N)=P_0(\mathbf t\mid N)$ whenever both hypotheses are homogeneous Poisson models, and $D_{\mathrm{timing}} = 0$; the count is then a sufficient statistic. Under non-Poisson backgrounds $D_{\mathrm{timing}} \geq 0$ and can be strictly positive, so the decomposition links the idealized Poisson analysis to the empirical timing experiments. It separates information, but the corresponding detection probabilities are not additive: the empirical contribution of each term must be estimated by controlled experiments rather than inferred from the divergence alone.
 
 \subsection{Conditional point-process view}\label{sec:4.4}
-The same reasoning extends to history-dependent intensity. Let $\lambda_h(t \mid \mathcal H_t)$ be the conditional intensity under hypothesis $h$. The log-likelihood ratio of a sequence observed on [0,T] is
+The same reasoning extends to history-dependent intensity. Let $\lambda_h(t \mid \mathcal H_t)$ be the conditional intensity under hypothesis $h$, and write $r(t)=\lambda_1(t\mid\mathcal H_t)/\lambda_0(t\mid\mathcal H_t)$ and $\Delta\lambda(t)=\lambda_1(t\mid\mathcal H_t)-\lambda_0(t\mid\mathcal H_t)$. The log-likelihood ratio of a sequence observed on $[0,T]$ is
 
-\begin{equation}L_T = \int_0^T \log\frac{\lambda_1(t\mid\mathcal H_t)}{\lambda_0(t\mid\mathcal H_t)}\,dN_t - \int_0^T \bigl[\lambda_1(t\mid\mathcal H_t)-\lambda_0(t\mid\mathcal H_t)\bigr]\,dt,\end{equation}
+\begin{equation}L_T = \int_0^T \log r(t)\,dN_t - \int_0^T \Delta\lambda(t)\,dt,\end{equation}
 and, under the usual integrability conditions,
 
 \begin{equation}D_{\mathrm{KL}}(P_1\|P_0) = \mathbb E_1 \int_0^T \left[ \lambda_1(t)\log\frac{\lambda_1(t)}{\lambda_0(t)} - \lambda_1(t) + \lambda_0(t) \right] dt.\end{equation}
