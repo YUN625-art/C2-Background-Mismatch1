@@ -1,0 +1,30 @@
+{
+ "B0": {
+  "pos": {
+   "mean_count": 459.9,
+   "count_cv": 0.03,
+   "mean_rate_per_h": 30.7,
+   "median_gap_cv": 2.07
+  },
+  "neg": {
+   "mean_count": 19.2,
+   "count_cv": 1.02,
+   "mean_rate_per_h": 1.4,
+   "median_gap_cv": 0.88
+  }
+ },
+ "B1": {
+  "pos": {
+   "mean_count": 461.2,
+   "count_cv": 0.03,
+   "mean_rate_per_h": 30.7,
+   "median_gap_cv": 2.05
+  },
+  "neg": {
+   "mean_count": 574.4,
+   "count_cv": 1.1,
+   "mean_rate_per_h": 42.9,
+   "median_gap_cv": 2.21
+  }
+ }
+}
