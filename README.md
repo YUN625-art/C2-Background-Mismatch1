@@ -107,8 +107,7 @@ Figure scripts:
 code/make_auc_heatmap.py            -> fig1
 code/make_information_rates.py      -> fig3
 code/make_detection_curves.py       -> fig4 and fig5
-code/make_cross_background.py       -> fig6
-code/make_new_figs.py               -> fig7, fig8, fig9
+code/make_new_figs.py               -> fig6, fig7, fig8, fig9
 code/make_overdispersion_fig.py     -> fig10
 ```
 
