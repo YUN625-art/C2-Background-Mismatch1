@@ -148,11 +148,14 @@ def main():
                 for name, cls in [("cnn", CNN), ("gru", GRU)]:
                     det, far = [], []
                     for f in range(5):
-                        tr = grp != f; te = grp == f
+                        c = (f + 1) % 5
+                        tr = (grp != f) & (grp != c)
                         model = train(cls(), X[tr], y[tr])
-                        cal = score(model, X[tr][y[tr] == 0])
+                        cal = score(model, X[grp == c][y[grp == c] == 0])
+                        if len(cal) == 0:
+                            continue
                         tau = float(np.quantile(cal, 1 - TARGET))
-                        s = score(model, X[te]); yt = y[te]
+                        s = score(model, X[grp == f]); yt = y[grp == f]
                         det.append(float(np.mean(s[yt == 1] >= tau)))
                         far.append(float(np.mean(s[yt == 0] >= tau)))
                     acc[name]["det"].append(np.mean(det))

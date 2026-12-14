@@ -29,7 +29,7 @@ The main experiments use the profile-A cells of TQH-C2 (beacon intervals 30, 300
 
 \section{Extended benchmark audit}
 
-The per-cell single-feature matrix is reported as Figure 1 of the main text; the underlying values are provided in the accompanying artifact. Table~\ref{tab:bg} reports the background statistics that motivate the use of CTU-13 as the empirical background source.
+The per-cell single-feature matrix is reported as Figure~\ref{fig:auc} of this supplement; the underlying values are provided in the accompanying artifact. Table~\ref{tab:bg} reports the background statistics that motivate the use of CTU-13 as the empirical background source.
 
 
 
@@ -121,35 +121,35 @@ $\rho$ & Detector & B0 det. & B0 FAR & B1 det. & B1 FAR \\
 \end{table}
 
 \begin{table}[H]\centering\small
-\caption{Fixed-window neural baselines (mean $\pm$ sd over five seeds; false-alarm proportion).}
+\caption{Fixed-window neural baselines (mean $\pm$ sd over five seeds; false-alarm proportion; thresholds from a calibration fold disjoint from training).}
 \label{tab:neural}
 \begin{tabular}{cccccc}
 \toprule
 $\rho$ & Protocol & Model & Detection & False alarms \\
 \midrule
-0.2 & B0 & CNN & 1.000 $\pm$ 0.000 & 0.031 $\pm$ 0.004 \\
-0.2 & B0 & GRU & 1.000 $\pm$ 0.000 & 0.022 $\pm$ 0.003 \\
-0.2 & B1 & CNN & 1.000 $\pm$ 0.000 & 0.024 $\pm$ 0.003 \\
-0.2 & B1 & GRU & 1.000 $\pm$ 0.000 & 0.029 $\pm$ 0.009 \\
-1 & B0 & CNN & 0.994 $\pm$ 0.007 & 0.045 $\pm$ 0.002 \\
-1 & B0 & GRU & 0.561 $\pm$ 0.269 & 0.128 $\pm$ 0.100 \\
-1 & B1 & CNN & 1.000 $\pm$ 0.000 & 0.021 $\pm$ 0.002 \\
-1 & B1 & GRU & 0.741 $\pm$ 0.102 & 0.020 $\pm$ 0.004 \\
-5 & B0 & CNN & 1.000 $\pm$ 0.000 & 0.036 $\pm$ 0.001 \\
-5 & B0 & GRU & 0.581 $\pm$ 0.069 & 0.036 $\pm$ 0.000 \\
-5 & B1 & CNN & 0.260 $\pm$ 0.033 & 0.022 $\pm$ 0.001 \\
-5 & B1 & GRU & 0.029 $\pm$ 0.015 & 0.021 $\pm$ 0.001 \\
-20 & B0 & CNN & 1.000 $\pm$ 0.000 & 0.036 $\pm$ 0.001 \\
-20 & B0 & GRU & 0.679 $\pm$ 0.056 & 0.036 $\pm$ 0.000 \\
-20 & B1 & CNN & 0.030 $\pm$ 0.019 & 0.019 $\pm$ 0.004 \\
-20 & B1 & GRU & 0.023 $\pm$ 0.005 & 0.021 $\pm$ 0.003 \\
+0.2 & B0 & CNN & 0.960 $\pm$ 0.089 & 0.026 $\pm$ 0.004 \\
+0.2 & B0 & GRU & 1.000 $\pm$ 0.000 & 0.028 $\pm$ 0.008 \\
+0.2 & B1 & CNN & 1.000 $\pm$ 0.000 & 0.022 $\pm$ 0.003 \\
+0.2 & B1 & GRU & 1.000 $\pm$ 0.000 & 0.030 $\pm$ 0.004 \\
+1 & B0 & CNN & 0.796 $\pm$ 0.007 & 0.054 $\pm$ 0.002 \\
+1 & B0 & GRU & 0.644 $\pm$ 0.130 & 0.073 $\pm$ 0.037 \\
+1 & B1 & CNN & 1.000 $\pm$ 0.000 & 0.024 $\pm$ 0.005 \\
+1 & B1 & GRU & 0.499 $\pm$ 0.165 & 0.025 $\pm$ 0.004 \\
+5 & B0 & CNN & 0.817 $\pm$ 0.011 & 0.050 $\pm$ 0.003 \\
+5 & B0 & GRU & 0.814 $\pm$ 0.006 & 0.052 $\pm$ 0.001 \\
+5 & B1 & CNN & 0.224 $\pm$ 0.044 & 0.023 $\pm$ 0.003 \\
+5 & B1 & GRU & 0.027 $\pm$ 0.018 & 0.023 $\pm$ 0.005 \\
+20 & B0 & CNN & 0.816 $\pm$ 0.013 & 0.047 $\pm$ 0.003 \\
+20 & B0 & GRU & 0.819 $\pm$ 0.012 & 0.092 $\pm$ 0.085 \\
+20 & B1 & CNN & 0.036 $\pm$ 0.018 & 0.020 $\pm$ 0.001 \\
+20 & B1 & GRU & 0.028 $\pm$ 0.012 & 0.024 $\pm$ 0.004 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \section{Robustness and additional experiments}
 
-The block-resampling experiment is reported as Table 6 of the main text, and the neural baselines as Table 7. Table~\ref{tab:aux} collects the remaining auxiliary analyses: the CTU-13 stress test, the label-sensitivity check and the scoring-kernel microbenchmark. Full five-seed neural results are reported in Table~\ref{tab:neural} above. Profile C is detection-only: its B1 detection is 1.00, 0.95, 0.39 and 0.31 at $\rho=0.2,1,5,20$ for FixedLR, but no valid false-alarm estimate is available because the profile has no qualifying negative pairs.
+The block-resampling experiment is reported as Table 6 of the main text, and the neural baselines as Table 7. Table~\ref{tab:aux} collects the remaining auxiliary analyses: the CTU-13 stress test, the label-sensitivity check and the scoring-kernel microbenchmark. Full five-seed neural results, with thresholds from a calibration fold disjoint from training, are reported in Table~\ref{tab:neural} above. Profile C is detection-only: its B1 detection is 1.00, 0.95, 0.39 and 0.31 at $\rho=0.2,1,5,20$ for FixedLR, but no valid false-alarm estimate is available because the profile has no qualifying negative pairs.
 
 \begin{table}[H]\centering\small
 \caption{Auxiliary analyses not reported in the main text.}
@@ -436,7 +436,7 @@ B1 & GLRT & 31 & 22 & 0.710 & 45 & 2198 \\
 
 \section{Paired-background control (B2)}
 
-Table~\ref{tab:b2} reports the B2 paired-background control, in which each positive pair and a same-host negative pair share the same span and the same injected background realization (detection, FAR in parentheses; 30 positive and 30 negative pairs).
+Table~\ref{tab:b2} reports the B2 paired-background control, in which each positive pair and a same-host negative pair share the same span and the same injected background realization (detection, FAR in parentheses; 30 positive and 30 negative pairs). With 30 pairs the Wilson 95\% intervals for detection are approximately 3.5--25.6\% (FixedLR), 1.8--21.3\% (GLRT) and 9.5--37.3\% (LR mixture) at $\rho=20$, so the point estimates are informative only about direction, not exact magnitude; the 3.3\% FAR also has a finite-sample resolution of one pair.
 
 \begin{table}[H]\centering\small
 \caption{B2 paired-background control (detection, FAR in parentheses).}
@@ -453,7 +453,7 @@ $\rho$ & FixedLR & GLRT & LR mixture \\
 
 \section{Periodicity (Rayleigh) detector}
 
-Table~\ref{tab:period} reports the count-invariant Rayleigh periodicity detector under B0 and B1 at $\rho=20$ (CTU-13 background).
+Table~\ref{tab:period} reports the count-normalized Rayleigh periodicity detector under B0 and B1 at $\rho=20$ (CTU-13 background). Table~\ref{tab:periodctrl} reports the positive control across background ratios.
 
 \begin{table}[H]\centering\small
 \caption{Rayleigh periodicity detector at $\rho=20$ (detection, FAR in parentheses).}
@@ -464,6 +464,22 @@ Condition & Detection & FAR & Positive pairs & Negative pairs \\
 \midrule
 B0 & 0.000 & 0.020 & 180 & 2198 \\
 B1 & 0.000 & 0.021 & 180 & 2198 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]\centering\small
+\caption{Rayleigh periodicity detector across background ratios (positive control; B0/B1 coincide at $\rho=0$).}
+\label{tab:periodctrl}
+\begin{tabular}{ccc}
+\toprule
+$\rho$ & B0 detection & B1 detection \\
+\midrule
+0 & 1.000 & -- \\
+0.2 & 0.806 & 0.867 \\
+1 & 0.011 & 0.161 \\
+5 & 0.000 & 0.000 \\
+20 & 0.000 & 0.000 \\
 \bottomrule
 \end{tabular}
 \end{table}
