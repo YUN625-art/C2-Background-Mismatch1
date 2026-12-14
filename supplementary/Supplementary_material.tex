@@ -434,5 +434,39 @@ B1 & GLRT & 31 & 22 & 0.710 & 45 & 2198 \\
 \end{tabular}
 \end{table}
 
+\section{Paired-background control (B2)}
+
+Table~\ref{tab:b2} reports the B2 paired-background control, in which each positive pair and a same-host negative pair share the same span and the same injected background realization (detection, FAR in parentheses; 30 positive and 30 negative pairs).
+
+\begin{table}[H]\centering\small
+\caption{B2 paired-background control (detection, FAR in parentheses).}
+\label{tab:b2}
+\begin{tabular}{ccccc}
+\toprule
+$\rho$ & FixedLR & GLRT & LR mixture \\
+\midrule
+5 & 0.067 (0.067) & 0.100 (0.067) & 0.133 (0.067) \\
+20 & 0.100 (0.033) & 0.067 (0.033) & 0.200 (0.033) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Periodicity (Rayleigh) detector}
+
+Table~\ref{tab:period} reports the count-invariant Rayleigh periodicity detector under B0 and B1 at $\rho=20$ (CTU-13 background).
+
+\begin{table}[H]\centering\small
+\caption{Rayleigh periodicity detector at $\rho=20$ (detection, FAR in parentheses).}
+\label{tab:period}
+\begin{tabular}{ccccc}
+\toprule
+Condition & Detection & FAR & Positive pairs & Negative pairs \\
+\midrule
+B0 & 0.000 & 0.020 & 180 & 2198 \\
+B1 & 0.000 & 0.021 & 180 & 2198 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 
 \end{document}
