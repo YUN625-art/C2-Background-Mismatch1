@@ -146,7 +146,7 @@ H0: $\lambda_B$ + $\mu$,  H1: $\lambda_B$ + $\mu$ + $\lambda_C$.
 Only B1 isolates the C2 process. Under B0, a detector can distinguish the two classes solely on the basis of background differences, which is not the intended task. Figure~\ref{fig:1} illustrates the two protocols.
 
 \begin{figure}[!ht]\centering
-\includegraphics[width=\columnwidth]{figs/fig2.pdf}
+\includegraphics[width=\columnwidth]{figs/fig1.pdf}
 \caption{Background-matched (B1) and background-mismatched (B0) evaluation protocols. Under B1, the positive and negative sequences follow the same background distribution. The figure is schematic; event counts are illustrative.}\label{fig:1}
 \end{figure}
 \subsection{Information rates and finite-horizon detection}\label{sec:4.2}
@@ -172,7 +172,7 @@ The derivatives have opposite signs:
 \begin{equation}\frac{\partial I_{\mathrm{unm}}}{\partial\mu} = \ln\frac{\lambda_B+\mu+\lambda_C}{\lambda_B} > 0,\end{equation}
 \begin{equation}\frac{\partial I_{\mathrm{mat}}}{\partial\mu} = \ln\left(1+\frac{\lambda_C}{\lambda_B+\mu}\right) - \frac{\lambda_C}{\lambda_B+\mu} < 0.\end{equation}
 \begin{figure}[!ht]\centering
-\includegraphics[width=\columnwidth]{figs/fig3.pdf}
+\includegraphics[width=\columnwidth]{figs/fig2.pdf}
 \caption{Information rates of the two protocols as a function of the injected background rate (log scale).}\label{fig:2}
 \end{figure}
 Thus, as the injected background increases, the mismatched information rate increases while the matched one decreases. This is the mechanism behind the empirical pattern in Section~\ref{sec:6}; the measured detection probability need not be monotone, because it also depends on the detector, finite-sample thresholds and the empirical background.
@@ -378,7 +378,7 @@ The LR mixture has a higher false-alarm proportion under B1 than under B0 at $\r
 Figure~\ref{fig:3} compares detection probabilities at four background-to-C2 ratios. At $\rho$ = 0.2 all three plotted detectors detect every positive under both protocols, resulting in identical detection probabilities. At $\rho$ = 1, background matching reduces detection probabilities by 6.1, 14.4 and 50.0 percentage points for FixedLR, GLRT and the LR mixture, respectively. At $\rho$ = 5 and 20 the matched rates of the three detectors fall below 13\% and 4\%, while the mismatched rates remain between 35\% and 100\%.
 
 \begin{figure}[!ht]\centering
-\includegraphics[width=\columnwidth]{figs/fig4.pdf}
+\includegraphics[width=\columnwidth]{figs/fig3.pdf}
 \caption{24 h detection as a function of background-to-C2 ratio for FixedLR, GLRT and the LR mixture. Solid lines: B1 (matched); dashed lines: B0 (mismatched).}\label{fig:3}
 \end{figure}
 \subsection{Effects of null estimation and detection horizon}\label{sec:6.2}
@@ -408,7 +408,7 @@ The results in Table~\ref{tab:4} show that background matching reduces detection
 Figure~\ref{fig:4} shows cumulative detection at 1, 3, 6, 12 and 24 h for the matched protocol. Thresholds are selected once per fold at the 24 h horizon and then applied to shorter windows; the curves are therefore detection-versus-time curves for one monitoring policy, not separately calibrated operating points. At $\rho$ = 0.2 most alarms are triggered between 3 and 12 h. At $\rho$ = 1 they spread across 6--24 h. At $\rho$ $\geq$ 5 the curves are nearly flat, so extending the window within 24 h does not recover detection. Cumulative false-alarm proportions are non-decreasing per detector; for FixedLR at $\rho$ = 20 they are 0.013, 0.021, 0.023, 0.023 and 0.023 at 1, 3, 6, 12 and 24 h, and for the LR mixture 0.000, 0.000, 0.014, 0.036 and 0.054. The detection curves are obtained using fixed thresholds across all observation horizons.
 
 \begin{figure}[!ht]\centering
-\includegraphics[width=\columnwidth]{figs/fig5.pdf}
+\includegraphics[width=\columnwidth]{figs/fig4.pdf}
 \caption{Cumulative matched detection at 1, 3, 6, 12 and 24 h for FixedLR, GLRT and the LR mixture at four background ratios. Thresholds are fixed at the 24 h calibration horizon.}\label{fig:4}
 \end{figure}
 \subsection{Robustness across detectors and background resampling}\label{sec:6.3}
@@ -464,7 +464,7 @@ The label-sensitivity analysis yields 91 pairs that triggered alarms on 19 disti
 The results so far use background resampled from CTU-13. To test whether the protocol effect depends on that particular background, we rebuilt the background pool from two further public sources: CTU-SME-11 \citep{CTUSME11}, an enterprise-style capture whose benign flows span eleven devices over seven days, and CIC-IDS2017 \citep{CICIDS2017}, whose benign working-hours traffic is strongly overdispersed. We repeated the cross-fitted B0/B1 experiment with each pool at $\rho$ = 20; Figure~\ref{fig:5} and Table~\ref{tab:8} report the 24 h detection probabilities.
 
 \begin{figure}[!ht]\centering
-\includegraphics[width=\columnwidth]{figs/fig6.pdf}
+\includegraphics[width=\columnwidth]{figs/fig5.pdf}
 \caption{Cross-background B0/B1 detection at $\rho$ = 20 (24 h detection). Each panel connects the B0 (mismatched) and B1 (matched) detection for one detector; CTU-13, CTU-SME-11 and CIC-IDS2017 denote the benign gap pool used for background injection.}\label{fig:5}
 \end{figure}
 \begin{table}[!ht]\centering\small\setlength{\tabcolsep}{3pt}
@@ -486,7 +486,7 @@ The sequences behind these numbers differ in both event count and gap distributi
 To compare count-based and gap-dispersion signals on identical sequences, we evaluated three scores per sequence: a count-only score (the number of events), a gap-dispersion score (the negative gap coefficient of variation), and the full FixedLR statistic. Figure~\ref{fig:6} reports these diagnostic scores as a heatmap; they do not form a decomposition of information, because the gap-dispersion score only captures part of the temporal structure.
 
 \begin{figure}[!ht]\centering
-\includegraphics[width=\columnwidth]{figs/fig7.pdf}
+\includegraphics[width=\columnwidth]{figs/fig6.pdf}
 \caption{Diagnostic score comparison (24 h detection). The left and right column pairs report $\rho$ = 5 and $\rho$ = 20; within each pair, B0 precedes B1. Count = count-only score, Disp = gap-dispersion score, Full = FixedLR.}\label{fig:6}
 \end{figure}
 Under independent gap resampling, the count score reaches near-perfect B0 detection in every background, including CIC-IDS2017, while the gap-dispersion score hardly separates the classes. The count score therefore separates B0 from B1 in all three pools. Because the gap-dispersion score captures only one aspect of timing, this comparison does not tell us how much of a given detector's performance comes from count versus timing; the count-distribution-matched control of Section~\ref{sec:6.5} shows that, after counts are matched, the empirical gap distribution still accounts for most of the remaining separation.
@@ -494,7 +494,7 @@ Under independent gap resampling, the count score reaches near-perfect B0 detect
 A periodicity-based detector that is count-normalized---the Rayleigh phase-concentration statistic over periods from 30 s to 1 h---also gives no B0/B1 separation at $\rho$ = 20 (0.000 detection under both protocols; supplementary Table S20). A positive control shows that the same statistic detects the periodic C2 at low background ratios and falls to zero as $\rho$ grows (supplementary Table S21), so the floor at $\rho$ = 20 reflects a loss of discriminative timing at high background rather than a broken detector. A strictly paired-background control (B2), in which each positive pair and a same-host negative pair share the same span and the same injected background realization, yields detection far below the B0 level and close to the matched level at $\rho$ = 20 (FixedLR 0.100, GLRT 0.067, LR mixture 0.200 on 30 pairs; supplementary Table S19). Taken together, these results do not rule out discriminative C2 timing information in general. They show that, under independent gap resampling and a rate-based null, the count and rate mismatch dominates the measured gap, while the count-matched control of Section~\ref{sec:6.5} shows that background gap distributions still account for a substantial part of the remaining separation.
 
 \begin{figure}[!ht]\centering
-\includegraphics[width=\columnwidth]{figs/fig8.pdf}
+\includegraphics[width=\columnwidth]{figs/fig7.pdf}
 \caption{Cross-background B0-B1 detection difference at $\rho$ = 20 (host-cluster paired bootstrap, 95\% CI).}\label{fig:7}
 \end{figure}
 Table~\ref{tab:8} reports pair-weighted pooled detection probabilities, so its B0-B1 difference is the difference of two pair-level proportions (for example, 0.533-0.039 = 0.494 for CTU-13 FixedLR). Figure~\ref{fig:7} reports a different estimand: the host-cluster bootstrap mean, which weights the thirty hosts equally. The two can differ, and for near-zero effects such as CIC-IDS2017 the sign can change because detection is rare and concentrated in a few hosts. The bootstrap intervals in Figure~\ref{fig:7} are computed on the host-cluster statistic and should be interpreted together with that point estimate, not with the pair-level difference of Table~\ref{tab:8}.
@@ -540,7 +540,7 @@ The realized false-alarm proportions track the nominal budgets, and the B0/B1 de
 To isolate the count cue from the empirical gap distribution, we added a count-distribution-matched timing control: positives always receive empirical CTU-13 background, while negatives receive background at the same rate but with either no injection (B0), exponential/Poisson gaps (uniform timing), or empirical gaps (B1). The counts are matched in distribution (equal rate and Poisson count law), not paired exactly per sequence; replacing the bursty empirical gaps with uniform Poisson gaps keeps the rate and count distribution while removing the empirical temporal structure. In both the uniform and empirical conditions the injected count is first drawn from the same $\mathrm{Poisson}(\mu\, T)$ distribution and only then is the gap structure generated, so the count law is identical by construction. Figure~\ref{fig:8} shows the three conditions.
 
 \begin{figure}[!ht]\centering
-\includegraphics[width=\columnwidth]{figs/fig9.pdf}
+\includegraphics[width=\columnwidth]{figs/fig8.pdf}
 \caption{Count-distribution-matched timing control (CTU-13, 24 h detection). Panels (a)--(d) trace the B0 $\to$ count-matched $\to$ B1 progression for FixedLR and GLRT at $\rho$ = 5 and $\rho$ = 20.}\label{fig:8}
 \end{figure}
 The three conditions decompose the B0-B1 gap at $\rho$ = 20 into two steps. Matching the count distribution while replacing the empirical gaps with uniform Poisson gaps lowers detection from 0.611 to 0.456 for FixedLR (and 0.783 to 0.594 for GLRT), a reduction of roughly a quarter of the total gap; matching the empirical gap distribution in addition lowers it to 0.039 (0.022 for GLRT), which accounts for the remaining three quarters. For these full sequential detectors the empirical temporal structure therefore accounts for the larger share of the observed B0-B1 detection-probability gap under this control, even though the count-only score of Section~\ref{sec:6.4} shows that a count shortcut is available. This control holds the null rate fixed and matches the count distribution rather than the per-sequence count, so it does not quantify each detector's internal use of count information.
@@ -551,7 +551,7 @@ As an external C2-source check, we audited the IoT-23 dataset \citep{IOT23}, whi
 To probe why the CIC-IDS2017 pool weakens the effect, we replaced the empirical gap pool with Gamma-renewal gaps whose coefficient of variation is controlled, holding the injection rate fixed at $\rho$ = 20. Within this renewal family, increasing the inter-arrival CV amplifies the mismatch effect: FixedLR B0 rises from 0.000 at CV = 0.5 to 0.983 at CV = 16, while B1 stays at or below 0.04 (full grid, realized FAR and sample sizes in supplementary Table S11). The realized false-alarm proportion remains near 0.02--0.03 in every condition, so the B0 increase is not a false-alarm artefact. These results do not show that overdispersion increases the effect for all background processes, because changing the Gamma CV also changes the shape of the inter-arrival distribution. They do show that overdispersion alone does not explain the weak CIC-IDS2017 result; that pool also contains many near-zero gaps together with occasional very long gaps, and this multi-scale structure is a plausible but untested explanation.
 
 \begin{figure}[!ht]\centering
-\includegraphics[width=\columnwidth]{figs/fig10.pdf}
+\includegraphics[width=\columnwidth]{figs/fig9.pdf}
 \caption{Detection at $\rho$ = 20 as a function of the injected background's gap CV (Gamma renewal). B0 detection grows with overdispersion while B1 stays low, so the B0-B1 gap widens.}\label{fig:9}
 \end{figure}
 As an auxiliary external check, we scored C\&C-HeartBeat against benign traffic in three stable IoT-23 scenarios, using 30-minute windows (48 positive and 48 benign windows per scenario) and the scenario's benign rate as the null. Thresholds were calibrated on 24 benign windows and evaluated on a disjoint set of 24 benign windows (supplementary Table S10). We used three detectors (FixedLR, GLRT and the LR mixture). All three gave the same pattern. The capture with the highest C2 beacon rate (36: about 654 beacons per hour, median interval 6.2 s) was detected in all 48 positive windows with a test false-alarm proportion of 0.042, whereas the two captures with lower C2 rates (17: about 285/h; 33: about 221/h) were missed, although their beacon-gap CVs were similarly low (0.36--0.39). The benign background rates of the three scenarios are 1310, 57,537 and 111 events per hour, so the detected capture is also the one with the lowest benign rate and the largest C2-to-background contrast. This is consistent with sensitivity to event-rate contrast and does not depend on one detector. It does not establish that rate alone explains the differences, because each scenario has a different benign background. The calibration set contains 24 benign windows, so the threshold is a finite-sample estimate of the 98th percentile and the test false-alarm proportion moves in steps of 1/24 $\approx$ 4.2\%; the IoT-23 result is an external case study rather than a guarantee that the false-alarm rate is held at 2\%. A full B0/B1 replication on IoT-23 was attempted with leave-one-scenario-out calibration, but the three scenarios differ in benign rate by more than two orders of magnitude (111 to 57,537 events per hour), so a common threshold could not be calibrated across them and the resulting comparison was uninformative. We therefore keep the within-scenario check as an auxiliary external result rather than claiming a full external protocol replication.

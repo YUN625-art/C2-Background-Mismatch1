@@ -28,8 +28,8 @@ for ax, (b0, b1, title) in zip(axes,
 axes[0].legend(fontsize=5, frameon=False, loc="lower right")
 axes[1].set_ylabel("")
 fig.tight_layout(pad=0.3)
-fig.savefig(OUT + r"\fig6.pdf", bbox_inches="tight", pad_inches=0.02)
-fig.savefig(OUT + r"\fig6.png", bbox_inches="tight", pad_inches=0.02, dpi=300)
+fig.savefig(OUT + r"\fig5.pdf", bbox_inches="tight", pad_inches=0.02)
+fig.savefig(OUT + r"\fig5.png", bbox_inches="tight", pad_inches=0.02, dpi=300)
 plt.close(fig)
 
 # ---------- Figure 7: diagnostic heatmap ----------
@@ -71,8 +71,8 @@ cb = fig.colorbar(im, cax=cax)
 cb.set_label("24 h detection", fontsize=6)
 cb.ax.tick_params(labelsize=5.5)
 fig.text(0.5, 0.94, "Diagnostic score comparison (B0/B1)", ha="center", fontsize=7)
-fig.savefig(OUT + r"\fig7.pdf", bbox_inches="tight", pad_inches=0.02)
-fig.savefig(OUT + r"\fig7.png", bbox_inches="tight", pad_inches=0.02, dpi=300)
+fig.savefig(OUT + r"\fig6.pdf", bbox_inches="tight", pad_inches=0.02)
+fig.savefig(OUT + r"\fig6.png", bbox_inches="tight", pad_inches=0.02, dpi=300)
 plt.close(fig)
 
 # ---------- Figure 8: forest plot ----------
@@ -95,8 +95,8 @@ ax.set_xlabel(r"$\Delta P_D$ (B0 − B1)")
 ax.set_xlim(-0.3, 1.05)
 ax.set_title("Host-cluster bootstrap, 95% CI")
 fig.tight_layout(pad=0.3)
-fig.savefig(OUT + r"\fig8.pdf", bbox_inches="tight", pad_inches=0.02)
-fig.savefig(OUT + r"\fig8.png", bbox_inches="tight", pad_inches=0.02, dpi=300)
+fig.savefig(OUT + r"\fig7.pdf", bbox_inches="tight", pad_inches=0.02)
+fig.savefig(OUT + r"\fig7.png", bbox_inches="tight", pad_inches=0.02, dpi=300)
 plt.close(fig)
 
 # ---------- Figure 9: connected dot plot ----------
@@ -121,7 +121,7 @@ for key, rho, ax, title in panels:
     if ax.get_subplotspec().is_first_col():
         ax.set_ylabel("24 h detection")
 fig.tight_layout(pad=0.4)
-fig.savefig(OUT + r"\fig9.pdf", bbox_inches="tight", pad_inches=0.02)
-fig.savefig(OUT + r"\fig9.png", bbox_inches="tight", pad_inches=0.02, dpi=300)
+fig.savefig(OUT + r"\fig8.pdf", bbox_inches="tight", pad_inches=0.02)
+fig.savefig(OUT + r"\fig8.png", bbox_inches="tight", pad_inches=0.02, dpi=300)
 plt.close(fig)
 print("figs 6-9 ok")

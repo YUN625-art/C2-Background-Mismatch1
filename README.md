@@ -22,7 +22,7 @@ paper/
   paper.tex             LaTeX source
   references.bib        43-entry BibTeX database
   elsarticle.cls        Elsevier class file
-  figs/                 fig1-fig10 (PDF and PNG), fig2_source.pptx
+  figs/                 fig1-fig9 (main) plus figS1_auc and figS2_counts (supplement)
 
 supplementary/
   Supplementary_material.pdf
@@ -104,11 +104,11 @@ code/exact_power.py                     -> Table 2 reference values
 Figure scripts:
 
 ```text
-code/make_auc_heatmap.py            -> fig1
-code/make_information_rates.py      -> fig3
-code/make_detection_curves.py       -> fig4 and fig5
-code/make_new_figs.py               -> fig6, fig7, fig8, fig9
-code/make_overdispersion_fig.py     -> fig10
+code/make_auc_heatmap.py            -> figS1_auc (supplement)
+code/make_information_rates.py      -> fig2
+code/make_detection_curves.py       -> fig3 and fig4
+code/make_new_figs.py               -> fig5, fig6, fig7, fig8
+code/make_overdispersion_fig.py     -> fig9
 ```
 
 `fig2` is a hand-drawn protocol schematic; its PowerPoint source is

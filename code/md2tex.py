@@ -200,12 +200,12 @@ while i < len(lines):
         else:
             i += 1
         base = path.split("/")[-1].replace(".png", "")
-        widths = {"fig2": 0.92, "fig1": 0.72, "fig3": 0.72, "fig4": 0.90, "fig5": 0.80}
+        widths = {"fig1": 0.92, "fig2": 0.72, "fig3": 0.90, "fig4": 0.80}
         w = widths.get(base, 0.85)
         if MODE == "5p":
-            wide = base in {"fig1"}
-            fenv = "figure*" if wide else "figure"
-            wstr = "\\textwidth" if wide else "\\columnwidth"
+            wide = False
+            fenv = "figure"
+            wstr = "\\columnwidth"
         else:
             fenv = "figure"
             wstr = str(w) + "\\textwidth"
