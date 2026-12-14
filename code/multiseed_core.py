@@ -13,7 +13,8 @@ for i in ["1800", "3600"]:
             CELLS.append(p)
 
 POOLS = {"CTU-13": r"F:\JNCA\work\gap_pool.npy",
-         "CTU-SME-11": r"F:\JNCA\work\gap_pool_ctusme.npy"}
+         "CTU-SME-11": r"F:\JNCA\work\gap_pool_ctusme.npy",
+         "CIC-IDS2017": r"F:\JNCA\work\gap_pool_cicids.npy"}
 FULL = [0.05, 0.1, 0.2, 0.5, 1.0, 2.0]
 WIN = 24 * 3600.0
 TARGET = 0.02

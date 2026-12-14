@@ -1,0 +1,19 @@
+{
+ "cal_far": {
+  "fixedLR": 0.0202,
+  "GLRT": 0.0202,
+  "LRmix": 0.0202
+ },
+ "fixedLR": {
+  "detection": 0.0431,
+  "n_pos": 255
+ },
+ "GLRT": {
+  "detection": 0.0745,
+  "n_pos": 255
+ },
+ "LRmix": {
+  "detection": 0.2745,
+  "n_pos": 255
+ }
+}

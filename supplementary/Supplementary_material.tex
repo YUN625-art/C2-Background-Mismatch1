@@ -347,6 +347,8 @@ CTU-13 & B0 & 0.596 $\pm$ 0.055 & 0.798 $\pm$ 0.047 & 0.53/0.63/0.63 & 0.74/0.82
 CTU-13 & B1 & 0.035 $\pm$ 0.012 & 0.032 $\pm$ 0.009 & 0.04/0.02/0.04 & 0.02/0.04/0.03 \\
 CTU-SME-11 & B0 & 0.896 $\pm$ 0.020 & 0.954 $\pm$ 0.012 & 0.89/0.92/0.88 & 0.95/0.97/0.94 \\
 CTU-SME-11 & B1 & 0.044 $\pm$ 0.020 & 0.028 $\pm$ 0.020 & 0.07/0.04/0.03 & 0.05/0.01/0.02 \\
+CIC-IDS2017 & B0 & 0.037 $\pm$ 0.018 & 0.080 $\pm$ 0.020 & 0.05/0.02/0.04 & 0.08/0.06/0.10 \\
+CIC-IDS2017 & B1 & 0.011 $\pm$ 0.000 & 0.013 $\pm$ 0.003 & 0.011/0.011/0.011 & 0.017/0.011/0.011 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -391,6 +393,43 @@ $\rho$ & Condition & FixedLR & GLRT & LR mixture \\
 5 & B1 & 0.000 (0.049) & 0.000 (0.049) & 0.000 (0.049) \\
 20 & B0 & 1.000 (0.022) & 1.000 (0.021) & 1.000 (0.024) \\
 20 & B1 & 0.000 (0.053) & 0.000 (0.052) & 0.000 (0.052) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Profile C detection-only check}
+
+Table~\ref{tab:profilec} reports a detection-only check on profile C, using thresholds calibrated on profile A negatives at $\rho=20$ under the S0-style positive null (injection rate).
+
+\begin{table}[H]\centering\small
+\caption{Profile C detection-only ($\rho=20$; thresholds from profile A negatives).}
+\label{tab:profilec}
+\begin{tabular}{lcc}
+\toprule
+Detector & Profile A calibration FAR & Profile C detection (255 positives) \\
+\midrule
+FixedLR & 0.020 & 0.043 \\
+GLRT & 0.020 & 0.075 \\
+LR mixture & 0.020 & 0.275 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Host-day false-alarm rate}
+
+Table~\ref{tab:hostday} aggregates the pair-level false alarms by host-day (CTU-13 background, $\rho=20$). Each host contributes one 24 h day.
+
+\begin{table}[H]\centering\small
+\caption{Host-day false-alarm rate (CTU-13, $\rho=20$).}
+\label{tab:hostday}
+\begin{tabular}{llccccc}
+\toprule
+Condition & Detector & Hosts & Hosts alarmed & Host-day FAR & Alarms & Negative pairs \\
+\midrule
+B0 & FixedLR & 31 & 16 & 0.516 & 50 & 2198 \\
+B0 & GLRT & 31 & 22 & 0.710 & 58 & 2198 \\
+B1 & FixedLR & 31 & 20 & 0.645 & 49 & 2198 \\
+B1 & GLRT & 31 & 22 & 0.710 & 45 & 2198 \\
 \bottomrule
 \end{tabular}
 \end{table}
