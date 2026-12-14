@@ -314,10 +314,10 @@ Pre-window (h) & FixedLR B0 & FixedLR B1 & GLRT B0 & GLRT B1 \\
 
 \section{Null-estimation protocol comparison}
 
-Table~\ref{tab:protocols} summarizes the four null-estimation variants and their roles.
+Table~\ref{tab:protocols} summarizes the five null-estimation variants and their roles.
 
 \begin{table}[H]\centering\small
-\caption{Null-estimation variants (S0--S3).}
+\caption{Null-estimation variants (S0--S4).}
 \label{tab:protocols}
 \begin{tabular}{llllll}
 \toprule
@@ -327,6 +327,7 @@ S0 & injection rate & first-half estimate & no & 24 h & legacy asymmetric stress
 S1 & injection rate & full-window rate + injection & no & 24 h & retrospective sensitivity \\
 S2 & common 6 h pre-window & common 6 h pre-window & partial & 18 h & primary common-window \\
 S3 & benign-only oracle 6 h & common 6 h pre-window & no & 18 h & oracle reference \\
+S4 & historical benign rate & historical benign rate & yes & 24 h & deployment-oriented baseline \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -374,6 +375,25 @@ B1 & Negative & 555.2 & 574.4 & 1.10 & 42.9 & 2.21 \\
 \caption{Distribution of total events per sequence at $\rho=20$ with the CTU-13 background. B0 separates the two classes by count; B1 overlaps them, although the injected background counts still differ because the pair spans differ.}
 \label{fig:counts}
 \end{figure}
+
+\section{Historical benign baseline (S4)}
+
+Table~\ref{tab:s4} reports the S4 protocol, in which the null for both classes is the host's historical benign rate. Cells give 24 h detection with the realized FAR in parentheses.
+
+\begin{table}[H]\centering\small
+\caption{S4 historical benign baseline (detection, FAR in parentheses).}
+\label{tab:s4}
+\begin{tabular}{ccccc}
+\toprule
+$\rho$ & Condition & FixedLR & GLRT & LR mixture \\
+\midrule
+5 & B0 & 1.000 (0.022) & 1.000 (0.021) & 1.000 (0.024) \\
+5 & B1 & 0.000 (0.049) & 0.000 (0.049) & 0.000 (0.049) \\
+20 & B0 & 1.000 (0.022) & 1.000 (0.021) & 1.000 (0.024) \\
+20 & B1 & 0.000 (0.053) & 0.000 (0.052) & 0.000 (0.052) \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 
 \end{document}

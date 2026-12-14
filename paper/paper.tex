@@ -240,7 +240,7 @@ We construct positive and negative monitoring sequences for the same C2 process 
 
 Real encrypted C2 traffic with a controlled benign background at the same destination is not available in the datasets. Combining recorded traffic with injected events is an established approach to constructing intrusion detection datasets \citep{CORDERO2021,UGR2016}. We therefore use an empirical-gap-based semi-synthetic design. Gaps are resampled from the CTU-13 background pool and rescaled to the target rate $\mu$. Independent resampling preserves the marginal gap distribution but removes serial dependence; Section~\ref{sec:6.3} compares it with contiguous-block resampling. The design tests whether the protocol effect persists when the background exhibits empirical burstiness; it is not a validation on independent C2 datasets.
 
-The null construction differs between positives and negatives in the legacy protocol, so we define four variants: S2 is the primary common-window protocol, S0 and S1 are sensitivity conditions, and S3 is an oracle reference.
+The null construction differs between positives and negatives in the legacy protocol, so we define five variants: S2 is the primary common-window protocol, S0 and S1 are sensitivity conditions, S3 is an oracle reference, and S4 is the deployment-oriented historical baseline.
 
 S0 is a legacy asymmetric protocol used as a stress test. Positives use the experimentally set injection rate as their null; negatives estimate the null from the first half of their events and are scored over the full 24 h.
 
@@ -250,10 +250,12 @@ S2 is the primary common-window protocol: both sides use a common six-hour pre-w
 
 S3 keeps the same six-hour pre-window and 18-hour scoring horizon as S2, but estimates the positive null only from the known benign events. This oracle-style configuration examines whether contamination of the pre-window accounts for the observed effect. It is a controlled reference, not a deployable estimation rule.
 
+S4 estimates the null for both classes from an independent historical benign baseline: the host's benign event rate computed from benign-only pairs, with both classes scored over the full 24 h. It removes the positive pre-window contamination that S2 has, but it also does not account for the injected background rate.
+
 In every variant the parameters and thresholds are frozen after estimation and before scoring, and B0 and B1 use the same pair set. Pairs with fewer than eight original events are excluded before injection; 180 profile-A positive pairs and 2,198 negative pairs meet the criterion.
 
 \subsection{Detection methods}\label{sec:5.2}
-All detectors operate on event-time sequences, but the null intensity $\lambda_0$ is specified by the evaluation protocol: depending on S0--S3 it is fixed by the injection rate, estimated retrospectively, or obtained from a pre-window. Thresholds are selected on held-out negative validation pairs. For a gap between consecutive events we define the rescaled gap
+All detectors operate on event-time sequences, but the null intensity $\lambda_0$ is specified by the evaluation protocol: depending on S0--S4 it is fixed by the injection rate, estimated retrospectively, obtained from a pre-window, or taken from a historical benign baseline. Thresholds are selected on held-out negative validation pairs. For a gap between consecutive events we define the rescaled gap
 
 \begin{equation}g_k=\lambda_0\,(t_k-t_{k-1}),\end{equation}
 so that a homogeneous Poisson null gives unit-mean exponential rescaled gaps. For an alternative rate $\lambda_1=(1+r)\lambda_0$, the log-likelihood-ratio increment of a gap is
@@ -382,6 +384,8 @@ LR mixture & 1.000 / 0.000 & 1.000 / 1.000 & 0.928 / 0.006 & 0.933 / 0.006 \\
 Under S2, both classes use the first six hours to estimate the null and are scored over the remaining 18 h. At $\rho$ = 20, matched detection is 0.6--5.6\% while mismatched detection is 42.2--98.3\%. The benign-only oracle variant S3 gives 0.6--7.8\% matched and 45.0--98.3\% mismatched, so contamination of the positive pre-window accounts for part of the S2 reduction but the mismatch effect persists when the estimate uses benign events only.
 
 With retrospective reference parameters S1, matched detection rises to 26.7--100\%, and the LR mixture reaches 100\% under both protocols. In the empirical-background experiment of Table~\ref{tab:4}, the asymmetric protocol S0, in which positives use the injection rate and negatives a first-half estimate, produces 0--4\% matched and 35--100\% mismatched detection; the observed reduction reflects both background mismatch and asymmetric null estimation. The realized false-alarm proportions range from 0.019 to 0.054 and are reported for all four rules in Table S6. The results under S1 and S2 illustrate the sensitivity of detection performance to null-rate estimation and observation duration. The S0 rows in Table~\ref{tab:5} come from the null-estimation sensitivity experiment, which draws Poisson background samples; Table~\ref{tab:4} resamples empirical gaps. The two therefore differ, particularly for FixedLR and GLRT (0.606 vs 0.350 and 0.800 vs 0.411 at $\rho$ = 20), so comparisons should be made within a table rather than across the two.
+
+With a historical benign baseline (S4), mismatched detection is 1.000 for all three detectors at both $\rho$ = 5 and 20, while matched detection falls to 0.000 and the realized false-alarm proportion rises to 0.049--0.053 (supplementary Table S16). A historical benign null therefore reproduces the B0 inflation, and it shows that the matched protocol cannot be realized without accounting for the injected background in the null: when both classes carry the injected background but the null excludes it, the false-alarm budget is exceeded. This is the deployment-relevant cost of a naive benign baseline.
 
 The results in Table~\ref{tab:4} show that background matching reduces detection probability and increases RMST. At $\rho$ = 20, the restricted mean time to alarm is 15.79 h under B0 and 23.12 h under B1 for FixedLR, 14.84 and 23.52 h for GLRT, and 2.02 and 23.72 h for LR-CUSUM, with non-detections contributing 24 h. Under B1, the LR mixture detects no positive pairs, yielding an RMST of 24 h.
 

@@ -155,6 +155,7 @@ The main numerical results are in `results/`:
 | `iot23_split_results.json` | Table S10 |
 | `multiseed_results.json` | Table S14 |
 | `seq_stats.json` | Table S15, Figure S1 |
+| `s4_historical_baseline.json` | Table S16 |
 | `ctu13_end_to_end_results.json` | CTU-13 stress test |
 | `ctu13_rho_sensitivity_results.json` | CTU-13 rho distribution |
 
