@@ -20,15 +20,10 @@
 \date{}
 \begin{document}
 \maketitle
-
-\noindent This document provides additional experimental results, implementation details, statistical analyses, and reproducibility information supporting the main article.
-
-\section{Experimental configuration and reproducibility}
-
+\section{Experimental setup and reproducibility}
 The main experiments use the profile-A cells of TQH-C2 (beacon intervals 30, 300, 1800 and 3600 s; jitter 0, 30 and 70), with CTU-13 background gaps resampled to the target rate. Positive and negative pairs are split by host into five folds; thresholds are the 98th percentile of validation negative maxima and are frozen before testing. Host splits use a stable hash, so the folds are reproducible without storing an index file. The cross-fitting script, the fairness-check harness, the neural training code, the CTU-13 stress test and the figure generators are provided in the accompanying artifact. Random seeds are fixed; the five neural seeds are 0--4.
 
-\section{Extended benchmark audit}
-
+\section{Dataset and background characteristics}
 The per-cell single-feature matrix is reported as Figure~\ref{fig:auc} of this supplement; the underlying values are provided in the accompanying artifact. Table~\ref{tab:bg} reports the background statistics that motivate the use of CTU-13 as the empirical background source.
 
 
@@ -48,8 +43,6 @@ CIC-IDS2017 & 506.99 & 0.00 & 21.85 \\
 \end{tabular}
 \end{table}
 
-\section{Flow-feature separability}
-
 Figure~\ref{fig:auc} shows the single-feature separability max(AUC, 1-AUC) for the 48 TQH-C2 cells and three representative features. Many cells provide opportunities for flow-level shortcut learning, which motivates the sequential formulation.
 
 \begin{figure}[H]\centering
@@ -58,8 +51,30 @@ Figure~\ref{fig:auc} shows the single-feature separability max(AUC, 1-AUC) for t
 \label{fig:auc}
 \end{figure}
 
-\section{Complete protocol ablation}
+Table~\ref{tab:seqstats} reports the injected-background and total-sequence statistics at $\rho=20$ (CTU-13 background). The B1 condition matches the background injection process, not the total observed count: positives always contain C2 events and the realized injected count depends on each pair's span.
 
+\begin{table}[H]\centering\small
+\caption{Injected-background and total-sequence statistics at $\rho=20$ (CTU-13 background). ``Injected'' is the mean number of background events added; ``total'' is the observed sequence length.}
+\label{tab:seqstats}
+\begin{tabular}{llcccccc}
+\toprule
+Condition & Class & Injected & Total & Total count CV & Rate/h & Median gap CV \\
+\midrule
+B0 & Positive & 436.6 & 459.9 & 0.03 & 30.7 & 2.07 \\
+B0 & Negative & 0.0 & 19.2 & 1.02 & 1.4 & 0.88 \\
+B1 & Positive & 437.9 & 461.2 & 0.03 & 30.7 & 2.05 \\
+B1 & Negative & 555.2 & 574.4 & 1.10 & 42.9 & 2.21 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.8\linewidth]{figs/figS2_counts.pdf}
+\caption{Distribution of total events per sequence at $\rho=20$ with the CTU-13 background. B0 separates the two classes by count; B1 overlaps them, although the injected background counts still differ because the pair spans differ.}
+\label{fig:counts}
+\end{figure}
+
+\section{Protocol ablation and extended detection results}
 Table~\ref{tab:fact} gives all eight configurations of the $2^3$ design. The factors are threshold holdout (Thr.: 1 = threshold-selection data held out), background matching (Bkg.: 0 = B0, 1 = B1) and candidate-grid extension (Grid: 1 = extended grid). The main text reports the full-threshold, matched, extended-grid contrast.
 
 \begin{table}[H]\centering\small
@@ -80,8 +95,6 @@ Thr. & Bkg. & Grid & FixedLR & GLRT & Linear CUSUM & LR-CUSUM & LR mixture & Win
 \bottomrule
 \end{tabular}
 \end{table}
-
-\section{Extended detection and statistical results}
 
 Table~\ref{tab:workpoints} reports all background ratios and detectors. Table~\ref{tab:neural} reports the five-seed neural results. The workpoint table is the authoritative source for the six-detector comparison; no separate detector table is reported.
 
@@ -147,8 +160,6 @@ $\rho$ & Protocol & Model & Detection & False alarms \\
 \end{tabular}
 \end{table}
 
-\section{Robustness and additional experiments}
-
 The block-resampling experiment is reported as Table 6 of the main text, and the neural baselines as Table 7. Table~\ref{tab:aux} collects the remaining auxiliary analyses: the CTU-13 stress test, the label-sensitivity check and the scoring-kernel microbenchmark. Full five-seed neural results, with thresholds from a calibration fold disjoint from training, are reported in Table~\ref{tab:neural} above. Profile C is detection-only: its B1 detection is 1.00, 0.95, 0.39 and 0.31 at $\rho=0.2,1,5,20$ for FixedLR, but no valid false-alarm estimate is available because the profile has no qualifying negative pairs.
 
 \begin{table}[H]\centering\small
@@ -188,7 +199,6 @@ $\rho$ & Detector & S0 & S1 & S2 & S3 \\
 \end{table}
 
 \section{Literature protocol audit}
-
 Coding was performed from the full text where accessible. BAYWATCH (2016) is listed in the table but could not be coded: the IEEE version is closed access, and no open full text was available at the time of writing. It is therefore marked as not coded rather than inferred from its abstract. Full citations for all studies appear in the main reference list. Y: yes; N: no; U: unclear; --: full text not accessed. BG: background consistency; TH: independent threshold; HS: host/scenario split; FA: windowed false alarms; DD: delay/censoring.
 
 \begin{table}[H]\centering\footnotesize
@@ -210,8 +220,7 @@ Study & Full text & BG & TH & HS & FA & DD & Sections \\
 \end{tabular}
 \end{table}
 
-\section{B0/B1 block resampling}
-
+\section{Background sensitivity and robustness}
 Table~\ref{tab:blockb0b1} reports the B0/B1 block-50 experiment at $\rho=20$ for the three background pools. It complements Table 8 of the main text, which uses independent gap resampling.
 
 \begin{table}[H]\centering\small
@@ -228,8 +237,98 @@ CIC-IDS2017 & 0.072 (0.023) & 0.017 (0.022) & 0.389 (0.026) & 0.017 (0.022) \\
 \end{tabular}
 \end{table}
 
-\section{IoT-23 C\&C-HeartBeat audit}
+Table~\ref{tab:gamma} reports all conditions of the Gamma-renewal sweep at $\rho=20$. Each condition re-runs the full cross-fitted evaluation on the same 180 positive and 2,198 negative pairs, with thresholds recalibrated per fold; cells give 24 h detection with the realized FAR in parentheses.
 
+\begin{table}[H]\centering\small
+\caption{Detection versus injected-background gap CV (Gamma renewal, $\rho=20$; FAR in parentheses).}
+\label{tab:gamma}
+\begin{tabular}{ccccc}
+\toprule
+Gap CV & FixedLR B0 & FixedLR B1 & GLRT B0 & GLRT B1 \\
+\midrule
+0.5 & 0.000 (0.023) & 0.017 (0.021) & 0.006 (0.026) & 0.261 (0.022) \\
+1 & 0.128 (0.023) & 0.033 (0.020) & 0.356 (0.026) & 0.044 (0.021) \\
+2 & 0.578 (0.023) & 0.017 (0.020) & 0.794 (0.026) & 0.022 (0.022) \\
+4 & 0.878 (0.023) & 0.033 (0.021) & 0.950 (0.026) & 0.022 (0.020) \\
+8 & 0.961 (0.023) & 0.011 (0.024) & 0.972 (0.026) & 0.017 (0.022) \\
+16 & 0.983 (0.023) & 0.000 (0.026) & 0.994 (0.026) & 0.000 (0.024) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:multiseed} reports the core B0/B1 comparison at $\rho=20$ over three independent background-injection seeds. Cells give mean $\pm$ sd; the raw per-seed values are listed in the last two columns. The three seeds are repeated injections into the same pairs, not independent datasets.
+
+\begin{table}[H]\centering\small
+\caption{B0/B1 detection over three injection seeds ($\rho=20$; mean $\pm$ sd, with raw FixedLR and GLRT values).}
+\label{tab:multiseed}
+\begin{tabular}{llcccl}
+\toprule
+Background & Condition & FixedLR & GLRT & FixedLR seeds & GLRT seeds \\
+\midrule
+CTU-13 & B0 & 0.596 $\pm$ 0.055 & 0.798 $\pm$ 0.047 & 0.53/0.63/0.63 & 0.74/0.82/0.83 \\
+CTU-13 & B1 & 0.035 $\pm$ 0.012 & 0.032 $\pm$ 0.009 & 0.04/0.02/0.04 & 0.02/0.04/0.03 \\
+CTU-SME-11 & B0 & 0.896 $\pm$ 0.020 & 0.954 $\pm$ 0.012 & 0.89/0.92/0.88 & 0.95/0.97/0.94 \\
+CTU-SME-11 & B1 & 0.044 $\pm$ 0.020 & 0.028 $\pm$ 0.020 & 0.07/0.04/0.03 & 0.05/0.01/0.02 \\
+CIC-IDS2017 & B0 & 0.037 $\pm$ 0.018 & 0.080 $\pm$ 0.020 & 0.05/0.02/0.04 & 0.08/0.06/0.10 \\
+CIC-IDS2017 & B1 & 0.011 $\pm$ 0.000 & 0.013 $\pm$ 0.003 & 0.011/0.011/0.011 & 0.017/0.011/0.011 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Null estimation and observation windows}
+Table~\ref{tab:warm} repeats the S2 comparison with four pre-window lengths (CTU-13 background, $\rho=20$). Detection and realized FAR are reported over the remaining horizon.
+
+\begin{table}[H]\centering\small
+\caption{S2 pre-window length sensitivity at $\rho=20$ (detection, FAR in parentheses).}
+\label{tab:warm}
+\begin{tabular}{ccccc}
+\toprule
+Pre-window (h) & FixedLR B0 & FixedLR B1 & GLRT B0 & GLRT B1 \\
+\midrule
+1 & 0.267 (0.026) & 0.033 (0.021) & 0.356 (0.024) & 0.033 (0.021) \\
+3 & 0.256 (0.024) & 0.044 (0.020) & 0.339 (0.024) & 0.044 (0.021) \\
+6 & 0.389 (0.022) & 0.050 (0.021) & 0.406 (0.022) & 0.033 (0.021) \\
+12 & 0.289 (0.022) & 0.044 (0.019) & 0.256 (0.022) & 0.044 (0.019) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:protocols} summarizes the five null-estimation variants and their roles.
+
+\begin{table}[H]\centering\small
+\caption{Null-estimation variants (S0--S4).}
+\label{tab:protocols}
+\begin{tabular}{llllll}
+\toprule
+Variant & Positive null & Negative null & Causal & Scoring & Role \\
+\midrule
+S0 & injection rate & first-half estimate & no & 24 h & legacy asymmetric stress test \\
+S1 & injection rate & full-window rate + injection & no & 24 h & retrospective sensitivity \\
+S2 & common 6 h pre-window & common 6 h pre-window & partial & 18 h & primary common-window \\
+S3 & benign-only oracle 6 h & common 6 h pre-window & no & 18 h & oracle reference \\
+S4 & historical benign rate & historical benign rate & yes & 24 h & deployment-oriented baseline \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Under S4, both classes use the historical benign rate as the null. Cells give 24 h detection with the realized FAR in parentheses.
+
+\begin{table}[H]\centering\small
+\caption{S4 historical benign baseline (detection, FAR in parentheses).}
+\label{tab:s4}
+\begin{tabular}{ccccc}
+\toprule
+$\rho$ & Condition & FixedLR & GLRT & LR mixture \\
+\midrule
+5 & B0 & 1.000 (0.022) & 1.000 (0.021) & 1.000 (0.024) \\
+5 & B1 & 0.000 (0.049) & 0.000 (0.049) & 0.000 (0.049) \\
+20 & B0 & 1.000 (0.022) & 1.000 (0.021) & 1.000 (0.024) \\
+20 & B1 & 0.000 (0.053) & 0.000 (0.052) & 0.000 (0.052) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{External validation and host-level false alarms}
 Table~\ref{tab:iot23} reports the IoT-23 scenarios containing C\&C-HeartBeat traffic. Gap CV is the coefficient of variation of inter-beacon intervals; benign gap CV is computed on the benign flows of the same scenario.
 
 \begin{table}[H]\centering\small
@@ -247,8 +346,6 @@ CTU-IoT-Malware-Capture-7-1 & 5,778 & 23.08 & 6.06 & 16.03 & 4.35 \\
 \bottomrule
 \end{tabular}
 \end{table}
-
-\section{IoT-23 external detection check}
 
 Table~\ref{tab:iot23det} reports the within-scenario check. Windows are 30 min; thresholds are calibrated on 24 benign windows and evaluated on a disjoint set of 24 benign windows. The benign rates are 1310.1, 57{,}536.8 and 111.0 events per hour for scenarios 17, 33 and 36.
 
@@ -272,133 +369,6 @@ Capture-36-1 & LR mixture & 48 & 1.000 & 0.042 & 0.042 & 46.57 \\
 \end{tabular}
 \end{table}
 
-\section{Gamma-renewal overdispersion sensitivity}
-
-Table~\ref{tab:gamma} reports all conditions of the Gamma-renewal sweep at $\rho=20$. Each condition re-runs the full cross-fitted evaluation on the same 180 positive and 2,198 negative pairs, with thresholds recalibrated per fold; cells give 24 h detection with the realized FAR in parentheses.
-
-\begin{table}[H]\centering\small
-\caption{Detection versus injected-background gap CV (Gamma renewal, $\rho=20$; FAR in parentheses).}
-\label{tab:gamma}
-\begin{tabular}{ccccc}
-\toprule
-Gap CV & FixedLR B0 & FixedLR B1 & GLRT B0 & GLRT B1 \\
-\midrule
-0.5 & 0.000 (0.023) & 0.017 (0.021) & 0.006 (0.026) & 0.261 (0.022) \\
-1 & 0.128 (0.023) & 0.033 (0.020) & 0.356 (0.026) & 0.044 (0.021) \\
-2 & 0.578 (0.023) & 0.017 (0.020) & 0.794 (0.026) & 0.022 (0.022) \\
-4 & 0.878 (0.023) & 0.033 (0.021) & 0.950 (0.026) & 0.022 (0.020) \\
-8 & 0.961 (0.023) & 0.011 (0.024) & 0.972 (0.026) & 0.017 (0.022) \\
-16 & 0.983 (0.023) & 0.000 (0.026) & 0.994 (0.026) & 0.000 (0.024) \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\section{Pre-window length sensitivity}
-
-Table~\ref{tab:warm} repeats the S2 comparison with four pre-window lengths (CTU-13 background, $\rho=20$). Detection and realized FAR are reported over the remaining horizon.
-
-\begin{table}[H]\centering\small
-\caption{S2 pre-window length sensitivity at $\rho=20$ (detection, FAR in parentheses).}
-\label{tab:warm}
-\begin{tabular}{ccccc}
-\toprule
-Pre-window (h) & FixedLR B0 & FixedLR B1 & GLRT B0 & GLRT B1 \\
-\midrule
-1 & 0.267 (0.026) & 0.033 (0.021) & 0.356 (0.024) & 0.033 (0.021) \\
-3 & 0.256 (0.024) & 0.044 (0.020) & 0.339 (0.024) & 0.044 (0.021) \\
-6 & 0.389 (0.022) & 0.050 (0.021) & 0.406 (0.022) & 0.033 (0.021) \\
-12 & 0.289 (0.022) & 0.044 (0.019) & 0.256 (0.022) & 0.044 (0.019) \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\section{Null-estimation protocol comparison}
-
-Table~\ref{tab:protocols} summarizes the five null-estimation variants and their roles.
-
-\begin{table}[H]\centering\small
-\caption{Null-estimation variants (S0--S4).}
-\label{tab:protocols}
-\begin{tabular}{llllll}
-\toprule
-Variant & Positive null & Negative null & Causal & Scoring & Role \\
-\midrule
-S0 & injection rate & first-half estimate & no & 24 h & legacy asymmetric stress test \\
-S1 & injection rate & full-window rate + injection & no & 24 h & retrospective sensitivity \\
-S2 & common 6 h pre-window & common 6 h pre-window & partial & 18 h & primary common-window \\
-S3 & benign-only oracle 6 h & common 6 h pre-window & no & 18 h & oracle reference \\
-S4 & historical benign rate & historical benign rate & yes & 24 h & deployment-oriented baseline \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\section{Multi-seed variability of the core comparison}
-
-Table~\ref{tab:multiseed} reports the core B0/B1 comparison at $\rho=20$ over three independent background-injection seeds. Cells give mean $\pm$ sd; the raw per-seed values are listed in the last two columns. The three seeds are repeated injections into the same pairs, not independent datasets.
-
-\begin{table}[H]\centering\small
-\caption{B0/B1 detection over three injection seeds ($\rho=20$; mean $\pm$ sd, with raw FixedLR and GLRT values).}
-\label{tab:multiseed}
-\begin{tabular}{llcccl}
-\toprule
-Background & Condition & FixedLR & GLRT & FixedLR seeds & GLRT seeds \\
-\midrule
-CTU-13 & B0 & 0.596 $\pm$ 0.055 & 0.798 $\pm$ 0.047 & 0.53/0.63/0.63 & 0.74/0.82/0.83 \\
-CTU-13 & B1 & 0.035 $\pm$ 0.012 & 0.032 $\pm$ 0.009 & 0.04/0.02/0.04 & 0.02/0.04/0.03 \\
-CTU-SME-11 & B0 & 0.896 $\pm$ 0.020 & 0.954 $\pm$ 0.012 & 0.89/0.92/0.88 & 0.95/0.97/0.94 \\
-CTU-SME-11 & B1 & 0.044 $\pm$ 0.020 & 0.028 $\pm$ 0.020 & 0.07/0.04/0.03 & 0.05/0.01/0.02 \\
-CIC-IDS2017 & B0 & 0.037 $\pm$ 0.018 & 0.080 $\pm$ 0.020 & 0.05/0.02/0.04 & 0.08/0.06/0.10 \\
-CIC-IDS2017 & B1 & 0.011 $\pm$ 0.000 & 0.013 $\pm$ 0.003 & 0.011/0.011/0.011 & 0.017/0.011/0.011 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\section{Injected-sequence statistics}
-
-Table~\ref{tab:seqstats} reports the injected-background and total-sequence statistics at $\rho=20$ (CTU-13 background). The B1 condition matches the background injection process, not the total observed count: positives always contain C2 events and the realized injected count depends on each pair's span.
-
-\begin{table}[H]\centering\small
-\caption{Injected-background and total-sequence statistics at $\rho=20$ (CTU-13 background). ``Injected'' is the mean number of background events added; ``total'' is the observed sequence length.}
-\label{tab:seqstats}
-\begin{tabular}{llcccccc}
-\toprule
-Condition & Class & Injected & Total & Total count CV & Rate/h & Median gap CV \\
-\midrule
-B0 & Positive & 436.6 & 459.9 & 0.03 & 30.7 & 2.07 \\
-B0 & Negative & 0.0 & 19.2 & 1.02 & 1.4 & 0.88 \\
-B1 & Positive & 437.9 & 461.2 & 0.03 & 30.7 & 2.05 \\
-B1 & Negative & 555.2 & 574.4 & 1.10 & 42.9 & 2.21 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{figure}[H]\centering
-\includegraphics[width=0.8\linewidth]{figs/figS2_counts.pdf}
-\caption{Distribution of total events per sequence at $\rho=20$ with the CTU-13 background. B0 separates the two classes by count; B1 overlaps them, although the injected background counts still differ because the pair spans differ.}
-\label{fig:counts}
-\end{figure}
-
-\section{Historical benign baseline (S4)}
-
-Table~\ref{tab:s4} reports the S4 protocol, in which the null for both classes is the host's historical benign rate. Cells give 24 h detection with the realized FAR in parentheses.
-
-\begin{table}[H]\centering\small
-\caption{S4 historical benign baseline (detection, FAR in parentheses).}
-\label{tab:s4}
-\begin{tabular}{ccccc}
-\toprule
-$\rho$ & Condition & FixedLR & GLRT & LR mixture \\
-\midrule
-5 & B0 & 1.000 (0.022) & 1.000 (0.021) & 1.000 (0.024) \\
-5 & B1 & 0.000 (0.049) & 0.000 (0.049) & 0.000 (0.049) \\
-20 & B0 & 1.000 (0.022) & 1.000 (0.021) & 1.000 (0.024) \\
-20 & B1 & 0.000 (0.053) & 0.000 (0.052) & 0.000 (0.052) \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\section{Profile C detection-only check}
-
 Table~\ref{tab:profilec} reports a detection-only check on profile C, using thresholds calibrated on profile A negatives at $\rho=20$ under the S0-style positive null (injection rate).
 
 \begin{table}[H]\centering\small
@@ -414,8 +384,6 @@ LR mixture & 0.020 & 0.275 \\
 \bottomrule
 \end{tabular}
 \end{table}
-
-\section{Host-day false-alarm rate}
 
 Table~\ref{tab:hostday} aggregates the pair-level false alarms by host-day (CTU-13 background, $\rho=20$). Each host contributes one 24 h day.
 
@@ -434,9 +402,8 @@ B1 & GLRT & 31 & 22 & 0.710 & 45 & 2198 \\
 \end{tabular}
 \end{table}
 
-\section{Paired-background control (B2)}
-
-Table~\ref{tab:b2} reports the B2 paired-background control, in which each positive pair and a same-host negative pair share the same span and the same injected background realization (detection, FAR in parentheses; 30 positive and 30 negative pairs). With 30 pairs the Wilson 95\% intervals for detection are approximately 3.5--25.6\% (FixedLR), 1.8--21.3\% (GLRT) and 9.5--37.3\% (LR mixture) at $\rho=20$, so the point estimates are informative only about direction, not exact magnitude; the 3.3\% FAR also has a finite-sample resolution of one pair.
+\section{Paired-background and periodicity controls}
+Table~\ref{tab:b2} reports the B2 paired-background control, in which each positive pair and a same-host negative pair share the same span and the same injected background realization (detection, FAR in parentheses; 30 positive and 30 negative pairs). With 30 pairs the Wilson 95\% intervals for detection are approximately 3.5--25.6\% (FixedLR), 1.8--21.3\% (GLRT) and 9.5--37.3\% (LR mixture) at $\rho=20$, The small sample size limits the precision of the detection and false-alarm estimates; the 3.3\% FAR also has a finite-sample resolution of one pair.
 
 \begin{table}[H]\centering\small
 \caption{B2 paired-background control (detection, FAR in parentheses).}
@@ -451,38 +418,22 @@ $\rho$ & FixedLR & GLRT & LR mixture \\
 \end{tabular}
 \end{table}
 
-\section{Periodicity (Rayleigh) detector}
-
-Table~\ref{tab:period} reports the count-normalized Rayleigh periodicity detector under B0 and B1 at $\rho=20$ (CTU-13 background). Table~\ref{tab:periodctrl} reports the positive control across background ratios.
-
-\begin{table}[H]\centering\small
-\caption{Rayleigh periodicity detector at $\rho=20$ (detection, FAR in parentheses).}
-\label{tab:period}
-\begin{tabular}{ccccc}
-\toprule
-Condition & Detection & FAR & Positive pairs & Negative pairs \\
-\midrule
-B0 & 0.000 & 0.020 & 180 & 2198 \\
-B1 & 0.000 & 0.021 & 180 & 2198 \\
-\bottomrule
-\end{tabular}
-\end{table}
+Table~\ref{tab:period} reports the count-normalized Rayleigh periodicity detector across background ratios, including the $\rho=20$ condition used in the main text. B0 and B1 coincide at $\rho=0$.
 
 \begin{table}[H]\centering\small
 \caption{Rayleigh periodicity detector across background ratios (positive control; B0/B1 coincide at $\rho=0$).}
-\label{tab:periodctrl}
+\label{tab:period}
 \begin{tabular}{ccccc}
 \toprule
-$\rho$ & B0 detection & B1 detection & B0 FAR & B1 FAR \\
+$\rho$ & B0 detection & B0 FAR & B1 detection & B1 FAR \\
 \midrule
-0 & 1.000 & -- & 0.020 & -- \\
-0.2 & 0.806 & 0.867 & 0.020 & 0.021 \\
-1 & 0.011 & 0.161 & 0.020 & 0.021 \\
-5 & 0.000 & 0.000 & 0.020 & 0.020 \\
-20 & 0.000 & 0.000 & 0.020 & 0.021 \\
+0 & 1.000 & 0.020 & -- & -- \\
+0.2 & 0.806 & 0.020 & 0.867 & 0.021 \\
+1 & 0.011 & 0.020 & 0.161 & 0.021 \\
+5 & 0.000 & 0.020 & 0.000 & 0.020 \\
+20 & 0.000 & 0.020 & 0.000 & 0.021 \\
 \bottomrule
 \end{tabular}
 \end{table}
-
 
 \end{document}
